@@ -4,6 +4,8 @@ Hackathon Loka x WIE ICESI: alerta temprana de dengue en Colombia.
 
 **Quien hace que:** ver [docs/reparto.md](docs/reparto.md).
 
+**Decisiones, limitaciones y pasos siguientes:** ver [docs/decisiones_y_limitaciones.md](docs/decisiones_y_limitaciones.md).
+
 ## Lakehouse de datos (casos SIVIGILA + clima IDEAM)
 **Lee primero `docs/contrato_datos.md`.**
 
