@@ -58,6 +58,12 @@ def ultima(carpeta: Path) -> Path:
     return sorted(carpeta.glob("20*"))[-1]
 
 
+def leer_catalogo(carpeta: Path, recurso: str, **kw) -> pd.DataFrame:
+    """Lee el catalogo en parquet (descargar_catalogos.py) o, si no esta, en CSV."""
+    pq = carpeta / f"{recurso}.parquet"
+    return pd.read_parquet(pq) if pq.exists() else pd.read_csv(carpeta / f"{recurso}.csv", **kw)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--radio-km", type=float, default=30)
@@ -65,8 +71,9 @@ def main() -> None:
     args = ap.parse_args()
 
     # --- municipios (DIVIPOLA) ---
-    div = pd.read_csv(ultima(RAIZ / "lakehouse/bronce/divipola") / "gdxc-w37w.csv",
-                      dtype={"cod_mpio": str, "cod_dpto": str})
+    div = leer_catalogo(ultima(RAIZ / "lakehouse/bronce/divipola"), "gdxc-w37w",
+                        dtype={"cod_mpio": str, "cod_dpto": str})
+    div["cod_mpio"], div["cod_dpto"] = div.cod_mpio.astype(str), div.cod_dpto.astype(str)
     for c in ("latitud", "longitud"):
         div[c] = pd.to_numeric(div[c].astype(str).str.replace(",", "."), errors="coerce")
     div["cod_dane_municipio"] = div.cod_mpio.str.zfill(5)
@@ -93,10 +100,10 @@ def main() -> None:
     est["codigoestacion"] = est.codigoestacion.str.zfill(10)
 
     # Altitud desde el catalogo (opcional)
-    cat = carpeta_est / "hp9r-jxuu.csv"
-    if cat.exists():
-        c = pd.read_csv(cat, dtype={"codigo": str}, usecols=["codigo", "altitud"])
-        c["codigo"] = c.codigo.str.zfill(10)
+    if (carpeta_est / "hp9r-jxuu.parquet").exists() or (carpeta_est / "hp9r-jxuu.csv").exists():
+        c = leer_catalogo(carpeta_est, "hp9r-jxuu", dtype={"codigo": str})[["codigo", "altitud"]]
+        c["codigo"] = c.codigo.astype(str).str.zfill(10)
+        c["altitud"] = pd.to_numeric(c.altitud, errors="coerce")
         est = est.merge(c.drop_duplicates("codigo").rename(columns={"codigo": "codigoestacion",
                                                                      "altitud": "altitud_estacion"}),
                         on="codigoestacion", how="left")
