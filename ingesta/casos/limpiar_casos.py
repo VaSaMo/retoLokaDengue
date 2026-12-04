@@ -71,6 +71,11 @@ def main() -> None:
     print(f"Descartados por EXTERIOR (casos de otros paises): {int(exterior.conteo.sum())} casos")
     df = df[df.departamento_ocurrencia.str.upper() != "EXTERIOR"].copy()
 
+    # 2c) "* DEPARTAMENTO. MUNICIPIO DESCONOCIDO" (codigos DD000): se sabe el departamento pero no el municipio.
+    sin_mun = df[df.cod_mun_o % 1000 == 0]
+    print(f"Descartados por MUNICIPIO DESCONOCIDO (codigos DD000): {int(sin_mun.conteo.sum())} casos")
+    df = df[df.cod_mun_o % 1000 != 0].copy()
+
     # 3) Llave y evento.
     df["cod_dane_municipio"] = df.cod_mun_o.astype(int).astype(str).str.zfill(5)
     df = df.rename(columns={"ano": "anio", "semana": "semana_epi"})
@@ -101,13 +106,17 @@ def main() -> None:
         out[c] = out[c].fillna(0).astype("int64")
 
     # 5) Poblacion (opcional).
-    if args.poblacion:
-        pob = pd.read_parquet(args.poblacion)
+    ruta_pob = args.poblacion or (RAIZ / "lakehouse/plata/poblacion.parquet")
+    if ruta_pob.exists():
+        pob = pd.read_parquet(ruta_pob)
         out = out.merge(pob[["cod_dane_municipio", "anio", "poblacion"]], on=["cod_dane_municipio", "anio"],
                         how="left")
+        out["poblacion"] = out["poblacion"].astype("Int64")
+        sin_pob = out[out.poblacion.isna()].cod_dane_municipio.unique()
+        print(f"Poblacion unida ({ruta_pob.name}). Municipios sin poblacion DANE: {len(sin_pob)} {list(sin_pob)[:5]}")
     else:
         out["poblacion"] = pd.array([pd.NA] * len(out), dtype="Int64")
-        print("Aviso: sin --poblacion, la columna poblacion queda nula.")
+        print("Aviso: no hay plata/poblacion.parquet (corre limpiar_poblacion.py); poblacion queda nula.")
 
     out = out[LLAVE + list(EVENTOS.values()) + ["poblacion"]].sort_values(LLAVE).reset_index(drop=True)
     destino = RAIZ / "lakehouse/plata/casos.parquet"

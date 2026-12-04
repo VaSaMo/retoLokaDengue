@@ -10,10 +10,10 @@ Rama: `feat/casos` · Carpetas: `ingesta/casos/`, `lakehouse/bronce/sivigila|pob
 
 - [x] Descargar SIVIGILA `wns8-p38i` (2022-2024) y `4hyg-wa9d` (2007-2022) a bronce, con fecha de descarga y README de la fuente
 - [ ] Confirmar con el companero que consiguio los datos de 2025: origen, formato, si trae municipio y semana
-- [ ] Descargar proyecciones de poblacion DANE por municipio y anio
+- [x] Descargar proyecciones de poblacion DANE por municipio y anio (`limpiar_poblacion.py`)
 - [x] Plata: pivotar eventos (`DENGUE`, `DENGUE GRAVE`, `MORTALIDAD POR DENGUE`) a columnas
 - [x] Plata: completar el calendario con ceros (municipio x semana)
-- [ ] Unir poblacion (opcion `--poblacion` de `limpiar_casos.py` lista, falta el archivo DANE)
+- [x] Unir poblacion (automatico en `limpiar_casos.py` si existe `plata/poblacion.parquet`)
 - [x] Verificar que los codigos de municipio coincidan entre los dos datasets de SIVIGILA (2022 identico en ambos)
 - [x] `python scripts/validar_contrato.py` en `[OK]` y README por fuente
 
