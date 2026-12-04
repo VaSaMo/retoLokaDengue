@@ -1,0 +1,473 @@
+{
+  "generado_en": "2026-12-04T23:06:54Z",
+  "version_modelo": "terr-0.4.0",
+  "fuente_datos": "entrega_modelo/casos.parquet@2025-S53",
+  "huella_fuente": "1816b1e23fcc9a27",
+  "es_datos_prueba": false,
+  "n_municipios_total": 1082,
+  "n_municipios_datos_suficientes": 1082,
+  "horizonte_semanas": 2,
+  "particion_temporal": {
+    "criterio_particion": "train<=2022 | val=2023 | test=2024-2025",
+    "brecha_purga_semanas": 2,
+    "train": {
+      "filas": 902388,
+      "inicio": [
+        2007,
+        1
+      ],
+      "fin": [
+        2022,
+        51
+      ]
+    },
+    "validacion": {
+      "filas": 55182,
+      "inicio": [
+        2023,
+        1
+      ],
+      "fin": [
+        2023,
+        51
+      ]
+    },
+    "test": {
+      "filas": 111446,
+      "inicio": [
+        2024,
+        1
+      ],
+      "fin": [
+        2025,
+        51
+      ]
+    },
+    "anios_test": [
+      2024,
+      2025
+    ]
+  },
+  "n_features": 35,
+  "tasa_brote_train": 0.026,
+  "tasa_brote_val": 0.07,
+  "tasa_brote_test": 0.093,
+  "regresion_casos": {
+    "modelo_seleccionado_en_validacion": "random_forest",
+    "seleccion_validacion": {
+      "ridge_lineal": {
+        "mae": 1.0076,
+        "rmse": 3.2223,
+        "score_combinado": 1.9532
+      },
+      "random_forest": {
+        "mae": 0.9602,
+        "rmse": 3.1982,
+        "score_combinado": 1.8995
+      },
+      "hist_gradient_boosting": {
+        "mae": 0.9587,
+        "rmse": 3.5006,
+        "score_combinado": 1.9883
+      }
+    },
+    "supera_naive_ultima_semana_test": false,
+    "intervalo_mondrian_80": {
+      "calibrado_en": "validacion",
+      "evaluado_en": "test_intacto",
+      "cuantiles_por_tramo": {
+        "0": {
+          "q_inf": -0.2645,
+          "q_sup": 1.0,
+          "modo": "aditivo",
+          "n_cal": 36418
+        },
+        "1-9": {
+          "q_inf": -1.0,
+          "q_sup": 1.3825,
+          "modo": "relativo",
+          "n_cal": 16569
+        },
+        "10-49": {
+          "q_inf": -0.4459,
+          "q_sup": 0.6341,
+          "modo": "relativo",
+          "n_cal": 1929
+        },
+        ">=50": {
+          "q_inf": -0.2949,
+          "q_sup": 0.3978,
+          "modo": "relativo",
+          "n_cal": 266
+        }
+      },
+      "cobertura_global_test": 0.9725,
+      "por_tramo_casos_reales": {
+        "0": {
+          "n_filas": 67220,
+          "cobertura": 0.9999,
+          "ancho_medio": 2.34
+        },
+        "1-9": {
+          "n_filas": 37021,
+          "cobertura": 0.9471,
+          "ancho_medio": 6.94
+        },
+        "10-49": {
+          "n_filas": 5776,
+          "cobertura": 0.8539,
+          "ancho_medio": 22.15
+        },
+        ">=50": {
+          "n_filas": 1429,
+          "cobertura": 0.8209,
+          "ancho_medio": 87.78
+        }
+      }
+    },
+    "modelos_test": {
+      "naive_ultima_semana": {
+        "mae": 1.438,
+        "rmse": 5.0423,
+        "mae_rel_vs_naive": 1.0,
+        "sesgo_medio": 0.0553,
+        "supera_baseline_naive": false,
+        "por_anio": {
+          "2024": {
+            "mae": 1.8558,
+            "rmse": 6.171,
+            "mae_rel_vs_naive": 1.0,
+            "sesgo_medio": 0.0357,
+            "supera_baseline_naive": false
+          },
+          "2025": {
+            "mae": 1.0121,
+            "rmse": 3.5385,
+            "mae_rel_vs_naive": 1.0,
+            "sesgo_medio": 0.0753,
+            "supera_baseline_naive": false
+          }
+        },
+        "donde_falla": "No anticipa giros de tendencia ni efecto rezagado del clima: llega siempre 2 semanas tarde al inicio y al pico de un brote."
+      },
+      "media_movil_4sem": {
+        "mae": 1.4992,
+        "rmse": 6.1992,
+        "mae_rel_vs_naive": 1.0425,
+        "sesgo_medio": 0.0879,
+        "supera_baseline_naive": false,
+        "por_anio": {
+          "2024": {
+            "mae": 1.9747,
+            "rmse": 7.5472,
+            "mae_rel_vs_naive": 1.0641,
+            "sesgo_medio": 0.0466,
+            "supera_baseline_naive": false
+          },
+          "2025": {
+            "mae": 1.0143,
+            "rmse": 4.4201,
+            "mae_rel_vs_naive": 1.0023,
+            "sesgo_medio": 0.1299,
+            "supera_baseline_naive": false
+          }
+        },
+        "donde_falla": "Suaviza ruido en semanas estables, pero reacciona aun mas lento que el naive cuando un brote crece exponencialmente."
+      },
+      "misma_semana_anio_anterior": {
+        "mae": 5.0822,
+        "rmse": 28.4136,
+        "mae_rel_vs_naive": 3.5341,
+        "sesgo_medio": 0.1069,
+        "supera_baseline_naive": false,
+        "por_anio": {
+          "2024": {
+            "mae": 5.0823,
+            "rmse": 27.9604,
+            "mae_rel_vs_naive": 2.7385,
+            "sesgo_medio": -3.2168,
+            "supera_baseline_naive": false
+          },
+          "2025": {
+            "mae": 5.0821,
+            "rmse": 28.8683,
+            "mae_rel_vs_naive": 5.0216,
+            "sesgo_medio": 3.4958,
+            "supera_baseline_naive": false
+          }
+        },
+        "donde_falla": "Falla drasticamente ante cambios de regimen interanuales (como el brote record de 2024 de ~309 mil casos frente al descenso de 2025 de ~120 mil casos)."
+      },
+      "ridge_lineal": {
+        "mae": 1.4157,
+        "rmse": 4.8151,
+        "mae_rel_vs_naive": 0.9845,
+        "sesgo_medio": -0.0327,
+        "supera_baseline_naive": true,
+        "por_anio": {
+          "2024": {
+            "mae": 1.8365,
+            "rmse": 5.8474,
+            "mae_rel_vs_naive": 0.9896,
+            "sesgo_medio": -0.1494,
+            "supera_baseline_naive": true
+          },
+          "2025": {
+            "mae": 0.9867,
+            "rmse": 3.4586,
+            "mae_rel_vs_naive": 0.975,
+            "sesgo_medio": 0.0862,
+            "supera_baseline_naive": true
+          }
+        },
+        "donde_falla": "Asume relaciones lineales y aporta solo mejora moderada sobre el naive en conteo puntual; ademas no capturara curvas no lineales de temperatura/lluvia cuando se integre el clima IDEAM."
+      },
+      "random_forest": {
+        "mae": 1.4485,
+        "rmse": 8.9469,
+        "mae_rel_vs_naive": 1.0073,
+        "sesgo_medio": -0.0963,
+        "supera_baseline_naive": false,
+        "por_anio": {
+          "2024": {
+            "mae": 1.9386,
+            "rmse": 12.1139,
+            "mae_rel_vs_naive": 1.0446,
+            "sesgo_medio": -0.2878,
+            "supera_baseline_naive": false
+          },
+          "2025": {
+            "mae": 0.9489,
+            "rmse": 3.4695,
+            "mae_rel_vs_naive": 0.9376,
+            "sesgo_medio": 0.099,
+            "supera_baseline_naive": true
+          }
+        },
+        "donde_falla": "No extrapola por encima del maximo historico visto en entrenamiento (subestima brotes record como 2024) y requiere imputacion para semanas sin estacion IDEAM."
+      },
+      "hist_gradient_boosting": {
+        "mae": 1.4162,
+        "rmse": 9.6355,
+        "mae_rel_vs_naive": 0.9848,
+        "sesgo_medio": -0.6058,
+        "supera_baseline_naive": true,
+        "por_anio": {
+          "2024": {
+            "mae": 1.9243,
+            "rmse": 13.1659,
+            "mae_rel_vs_naive": 1.0369,
+            "sesgo_medio": -1.0038,
+            "supera_baseline_naive": false
+          },
+          "2025": {
+            "mae": 0.8982,
+            "rmse": 3.2812,
+            "mae_rel_vs_naive": 0.8875,
+            "sesgo_medio": -0.2,
+            "supera_baseline_naive": true
+          }
+        },
+        "donde_falla": "Con objetivo log1p(casos) predice cerca de la mediana (sesgo negativo en brotes grandes) y como modelo de arboles no extrapola picos sin precedente historico como 2024."
+      }
+    }
+  },
+  "clasificacion_brote": {
+    "modelo_seleccionado_en_validacion": "hist_gradient_boosting_clf",
+    "seleccion_validacion": {
+      "regresion_logistica": {
+        "precision": 0.3905,
+        "recall": 0.9498,
+        "f1": 0.5535,
+        "pr_auc": 0.782,
+        "brier_score": 0.0874
+      },
+      "random_forest_clf": {
+        "precision": 0.4558,
+        "recall": 0.9239,
+        "f1": 0.6105,
+        "pr_auc": 0.7846,
+        "brier_score": 0.0605
+      },
+      "hist_gradient_boosting_clf": {
+        "precision": 0.8208,
+        "recall": 0.5812,
+        "f1": 0.6805,
+        "pr_auc": 0.7987,
+        "brier_score": 0.0282
+      }
+    },
+    "definicion_brote": "Canal endemico Bortman / INS (Persona 3): casos en t+h > max(limite superior IC 95% alrededor de la media geometrica de los ultimos 7 anios previos en esa semana, 5).",
+    "alerta_temprana_test": {
+      "n_brotes_totales_test": 10366,
+      "n_inicios_nuevos_test": 2899,
+      "comparacion_inicios_nuevos": {
+        "naive_persistencia": {
+          "recall_inicios_nuevos": 0.0,
+          "precision_en_no_brote": 0.0,
+          "alertas_emitidas_no_brote": 0
+        },
+        "modelo_prob_ge_0_30": {
+          "recall_inicios_nuevos": 0.3077,
+          "precision_en_no_brote": 0.4276,
+          "alertas_emitidas_no_brote": 2086
+        },
+        "modelo_prob_ge_0_60": {
+          "recall_inicios_nuevos": 0.0141,
+          "precision_en_no_brote": 0.5942,
+          "alertas_emitidas_no_brote": 69
+        },
+        "semaforo_medio_o_alto": {
+          "recall_inicios_nuevos": 0.7954,
+          "precision_en_no_brote": 0.1997,
+          "alertas_emitidas_no_brote": 11549
+        },
+        "semaforo_alto": {
+          "recall_inicios_nuevos": 0.1407,
+          "precision_en_no_brote": 0.5191,
+          "alertas_emitidas_no_brote": 786
+        }
+      },
+      "tasa_brote_real_por_nivel": {
+        "alto": {
+          "n_filas": 9558,
+          "tasa_brote_real": 0.7664
+        },
+        "medio": {
+          "n_filas": 12530,
+          "tasa_brote_real": 0.1954
+        },
+        "bajo": {
+          "n_filas": 89358,
+          "tasa_brote_real": 0.0066
+        }
+      },
+      "calibracion_probabilidad": {
+        "<0.30": {
+          "n_filas": 99813,
+          "prob_media": 0.0213,
+          "frecuencia_brote_real": 0.0225
+        },
+        "0.30-0.60": {
+          "n_filas": 5151,
+          "prob_media": 0.436,
+          "frecuencia_brote_real": 0.4774
+        },
+        "0.60-0.90": {
+          "n_filas": 3893,
+          "prob_media": 0.7489,
+          "frecuencia_brote_real": 0.7991
+        },
+        ">=0.90": {
+          "n_filas": 2589,
+          "prob_media": 0.9448,
+          "frecuencia_brote_real": 0.9846
+        }
+      }
+    },
+    "modelos_test": {
+      "naive_persistencia": {
+        "precision": 0.708,
+        "recall": 0.7203,
+        "f1": 0.7141,
+        "pr_auc": 0.536,
+        "brier_score": 0.0536,
+        "por_anio": {
+          "2024": {
+            "precision": 0.7463,
+            "recall": 0.7507,
+            "f1": 0.7485,
+            "pr_auc": 0.5942,
+            "brier_score": 0.0686
+          },
+          "2025": {
+            "precision": 0.6043,
+            "recall": 0.6346,
+            "f1": 0.6191,
+            "pr_auc": 0.4014,
+            "brier_score": 0.0384
+          }
+        },
+        "donde_falla": "Vigilancia reactiva (esperar a que la semana actual supere el limite superior IC 95% de la media geometrica): detecta 0% de inicios nuevos de brote con 2 semanas de anticipacion."
+      },
+      "regresion_logistica": {
+        "precision": 0.3541,
+        "recall": 0.9713,
+        "f1": 0.519,
+        "pr_auc": 0.8147,
+        "brier_score": 0.1344,
+        "por_anio": {
+          "2024": {
+            "precision": 0.376,
+            "recall": 0.9824,
+            "f1": 0.5439,
+            "pr_auc": 0.8521,
+            "brier_score": 0.1794
+          },
+          "2025": {
+            "precision": 0.3021,
+            "recall": 0.9403,
+            "f1": 0.4573,
+            "pr_auc": 0.6912,
+            "brier_score": 0.0886
+          }
+        },
+        "donde_falla": "Frontera lineal que dispara demasiadas falsas alarmas (baja precision) y no captura interacciones no lineales entre aceleracion local, onda departamental y clima."
+      },
+      "random_forest_clf": {
+        "precision": 0.4614,
+        "recall": 0.9367,
+        "f1": 0.6182,
+        "pr_auc": 0.8162,
+        "brier_score": 0.079,
+        "por_anio": {
+          "2024": {
+            "precision": 0.5198,
+            "recall": 0.9426,
+            "f1": 0.6701,
+            "pr_auc": 0.8543,
+            "brier_score": 0.0922
+          },
+          "2025": {
+            "precision": 0.3482,
+            "recall": 0.92,
+            "f1": 0.5052,
+            "pr_auc": 0.7044,
+            "brier_score": 0.0656
+          }
+        },
+        "donde_falla": "Probabilidades menos calibradas en eventos desbalanceados y requiere imputacion cuando faltan estaciones climaticas."
+      },
+      "hist_gradient_boosting_clf": {
+        "precision": 0.8262,
+        "recall": 0.6284,
+        "f1": 0.7139,
+        "pr_auc": 0.8325,
+        "brier_score": 0.0339,
+        "por_anio": {
+          "2024": {
+            "precision": 0.8526,
+            "recall": 0.6645,
+            "f1": 0.7469,
+            "pr_auc": 0.8672,
+            "brier_score": 0.0439
+          },
+          "2025": {
+            "precision": 0.7441,
+            "recall": 0.5265,
+            "f1": 0.6167,
+            "pr_auc": 0.718,
+            "brier_score": 0.0236
+          }
+        },
+        "donde_falla": "Mejor PR-AUC y calibracion, pero el nivel 'alto' (>=0.6) captura sobre todo brotes en curso; la alerta temprana de brotes nuevos recae en 'medio' (>=0.3). En operacion real la semana t llega incompleta por retraso de notificacion SIVIGILA."
+      }
+    }
+  },
+  "limitaciones_clave": [
+    "Retraso de notificacion: se entrena y evalua con series consolidadas de SIVIGILA; en tiempo real la semana t llega incompleta.",
+    "El valor cuantitativo fuerte esta en la alerta temprana de brotes (PR-AUC y deteccion de inicios nuevos frente a 0% de vigilancia reactiva), no en el conteo puntual.",
+    "El canal endemico usa el metodo de media geometrica e IC 95% (t de Student, 7 anios previos por municipio y semana, transformacion ln(x+1)) con piso operativo de 5 casos para evitar falsas alarmas por 1-4 casos aislados.",
+    "Sin clima IDEAM todavia: al unirse clima.parquet en lakehouse/oro/ el modelo incorporara lluvia, temperatura y humedad rezagadas automaticamente."
+  ]
+}
