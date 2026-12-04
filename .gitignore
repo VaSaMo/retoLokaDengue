@@ -1,0 +1,48 @@
+# Secretos y configuración local
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Datos originales y pesados (se descargan con código y se documentan en data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+
+# Índices y modelos generados (se regeneran con los comandos del README)
+chroma/
+*.faiss
+*.pkl
+*.joblib
+models/
+
+# Base de datos local de reportes
+*.sqlite
+*.sqlite3
+*.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# --- Lakehouse (datos pesados se regeneran con ingesta/) ---
+lakehouse/bronce/*/*/
+lakehouse/plata/*.parquet
+lakehouse/oro/*.parquet
