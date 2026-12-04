@@ -28,6 +28,20 @@ docs/                                     contrato y decisiones
 app/  modelo/                             otros equipos
 ```
 
+## Reproducir todo (resumen)
+```powershell
+# Clima (IDEAM): lento, la API da timeouts en anios viejos; es reanudable
+python ingesta/clima/descargar_catalogos.py
+python ingesta/clima/descargar_ideam.py lluvia      # y temperatura, humedad
+python ingesta/clima/estaciones_desde_bronce.py
+python ingesta/clima/cruzar_estaciones.py
+python ingesta/clima/construir_clima.py
+# Casos: ver ingesta/casos/ y entrega_modelo/LEEME.md (casos.parquet ya viene en entrega_modelo/)
+python scripts/validar_contrato.py
+python scripts/construir_oro.py                    # escribe lakehouse/oro/dengue_municipio_semana.parquet
+```
+Cobertura real del clima por anio: [lakehouse/plata/README.md](lakehouse/plata/README.md). Diapositivas del pipeline y de cobertura: [docs/presentacion/pipeline.html](docs/presentacion/pipeline.html).
+
 ## Flujo de trabajo
 1. Cada uno trabaja en su rama (`feat/casos`, `feat/clima`) y solo toca sus carpetas.
 2. Antes de merge: `python scripts/validar_contrato.py` debe dar `[OK]`.
