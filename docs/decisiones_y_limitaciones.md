@@ -42,7 +42,7 @@ Resumen consolidado del trabajo de datos (casos y clima). El detalle por fuente 
 **Clima**
 - Los datasets abiertos son de estaciones **automaticas** (~600 a 900 distintas), no las 19.870 del catalogo.
 - **Antes de 2019-2020 el clima abierto no es consultable** (la API se agota).
-- Cobertura de descarga **parcial** al momento de escribir esto: temperatura y humedad desde 2019-09, lluvia desde mediados de 2023 (las descargas siguen).
+- Cobertura de descarga **parcial** al momento de escribir esto: temperatura y humedad desde 2019-09, lluvia desde mediados de 2022 (las descargas siguen).
 - **La red de estaciones cambia mucho:** en una semana de muestra, temperatura 313 estaciones (jun-2020), 84 (dic-2023), 79 (jun-2024), 363 (dic-2025). Hay semanas con poco o ningun dato; `n_estaciones` indica el respaldo de cada fila.
 - La lista de estaciones de `estaciones_con_datos.py` sale de ventanas muestreadas y puede perder alguna; la lista real sale de los datos descargados.
 - Un valor de lluvia semanal de ~988 mm aparece justo bajo el tope de 1.000 mm: revisar si el modelo da resultados raros.
