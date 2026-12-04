@@ -39,8 +39,8 @@ Una fila por municipio y semana, **calendario completo**.
 |---|---|---|
 | `cod_dane_municipio`, `anio`, `semana_epi` | ver seccion 2 | |
 | `casos_dengue` | entero >= 0 | SIVIGILA evento `DENGUE`. |
-| `casos_dengue_grave` | entero >= 0 | SIVIGILA evento `DENGUE GRAVE` (es un evento aparte, hay que pivotar). |
-| `casos_mortalidad` | entero >= 0 | SIVIGILA evento `MORTALIDAD POR DENGUE`. |
+| `casos_dengue_grave` | entero >= 0, **nulo permitido** | SIVIGILA evento `DENGUE GRAVE` (es un evento aparte, hay que pivotar). **Nulo = no disponible** (anio 2025: los microdatos descargados son solo del evento 210). |
+| `casos_mortalidad` | entero >= 0, **nulo permitido** | SIVIGILA evento `MORTALIDAD POR DENGUE`. Nulo = no disponible (igual que arriba). |
 | `poblacion` | entero > 0 | Proyeccion DANE del anio. Nulo si no hay dato. |
 
 **Semanas sin casos = 0, no nulo.** SIVIGILA solo trae las semanas con casos: hay que completar el calendario.
@@ -65,7 +65,7 @@ Una fila por municipio y semana **donde haya al menos una estacion**.
 
 ## 6. Rango y formato
 
-- Anios: 2007 a 2024 (mas 2025-2026 si llega el archivo).
+- Anios: 2007 a 2025 en casos (2007-2024 de SIVIGILA abierto, 2025 desde microdatos del INS). 2026 no disponible todavia.
 - Formato: Parquet. Consulta con DuckDB.
 - Bronce: datos **tal como llegan**, 1 subcarpeta por fuente y 1 subcarpeta por fecha de descarga (`AAAA-MM-DD`), mas un `README.md` **en la carpeta de la fuente** (`bronce/<fuente>/README.md`, no dentro de la carpeta con fecha, que no se sube a git) con origen (URL o ID), fecha, version, periodicidad, cobertura y limitaciones.
 
@@ -80,10 +80,11 @@ Una fila por municipio y semana **donde haya al menos una estacion**.
 | IDEAM humedad | datos.gov.co `uext-mhny` | **No usar `xh2z-7kiv`** (es solo un grafico). |
 | IDEAM estaciones | catalogo nacional de estaciones del IDEAM | Trae municipio por nombre y coordenadas, **sin codigo DANE**: hay que cruzar por nombre normalizado o por distancia. |
 | Poblacion | proyecciones DANE | Por confirmar el archivo exacto. |
-| 2025-2026 | por confirmar | No hay fuente abierta municipal en datos.gov.co. Preguntar al companero que la consiguio. |
+| 2020-2025 microdatos | `Datos_AAAA_210.xlsx` (INS, un caso por fila) | Solo evento 210 (dengue). Agregados por `COD_DPTO_O*1000+COD_MUN_O`, `ANO`, `SEMANA` reproducen SIVIGILA abierto con 0 diferencias en 2020-2024; se usan para 2025. **Datos personales: no subir al repo.** 2026 no esta. |
 
 ## 8. Cambios al contrato
 
 | Fecha | Quien | Cambio |
 |---|---|---|
 | 2026-12-04 | inicial | Version 1 |
+| 2026-12-04 | Persona A | `casos_dengue_grave` y `casos_mortalidad` admiten nulo (= no disponible); casos llega hasta 2025 |

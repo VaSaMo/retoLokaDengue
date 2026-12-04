@@ -45,12 +45,39 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bronce", type=Path)
     ap.add_argument("--poblacion", type=Path)
+    ap.add_argument("--salida", type=Path, help="parquet de salida (por defecto lakehouse/plata/casos.parquet)")
     args = ap.parse_args()
 
     carpeta = args.bronce or sorted((RAIZ / "lakehouse/bronce/sivigila").glob("20*"))[-1]
     print(f"Bronce: {carpeta}")
     df = leer_bronce(carpeta)
     n_bruto = len(df)
+
+    # 0) Anios que SIVIGILA abierto aun no trae: se agregan desde los microdatos (evento 210).
+    #    Verificado: para 2020-2024 los microdatos agregados por (cod_dpto*1000+cod_mun, ano, semana)
+    #    reproducen el agregado oficial con 0 diferencias.
+    anios_solo_dengue: list[int] = []
+    micro = sorted((RAIZ / "lakehouse/bronce/sivigila_microdatos").glob("20*"))
+    if micro:
+        ultimo_agregado = int(df.ano.max())
+        extra = []
+        for ruta in sorted(micro[-1].glob("Datos_*_210.parquet")):
+            anio = int(ruta.stem.split("_")[1])
+            if anio <= ultimo_agregado:
+                continue
+            m = pd.read_parquet(ruta, columns=["ANO", "SEMANA", "COD_DPTO_O", "COD_MUN_O"])
+            dpto = m.COD_DPTO_O.astype(int)
+            g = (pd.DataFrame({"cod_mun_o": dpto * 1000 + m.COD_MUN_O.astype(int),
+                               "ano": m.ANO.astype(int), "semana": m.SEMANA.astype(int),
+                               "exterior": dpto == 1})
+                   .groupby(["cod_mun_o", "ano", "semana", "exterior"]).size().rename("conteo").reset_index())
+            g["nombre_evento"] = "DENGUE"
+            g["departamento_ocurrencia"] = g.exterior.map({True: "EXTERIOR", False: "COLOMBIA"})
+            extra.append(g.drop(columns="exterior"))
+            anios_solo_dengue.append(anio)
+            print(f"Microdatos {anio}: {int(g.conteo.sum())} casos de dengue agregados (sin dengue grave ni mortalidad)")
+        if extra:
+            df = pd.concat([df] + extra, ignore_index=True)
 
     # 1) Traslape entre datasets: mismo (municipio, anio, semana, evento) -> debe traer el mismo conteo.
     k = ["cod_mun_o", "ano", "semana", "nombre_evento"]
@@ -104,6 +131,10 @@ def main() -> None:
     out = cal.merge(ancho.reset_index(), on=LLAVE, how="left")
     for c in EVENTOS.values():
         out[c] = out[c].fillna(0).astype("int64")
+    # Anios agregados desde microdatos del evento 210: dengue grave y mortalidad NO estan disponibles (nulo, no 0).
+    for c in ("casos_dengue_grave", "casos_mortalidad"):
+        out[c] = out[c].astype("Int64")
+        out.loc[out.anio.isin(anios_solo_dengue), c] = pd.NA
 
     # 5) Poblacion (opcional).
     ruta_pob = args.poblacion or (RAIZ / "lakehouse/plata/poblacion.parquet")
@@ -119,11 +150,11 @@ def main() -> None:
         print("Aviso: no hay plata/poblacion.parquet (corre limpiar_poblacion.py); poblacion queda nula.")
 
     out = out[LLAVE + list(EVENTOS.values()) + ["poblacion"]].sort_values(LLAVE).reset_index(drop=True)
-    destino = RAIZ / "lakehouse/plata/casos.parquet"
+    destino = args.salida or (RAIZ / "lakehouse/plata/casos.parquet")
     out.to_parquet(destino, index=False)
 
     total_in = int(df.conteo.sum())
-    total_out = int(out[["casos_dengue", "casos_dengue_grave", "casos_mortalidad"]].sum().sum())
+    total_out = int(out[["casos_dengue", "casos_dengue_grave", "casos_mortalidad"]].sum().sum())  # NA no suma
     assert total_in == total_out, f"Se perdieron casos: {total_in} vs {total_out}"
     print(f"Plata: {len(out)} filas, {len(municipios)} municipios, {len(semanas)} semanas "
           f"({semanas[0]} a {semanas[-1]}), casos conservados: {total_out}")

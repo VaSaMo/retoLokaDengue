@@ -18,7 +18,8 @@ LLAVE = ["cod_dane_municipio", "anio", "semana_epi"]
 ESQUEMAS = {
     "casos": {
         "columnas": LLAVE + ["casos_dengue", "casos_dengue_grave", "casos_mortalidad", "poblacion"],
-        "sin_nulos": LLAVE + ["casos_dengue", "casos_dengue_grave", "casos_mortalidad"],
+        # casos_dengue_grave y casos_mortalidad pueden ser nulos = "no disponible" (anios 2025+ desde microdatos).
+        "sin_nulos": LLAVE + ["casos_dengue"],
         "no_negativas": ["casos_dengue", "casos_dengue_grave", "casos_mortalidad"],
     },
     "clima": {
