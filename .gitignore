@@ -46,3 +46,4 @@ Thumbs.db
 lakehouse/bronce/*/*/
 lakehouse/plata/*.parquet
 lakehouse/oro/*.parquet
+lakehouse/plata/_aux/

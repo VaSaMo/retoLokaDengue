@@ -21,10 +21,10 @@ Rama: `feat/casos` · Carpetas: `ingesta/casos/`, `lakehouse/bronce/sivigila|pob
 
 Rama: `feat/clima` · Carpetas: `ingesta/clima/`, `lakehouse/bronce/ideam_*`, `lakehouse/plata/clima.parquet`
 
-- [ ] Catalogo nacional de estaciones IDEAM (municipio, latitud, longitud) a bronce
-- [ ] Descargar lluvia `s54a-sgyg`, temperatura `sbwg-7ju4` y humedad `uext-mhny` **agregados en el servidor** (`$select`/`$group` por estacion y dia, siempre con `$where` por fecha; sin filtro se cuelga)
-- [ ] Cruce estacion -> `cod_dane_municipio` (nombre normalizado o distancia)
-- [ ] Plata: agregacion semanal con `scripts/semana_epi.py` (no reimplementar), nulos donde no hay dato
+- [x] Catalogo nacional de estaciones IDEAM (municipio, latitud, longitud) a bronce
+- [ ] Descargar lluvia `s54a-sgyg`, temperatura `sbwg-7ju4` y humedad `uext-mhny` **agregados en el servidor** (`$select`/`$group` por estacion y dia, siempre con `$where` por fecha; sin filtro se cuelga) *(parcial: lluvia solo 2024-12 en adelante; temp y humedad desde 2019-09; faltan años anteriores, la API da timeout)*
+- [x] Cruce estacion -> `cod_dane_municipio` (nombre normalizado o distancia)
+- [x] Plata: agregacion semanal con `scripts/semana_epi.py` (no reimplementar), nulos donde no hay dato
 - [ ] `python scripts/validar_contrato.py` en `[OK]` y README por fuente
 
 ## Juntos
