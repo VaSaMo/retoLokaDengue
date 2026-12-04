@@ -22,6 +22,11 @@ def _inicio_semana_1(anio: int) -> date:
     return domingo if dias_en_anio >= 4 else domingo + timedelta(days=7)
 
 
+def semanas_en_anio(anio: int) -> int:
+    """Numero de semanas epidemiologicas del anio (52 o 53)."""
+    return (_inicio_semana_1(anio + 1) - _inicio_semana_1(anio)).days // 7
+
+
 def anio_semana_epi(d: date | datetime) -> tuple[int, int]:
     """Devuelve (anio_epi, semana_epi) para una fecha."""
     if isinstance(d, datetime):
