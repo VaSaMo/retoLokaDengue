@@ -1,0 +1,121 @@
+{
+  "_aviso": "DATOS SINTETICOS DE DEMOSTRACION. Ninguna cifra de este archivo es real ni epidemiologicamente valida. Generado a mano por Persona 4 para desbloquear la app. Se reemplaza por data/predicciones/territoriales.json de Persona 5.",
+  "generado_en": "2026-12-04T00:00:00Z",
+  "version_modelo": "STUB-SIN-MODELO",
+  "fuente_datos": "ninguna - valores inventados a mano",
+  "anio": 2026,
+  "semana_epi": 49,
+  "horizonte_semanas": 2,
+  "municipios": [
+    {
+      "cod_dane_municipio": "05001",
+      "nombre": "Medellin",
+      "prob_brote": 0.72,
+      "nivel": "alto",
+      "casos_esperados": 134,
+      "intervalo_casos": [98, 180],
+      "casos_ultima_semana": 89,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "76001",
+      "nombre": "Cali",
+      "prob_brote": 0.81,
+      "nivel": "alto",
+      "casos_esperados": 210,
+      "intervalo_casos": [160, 275],
+      "casos_ultima_semana": 173,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "73001",
+      "nombre": "Ibague",
+      "prob_brote": 0.54,
+      "nivel": "medio",
+      "casos_esperados": 61,
+      "intervalo_casos": [38, 92],
+      "casos_ultima_semana": 47,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "50001",
+      "nombre": "Villavicencio",
+      "prob_brote": 0.49,
+      "nivel": "medio",
+      "casos_esperados": 55,
+      "intervalo_casos": [30, 88],
+      "casos_ultima_semana": 52,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "41001",
+      "nombre": "Neiva",
+      "prob_brote": 0.38,
+      "nivel": "medio",
+      "casos_esperados": 34,
+      "intervalo_casos": [18, 57],
+      "casos_ultima_semana": 31,
+      "datos_suficientes": true,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "68001",
+      "nombre": "Bucaramanga",
+      "prob_brote": 0.21,
+      "nivel": "bajo",
+      "casos_esperados": 18,
+      "intervalo_casos": [7, 33],
+      "casos_ultima_semana": 15,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "08001",
+      "nombre": "Barranquilla",
+      "prob_brote": 0.17,
+      "nivel": "bajo",
+      "casos_esperados": 22,
+      "intervalo_casos": [9, 41],
+      "casos_ultima_semana": 20,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "23001",
+      "nombre": "Monteria",
+      "prob_brote": 0.12,
+      "nivel": "bajo",
+      "casos_esperados": 11,
+      "intervalo_casos": [3, 24],
+      "casos_ultima_semana": 9,
+      "datos_suficientes": true,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "05088",
+      "nombre": "Bello",
+      "prob_brote": 0.91,
+      "nivel": "sin_datos",
+      "casos_esperados": null,
+      "intervalo_casos": null,
+      "casos_ultima_semana": null,
+      "datos_suficientes": false,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "05360",
+      "nombre": "Itagui",
+      "prob_brote": null,
+      "nivel": "sin_datos",
+      "casos_esperados": null,
+      "intervalo_casos": null,
+      "casos_ultima_semana": null,
+      "datos_suficientes": false,
+      "confianza": "baja"
+    }
+  ]
+}

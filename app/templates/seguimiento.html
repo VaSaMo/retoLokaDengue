@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Seguimiento diario - Alerta Dengue{% endblock %}
+{% block contenido %}
+<h1>Seguimiento diario</h1>
+
+<div class="pendiente" role="note">
+  <h2>Pendiente</h2>
+  <p>
+    Flujo de ~30 segundos. Las preguntas y su orden los define el Equipo B;
+    la persistencia por dia la implementa Persona 4 cuando esas preguntas existan.
+  </p>
+  <p>Decisiones ya tomadas:</p>
+  <ul>
+    <li>Mismo motor de reglas. El seguimiento no tiene logica clinica propia.</li>
+    <li>Un reporte por dia, con el mismo contrato anonimizado.</li>
+    <li>
+      Si en cualquier dia dispara un signo de alarma, la salida es urgencias,
+      sin importar lo que dijeron los dias anteriores.
+    </li>
+    <li>Sin notificaciones push en el prototipo.</li>
+  </ul>
+</div>
+{% endblock %}

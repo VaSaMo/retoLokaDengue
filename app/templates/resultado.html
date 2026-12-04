@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}Orientacion - Alerta Dengue{% endblock %}
+{% block contenido %}
+
+<div class="resultado salida-{{ resultado.salida|lower }}" role="status">
+  <h1>
+    {% if resultado.salida == "URGENCIAS" %}Acuda a urgencias
+    {% elif resultado.salida == "VIGILANCIA" %}Vigile sus sintomas
+    {% else %}Manejo en casa
+    {% endif %}
+  </h1>
+</div>
+
+{% if resultado.motivos %}
+<h2>Por que</h2>
+<ul>
+  {% for m in resultado.motivos %}<li>{{ m }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+{% if resultado.campos_faltantes %}
+<p class="meta">
+  Datos no suministrados: {{ resultado.campos_faltantes|join(", ") }}.
+</p>
+{% endif %}
+
+{% if municipio and municipio.datos_suficientes %}
+<h2>Contexto de su municipio</h2>
+<p>
+  {{ municipio.nombre }} esta en riesgo
+  {% if municipio.nivel == "sin_datos" %}no estimado{% else %}{{ municipio.nivel }}{% endif %}
+  para las proximas semanas.
+</p>
+<p class="meta">
+  El riesgo del municipio es contexto. No cambia la orientacion de arriba:
+  las reglas clinicas mandan.
+</p>
+{% endif %}
+
+{% if error_guardado %}
+<p class="banner-alerta" role="alert">
+  El reporte no se guardo: {{ error_guardado }}
+</p>
+{% endif %}
+
+<h2>Trazabilidad</h2>
+<ul class="meta">
+  <li>Version de reglas: <code>{{ resultado.version_reglas }}</code></li>
+  <li>Reglas disparadas: {{ resultado.reglas_disparadas|join(", ") or "ninguna" }}</li>
+  <li>Reglas validadas: {{ "si" if resultado.reglas_validadas else "no" }}</li>
+</ul>
+
+<p><a href="/seguimiento" class="boton-principal">Activar seguimiento diario</a></p>
+<p><a href="/reportar">Hacer otro reporte</a></p>
+{% endblock %}

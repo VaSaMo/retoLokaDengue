@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Reportar sintomas - Alerta Dengue{% endblock %}
+{% block contenido %}
+<h1>Reportar sintomas</h1>
+
+<form method="post" action="/reportar" class="formulario">
+
+  <fieldset>
+    <legend>Su municipio</legend>
+    <label for="cod_dane">Municipio</label>
+    <select id="cod_dane" name="cod_dane_municipio" required>
+      <option value="">Seleccione</option>
+      {% for m in municipios %}
+        <option value="{{ m.cod_dane }}">{{ m.nombre }}</option>
+      {% endfor %}
+    </select>
+    <p class="meta">
+      Solo municipio. No pedimos barrio ni direccion.
+      Lista provisional: viene del archivo de predicciones.
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Edad</legend>
+    <label for="rango_edad">Rango de edad</label>
+    <select id="rango_edad" name="rango_edad" required>
+      <option value="">Seleccione</option>
+      {% for r in rangos_edad %}
+        <option value="{{ r }}">{{ r }} anios</option>
+      {% endfor %}
+    </select>
+    <p class="meta">En bandas, no edad exacta.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dia de enfermedad</legend>
+    <label for="dia">Cuantos dias lleva con sintomas</label>
+    <input id="dia" name="dia_enfermedad" type="number" min="1" max="14"
+           inputmode="numeric" required>
+  </fieldset>
+
+  <fieldset>
+    <legend>Sintomas</legend>
+    {% if sintomas %}
+      {# Esta lista se genera desde reglas.yaml, no es una lista propia de la UI.
+         Si el Equipo B agrega un sintoma al yaml, aparece aqui sin tocar codigo:
+         el formulario y las reglas no pueden desalinearse. #}
+      {% for s in sintomas %}
+        <label class="casilla">
+          <input type="checkbox" name="sintomas" value="{{ s }}">
+          {{ s.replace("_", " ") }}
+        </label>
+      {% endfor %}
+      <p class="meta">
+        Etiquetas provisionales: son los ids tecnicos del yaml. El Equipo B
+        escribe el texto que ve el usuario.
+      </p>
+    {% else %}
+      <p class="pendiente">No hay sintomas declarados en reglas.yaml todavia.</p>
+    {% endif %}
+  </fieldset>
+
+  <button type="submit" class="boton-principal">Ver orientacion</button>
+</form>
+{% endblock %}

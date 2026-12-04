@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}Riesgo por municipio - Alerta Dengue{% endblock %}
+{% block contenido %}
+<h1>Riesgo por municipio</h1>
+
+{% if riesgo.es_demo %}
+<p class="banner-alerta" role="alert">
+  <strong>Datos de demostracion.</strong>
+  {{ riesgo.aviso_carga }}
+  Ninguna cifra de esta pantalla es real.
+</p>
+{% endif %}
+
+<p class="meta">
+  Horizonte: proximas {{ riesgo.horizonte_semanas or "?" }} semanas.
+  Semana epidemiologica {{ riesgo.semana_epi or "?" }} de {{ riesgo.anio or "?" }}.
+  Modelo <code>{{ riesgo.version_modelo }}</code>.
+  {% if riesgo.edad_horas is not none %}
+    Actualizado hace {{ riesgo.edad_horas|round(0)|int }} h.
+  {% endif %}
+</p>
+
+<ul class="lista-municipios">
+  {% for m in riesgo.municipios %}
+  <li class="municipio nivel-{{ m.nivel }}">
+    <span class="etiqueta-nivel">
+      {# El nivel se dice con texto, no solo con color: daltonismo y lectores de
+         pantalla. Tampoco se recalcula en la app: lo define Persona 5. #}
+      {% if m.nivel == "alto" %}Riesgo alto
+      {% elif m.nivel == "medio" %}Riesgo medio
+      {% elif m.nivel == "bajo" %}Riesgo bajo
+      {% else %}Sin datos
+      {% endif %}
+    </span>
+    <h2>{{ m.nombre }}</h2>
+    <p class="meta">DANE {{ m.cod_dane }}</p>
+
+    {% if m.datos_suficientes %}
+      <p>
+        {% if m.casos_esperados is not none %}
+          Casos esperados: <strong>{{ m.casos_esperados }}</strong>
+          {% if m.intervalo_casos %}
+            (entre {{ m.intervalo_casos[0] }} y {{ m.intervalo_casos[1] }})
+          {% endif %}
+        {% endif %}
+      </p>
+      {% if m.casos_ultima_semana is not none %}
+        <p class="meta">Ultima semana observada: {{ m.casos_ultima_semana }} casos.</p>
+      {% endif %}
+      {% if m.confianza %}
+        <p class="meta">Confianza del modelo: {{ m.confianza }}.</p>
+      {% endif %}
+    {% else %}
+      <p>No hay suficiente historia para estimar riesgo en este municipio.</p>
+      <p class="meta">Sin datos no es lo mismo que riesgo bajo.</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

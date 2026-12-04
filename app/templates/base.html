@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Alerta Dengue{% endblock %}</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <a class="marca" href="/">Alerta Dengue</a>
+</header>
+
+<!-- Aviso en el layout base, no por pantalla: asi una pantalla nueva no puede
+     olvidarlo. Principio no negociable del proyecto. -->
+<p class="aviso-orienta" role="note">
+  Esta herramienta <strong>orienta, no diagnostica</strong>. No reemplaza una
+  consulta medica. Ante cualquier duda, acuda a un servicio de salud.
+</p>
+
+{% if not reglas_validadas %}
+<p class="banner-alerta" role="alert">
+  <strong>Reglas clinicas sin validar.</strong>
+  {{ reglas_pendientes|length }} regla(s) sin fuente oficial citada
+  (version {{ version_reglas }}).
+  {% if modo_permisivo %}
+    Modo permisivo activo: las salidas mostradas son de prueba.
+  {% else %}
+    Toda consulta devuelve "acuda a urgencias" por seguridad.
+  {% endif %}
+</p>
+{% endif %}
+
+<nav class="nav" aria-label="Secciones">
+  <a href="/info">Informacion</a>
+  <a href="/semaforo">Mi municipio</a>
+  <a href="/reportar">Reportar sintomas</a>
+  <a href="/seguimiento">Seguimiento</a>
+</nav>
+
+<main class="contenido">
+  {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie">
+  <p>Prototipo de hackathon. Datos de demostracion salvo indicacion contraria.</p>
+</footer>
+
+</body>
+</html>

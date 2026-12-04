@@ -1,0 +1,240 @@
+/* Mobile first. Pensado para celular, el escritorio es el caso facil.
+   Reglas de accesibilidad que se respetan aqui:
+   - El nivel de riesgo nunca se comunica solo con color: hay texto y borde.
+   - Objetivos tactiles de 44px minimo.
+   - Foco visible, nunca outline:none.
+   - Tamanos en rem para respetar el zoom del sistema. */
+
+:root {
+  --tinta: #16202b;
+  --tinta-suave: #51616f;
+  --fondo: #ffffff;
+  --fondo-suave: #f2f5f8;
+  --borde: #ccd6e0;
+  --foco: #0b5fd0;
+
+  --alto-borde: #a3121b;
+  --alto-fondo: #fdecec;
+  --medio-borde: #8a5000;
+  --medio-fondo: #fdf3e2;
+  --bajo-borde: #1b6b3a;
+  --bajo-fondo: #e9f7ee;
+  --gris-borde: #5c6b78;
+  --gris-fondo: #eef1f4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.cabecera {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+/* Aviso permanente. Vive en el layout base. No se oculta ni se colapsa. */
+.aviso-orienta {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: var(--fondo-suave);
+  border-bottom: 1px solid var(--borde);
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.banner-alerta {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: var(--medio-fondo);
+  border-bottom: 3px solid var(--medio-borde);
+  font-size: 0.9375rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.nav a {
+  flex: 1 1 auto;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  background: var(--fondo-suave);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.contenido {
+  padding: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0.3rem 0 1rem; }
+h2 { font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+
+.meta { color: var(--tinta-suave); font-size: 0.875rem; }
+
+code {
+  background: var(--fondo-suave);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+.pendiente {
+  padding: 0.9rem 1rem;
+  background: var(--fondo-suave);
+  border-left: 5px solid var(--gris-borde);
+  border-radius: 6px;
+}
+
+/* --- Tarjetas y listas --- */
+
+.lista-tarjetas, .lista-municipios { list-style: none; padding: 0; margin: 0; }
+
+.lista-tarjetas li {
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.lista-tarjetas h2 { margin: 0 0 0.3rem; }
+.lista-tarjetas p { margin: 0; color: var(--tinta-suave); }
+
+.municipio {
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--borde);
+  border-left-width: 6px;
+  border-radius: 10px;
+  background: var(--fondo);
+}
+
+.municipio h2 { margin: 0.2rem 0 0.1rem; font-size: 1.1rem; }
+.municipio p { margin: 0.25rem 0; }
+
+.etiqueta-nivel {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+
+/* Color + texto + grosor de borde. Tres senales, no solo una. */
+.nivel-alto      { border-left-color: var(--alto-borde);  background: var(--alto-fondo); }
+.nivel-alto  .etiqueta-nivel  { color: var(--alto-borde); }
+.nivel-medio     { border-left-color: var(--medio-borde); background: var(--medio-fondo); }
+.nivel-medio .etiqueta-nivel  { color: var(--medio-borde); }
+.nivel-bajo      { border-left-color: var(--bajo-borde);  background: var(--bajo-fondo); }
+.nivel-bajo  .etiqueta-nivel  { color: var(--bajo-borde); }
+.nivel-sin_datos { border-left-color: var(--gris-borde);  background: var(--gris-fondo); }
+.nivel-sin_datos .etiqueta-nivel { color: var(--gris-borde); }
+
+/* --- Resultado de la orientacion --- */
+
+.resultado {
+  padding: 1rem;
+  border-radius: 10px;
+  border-left: 6px solid var(--gris-borde);
+  background: var(--gris-fondo);
+}
+
+.resultado h1 { margin: 0; }
+.salida-urgencias  { border-left-color: var(--alto-borde);  background: var(--alto-fondo); }
+.salida-vigilancia { border-left-color: var(--medio-borde); background: var(--medio-fondo); }
+.salida-casa       { border-left-color: var(--bajo-borde);  background: var(--bajo-fondo); }
+
+/* --- Formularios --- */
+
+.formulario fieldset {
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem 1rem;
+}
+
+.formulario legend { font-weight: 700; padding: 0 0.3rem; }
+
+label { display: block; margin: 0.5rem 0 0.25rem; }
+
+select, input[type="number"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.2rem 0;
+}
+
+.casilla input { width: 1.3rem; height: 1.3rem; }
+
+.boton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--foco);
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pie {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-top: 1px solid var(--borde);
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 40rem) {
+  .boton-principal { width: auto; min-width: 14rem; }
+}
