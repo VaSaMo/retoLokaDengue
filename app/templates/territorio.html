@@ -5,10 +5,16 @@
 
 {% if seleccionado %}
 <section class="alerta-territorio">
+  {#
+    Sin municipio elegido el panel abre en el de mayor riesgo del pais. Decirlo
+    evita que alguien de Cali lea "¡Atencion!" sobre un municipio que no es el
+    suyo y crea que la alerta le habla a el.
+  #}
   <svg class="silueta" viewBox="0 0 220 90" fill="#FFFFFF" aria-hidden="true">
     <path d="M0 90V58h18V40h20v18h14V30h22v28h16V46h24v12h18V34h22v24h16V50h22v40z"/>
   </svg>
   <p class="chico" style="margin-bottom:6px;color:#9FC6E0">
+    {% if not elegido_por_usuario %}Municipio con mayor riesgo hoy · {% endif %}
     Pronóstico a {{ riesgo.horizonte_semanas or 2 }} semanas · {{ riesgo.texto_pronostico }}
   </p>
   <h2>
@@ -178,7 +184,7 @@
 
     {% if riesgo.es_demo %}
       <p class="pildora-info">
-        <strong>Datos de demostracion.</strong>
+        <strong>Datos de demostración.</strong>
         {{ riesgo.aviso_carga }} Se muestra el archivo de ejemplo.
       </p>
     {% elif riesgo.esta_viejo %}
@@ -188,7 +194,7 @@
     {% endif %}
 
     <ul class="lista-municipios">
-      {% for m in visibles %}
+      {% for m in visibles[:12] %}
         <li>
           <div>
             <a class="nombre" href="/territorio?municipio={{ m.cod_dane }}"
@@ -208,6 +214,35 @@
         <li><span class="sec chico">Ningún municipio coincide con el filtro.</span></li>
       {% endfor %}
     </ul>
+
+    {#
+      120 filas eran 10.000 px de scroll en un telefono de 390 px. Se muestran
+      las 12 primeras y el resto queda a un toque, sin perder ninguna.
+    #}
+    {% if visibles | length > 12 %}
+      <details class="acordeon" style="margin-top:4px">
+        <summary>Ver los otros {{ visibles | length - 12 }} municipios</summary>
+        <ul class="lista-municipios">
+          {% for m in visibles[12:] %}
+            <li>
+              <div>
+                <a class="nombre" href="/territorio?municipio={{ m.cod_dane }}"
+                   style="text-decoration:none">{{ m.nombre_visible }}</a>
+                <div class="detalle">
+                  {{ m.cod_dane }}
+                  {% if m.casos_ultima_semana is not none %}
+                    · {{ m.casos_ultima_semana }} casos la última semana
+                  {% endif %}
+                </div>
+              </div>
+              <span class="insignia nivel-{{ m.nivel }}">
+                <span class="punto" aria-hidden="true"></span>{{ m.prob_texto }}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
 
     {% if total_visibles > visibles | length %}
       <p class="mini sec" style="margin-top:12px">

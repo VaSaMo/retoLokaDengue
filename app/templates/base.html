@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" media="print" onload="this.media='all'"
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="/static/anticipad.css">
+  <link rel="stylesheet" href="/static/anticipad.css?v={{ version_reglas }}">
 </head>
 <body>
 
@@ -38,11 +38,11 @@
 -->
 <p class="aviso-orienta" role="note">
   <strong>AnticipaD orienta, no diagnostica.</strong> Si tienes dudas o tus
-  sintomas empeoran, acude a un profesional de la salud.
+  síntomas empeoran, acude a un profesional de la salud.
 </p>
 
 <p class="aviso-prototipo" role="note">
-  Prototipo. Reglas clinicas v{{ version_reglas }}, pendientes de revision por
+  Prototipo. Reglas clínicas v{{ version_reglas }}, pendientes de revisión por
   personal de salud. No usar para decisiones reales.
 </p>
 
@@ -69,7 +69,7 @@
         <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/>
         <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/>
       </svg>
-      Guia rapida
+      Guía rápida
     </a>
   </div>
 </nav>
@@ -87,15 +87,15 @@
   <p>
     Prototipo de hackathon.
     {% if datos_son_demo %}
-      Riesgo territorial con <strong>datos de demostracion</strong>: el modelo
-      todavia no entrego predicciones.
+      Riesgo territorial con <strong>datos de demostración</strong>: el modelo
+      todavía no entregó predicciones.
     {% else %}
       Riesgo territorial del modelo {{ version_modelo }} sobre la capa oro
       (casos INS + clima IDEAM). Los reportes ciudadanos de esta app se
       muestran aparte y no entran al modelo.
     {% endif %}
-    Reglas clinicas basadas en Minsalud (adopcion OPS 2022) y OPS 2016.
-    Nunca pedimos nombre, documento, telefono ni direccion.
+    Reglas clínicas basadas en Minsalud (adopción OPS 2022) y OPS 2016.
+    Nunca pedimos nombre, documento, teléfono ni dirección.
   </p>
 </footer>
 

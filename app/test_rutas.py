@@ -68,7 +68,7 @@ def test_aviso_orienta_en_todas_las_pantallas(cliente):
 
 def test_las_tres_pestanas_estan_en_el_layout(cliente):
     texto = cliente.get("/").text
-    for etiqueta in ("Personas", "Territorio", "Guia rapida"):
+    for etiqueta in ("Personas", "Territorio", "Guía rápida"):
         assert etiqueta in texto
 
 
@@ -189,7 +189,7 @@ def test_territorio_cae_al_stub_y_lo_dice(cliente, tmp_path, monkeypatch):
     disco: una prueba que pasa o falla segun que ramas hayas mezclado no sirve.
     """
     monkeypatch.setattr(mod_riesgo, "RUTA_REAL", tmp_path / "no_existe.json")
-    assert "Datos de demostracion" in cliente.get("/territorio").text
+    assert "Datos de demostración" in cliente.get("/territorio").text
 
 
 def test_stub_con_datos_insuficientes_no_se_pinta_como_bajo(cliente, tmp_path, monkeypatch):
@@ -242,14 +242,14 @@ def test_el_pie_no_dice_demostracion_con_datos_reales(cliente, ruta):
     if riesgo.es_demo:
         pytest.skip("no hay predicciones reales en este arbol de trabajo")
     texto = cliente.get(ruta).text
-    assert "datos de demostracion" not in texto
+    assert "datos de demostración" not in texto
     assert riesgo.version_modelo in texto
 
 
 @pytest.mark.parametrize("ruta", ["/", "/guia"])
 def test_el_pie_avisa_cuando_son_datos_de_demostracion(cliente, ruta, tmp_path, monkeypatch):
     monkeypatch.setattr(mod_riesgo, "RUTA_REAL", tmp_path / "no_existe.json")
-    assert "datos de demostracion" in cliente.get(ruta).text
+    assert "datos de demostración" in cliente.get(ruta).text
 
 
 # --- Seguimiento calculado con la cookie del telefono ----------------------

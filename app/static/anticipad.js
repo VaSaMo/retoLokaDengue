@@ -163,9 +163,28 @@
     });
   }
 
+  /* La lista de tarjetas se acorta sola: decir "no he tenido fiebre" quita la
+     fase 3 entera. Antes el contador saltaba de "7 de 14" a "8 de 9" sin
+     explicacion y la barra pegaba un brinco. Ahora la barra nunca retrocede y
+     el salto se cuenta como lo que es: preguntas que la persona se ahorro. */
+  var pctMaximo = 0;
+  var totalPrevio = 0;
+  var ahorradas = 0;
+
   function cabeceraProgreso(indice, total) {
     var pct = Math.max(5, Math.round((indice / total) * 100));
-    return '' +
+    if (pct < pctMaximo) pct = pctMaximo; else pctMaximo = pct;
+
+    var nota = "";
+    if (totalPrevio && total < totalPrevio) ahorradas = totalPrevio - total;
+    totalPrevio = total;
+    if (ahorradas > 0) {
+      nota = '<p class="pildora-ahorro">Con tu respuesta nos ahorramos ' +
+        ahorradas + (ahorradas === 1 ? " pregunta." : " preguntas.") + "</p>";
+      ahorradas = 0;
+    }
+
+    return nota +
       '<div style="margin-bottom:14px">' +
         '<div class="progreso-fila">' +
           '<button type="button" class="btn-fantasma" id="atras">← Atrás</button>' +
@@ -180,6 +199,15 @@
     elFlujo.classList.remove("oculto");
     elFlujo.innerHTML = html;
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    /* Con avance automatico el boton que se acaba de tocar desaparece y el
+       foco se cae al <body>: quien navega con teclado o lector de pantalla
+       pierde el hilo. Se lo pasamos al titulo de la tarjeta nueva. */
+    var titulo = elFlujo.querySelector(".pregunta-texto, .resultado h2, h2");
+    if (titulo) {
+      titulo.setAttribute("tabindex", "-1");
+      titulo.focus({ preventScroll: true });
+    }
   }
 
   // --- Dibujo de cada tipo de tarjeta --------------------------------------
@@ -216,9 +244,11 @@
         '<span class="caja" aria-hidden="true">✓</span>' + escapar(o.etiqueta) + "</button>";
     }).join("");
     return '<div class="chequeos">' + filas + "</div>" +
-      '<button type="button" class="btn btn-primario" style="margin-top:16px" id="continuar">' +
-      (tarjeta.opcional ? "Continuar" : "Continuar") + ' <span aria-hidden="true">→</span></button>' +
-      (tarjeta.opcional ? '<button type="button" class="btn-fantasma" id="omitir" style="display:block;margin:8px auto 0">Omitir esta pregunta</button>' : "");
+      '<div class="barra-accion">' +
+        '<button type="button" class="btn btn-primario" id="continuar">' +
+        'Continuar <span aria-hidden="true">→</span></button>' +
+        (tarjeta.opcional ? '<button type="button" class="btn-fantasma" id="omitir">Omitir esta pregunta</button>' : "") +
+      "</div>";
   }
 
   function cuerpoSinoDetalle(tarjeta) {
@@ -237,7 +267,9 @@
         '<p class="pregunta-ayuda" style="margin-bottom:10px"><strong>' +
           escapar(tarjeta.detalle_pregunta) + "</strong></p>" +
         '<div class="chequeos" id="detalle-choque">' + filas + "</div>" +
-        '<button type="button" class="btn btn-primario" style="margin-top:14px" id="continuar">' +
+      "</div>" +
+      '<div class="barra-accion">' +
+        '<button type="button" class="btn btn-primario" id="continuar">' +
         'Continuar <span aria-hidden="true">→</span></button>' +
       "</div>";
   }
@@ -248,7 +280,8 @@
       '<div class="buscador">' +
         '<label class="solo-lectores" for="q-municipio">Buscar municipio</label>' +
         '<input id="q-municipio" type="search" autocomplete="off" inputmode="search" ' +
-          'placeholder="Escribe el municipio o el código DANE">' +
+          'placeholder="Municipio o código DANE">' +
+        '<p class="mini sec" style="margin:12px 0 0">Los más consultados</p>' +
         '<ul class="resultados" id="resultados-municipio"></ul>' +
       "</div>" +
       '<div id="municipio-elegido">' + (m ? bloqueMunicipio(m) : "") + "</div>";
@@ -260,8 +293,9 @@
       '<div class="chico sec" style="margin-bottom:10px">Código DANE ' + escapar(m.cod) + "</div>" +
       insignia(m.nivel) +
       "</div>" +
-      '<button type="button" class="btn btn-primario" style="margin-top:14px" id="continuar">' +
-      'Continuar <span aria-hidden="true">→</span></button>';
+      '<div class="barra-accion">' +
+      '<button type="button" class="btn btn-primario" id="continuar">' +
+      'Continuar <span aria-hidden="true">→</span></button></div>';
   }
 
   var ETIQUETA_NIVEL = {
@@ -397,10 +431,20 @@
           var clave = b.getAttribute("data-aviso");
           var caja = document.getElementById("aviso-opcion");
           if (clave && t.avisos && t.avisos[clave] && caja) {
-            // Dias 4 a 6: el aviso se queda en pantalla un momento antes de
-            // avanzar. Es informacion clinica, no decoracion.
-            caja.innerHTML = '<p class="pildora-info">' + escapar(t.avisos[clave]) + "</p>";
-            setTimeout(avanzar, 1900);
+            /* Dias 4 a 6: informacion clinica, no decoracion. Antes avanzaba
+               sola a los 1,9 s: quien lee despacio nunca terminaba la frase.
+               Ahora espera un toque. */
+            caja.innerHTML = '<p class="pildora-info" role="status">' +
+              escapar(t.avisos[clave]) + "</p>" +
+              '<button type="button" class="btn btn-primario" style="margin-top:12px" ' +
+              'id="continuar-aviso">Entendido, continuar ' +
+              '<span aria-hidden="true">→</span></button>';
+            var seguir = document.getElementById("continuar-aviso");
+            seguir.addEventListener("click", avanzar);
+            /* El aviso y su boton van juntos a la vista: una barra pegada
+               abajo taparia justo el texto que hay que leer. */
+            caja.scrollIntoView({ block: "end", behavior: "smooth" });
+            seguir.focus({ preventScroll: true });
           } else {
             setTimeout(avanzar, 160);
           }
@@ -448,6 +492,7 @@
         estado.indice = 0;
         estado.respuestas = {};
         estado.choque = [];
+        pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
         pintar();
       });
     });
@@ -570,12 +615,57 @@
   // --- Resultado -----------------------------------------------------------
   var EMOJI = { rojo: "🚨", amarillo: "⚠️", verde: "🏠" };
 
+  /* Las reglas devuelven algunas lineas con "- " al frente: son vinetas de
+     texto plano. Dentro de un <li> se veian como "• - dolor de barriga". */
+  function sinGuion(linea) {
+    return String(linea).replace(/^[-–•]\s*/, "");
+  }
+
+  function esLineaDeUrgencias(linea) {
+    return /urgencias de inmediato si aparece/i.test(linea);
+  }
+
+  function quitarEncabezado(linea) {
+    var i = linea.indexOf(":");
+    return i === -1 ? linea : linea.slice(i + 1).trim();
+  }
+
+  /* La advertencia de AINE no depende del nivel: quien se queda en casa con
+     dengue leve es justo quien se automedica ibuprofeno para la fiebre. Antes
+     solo aparecia en rojo, donde la persona ya va camino a urgencias. */
   function bloqueMedicamentos() {
     return '<div class="bloque-medicamentos">' +
       "<h3>No tomes estos medicamentos</h3>" +
       "<p style=\"margin:0\">Nada de <strong>ibuprofeno, aspirina, naproxeno ni diclofenaco</strong>. " +
       "En el dengue aumentan el riesgo de sangrado. Para la fiebre y el dolor, " +
       "acetaminofén (paracetamol) según la dosis del empaque.</p></div>";
+  }
+
+  /* Valeria llena la evaluacion por su mama y tiene que mostrar algo en
+     urgencias. Un resumen corto, sin datos personales, listo para ensenar. */
+  function tarjetaParaUrgencias(d) {
+    var r = estado.respuestas;
+    var filas = [];
+    if (d.signos && d.signos.length) {
+      filas.push(["Signos de alarma", d.signos.map(sinGuion).join(" · ")]);
+    }
+    if (r.dia_fiebre && r.dia_fiebre !== "0") {
+      filas.push(["Día de fiebre", r.dia_fiebre === "7" ? "7 o más" : r.dia_fiebre]);
+    }
+    if (r.fiebre_hoy) filas.push(["Fiebre hoy", r.fiebre_hoy === "si" ? "Sí" : "No"]);
+    if (r.edad) filas.push(["Rango de edad", r.edad]);
+    if (estado.condiciones.length && estado.condiciones[0] !== "ninguna") {
+      filas.push(["Condiciones", estado.condiciones.join(", ")]);
+    }
+    if (estado.municipio) filas.push(["Municipio", estado.municipio.nombre]);
+    if (!filas.length) return "";
+
+    return '<details class="tarjeta acordeon resumen-urgencias" style="margin-top:16px">' +
+      "<summary>Tarjeta para mostrar en urgencias</summary>" +
+      '<p class="chico sec">Lo que respondiste, resumido. Sin nombre ni documento.</p>' +
+      "<dl>" + filas.map(function (f) {
+        return "<dt>" + escapar(f[0]) + "</dt><dd>" + escapar(f[1]) + "</dd>";
+      }).join("") + "</dl></details>";
   }
 
   function pintarResultado(d) {
@@ -585,15 +675,38 @@
         "<h2>" + escapar(d.titulo) + "</h2>" +
       "</div>";
 
+    if (d.nivel === "rojo") {
+      html += '<a class="btn btn-rojo cta-urgencias" target="_blank" rel="noopener" ' +
+        'href="https://www.google.com/maps/search/urgencias+mas+cercanas">' +
+        'Ubicar urgencias cercanas <span aria-hidden="true">→</span></a>';
+    }
+
     if (d.signos.length) {
       html += '<ul class="lista-signos">' + d.signos.map(function (s) {
-        return "<li><span aria-hidden=\"true\">•</span><span>" + escapar(s) + "</span></li>";
+        return "<li><span aria-hidden=\"true\">•</span><span>" + escapar(sinGuion(s)) + "</span></li>";
       }).join("") + "</ul>";
     }
 
-    html += "<ul>" + d.mensaje.map(function (m) {
+    /* La primera linea de las reglas repite el titulo ("Ve a urgencias ahora.
+       Nos dijiste:"). En texto plano es util; debajo de un <h2> que dice lo
+       mismo, es ruido. */
+    /* La linea de "cuando volver a urgencias" es la mas importante de la
+       pantalla y venia como quinta vineta de una lista plana, con 60 palabras
+       seguidas. Sale de la lista y se destaca. */
+    var lineas = d.mensaje.filter(function (m) {
+      return sinGuion(m).indexOf(d.titulo) !== 0;
+    }).map(sinGuion);
+    var vigilancia = lineas.filter(esLineaDeUrgencias);
+    lineas = lineas.filter(function (m) { return !esLineaDeUrgencias(m); });
+
+    html += "<ul>" + lineas.map(function (m) {
       return "<li>" + escapar(m) + "</li>";
     }).join("") + "</ul>";
+
+    html += vigilancia.map(function (m) {
+      return '<div class="bloque-vigilancia"><h3>Vuelve a urgencias si aparece ' +
+        "alguno de estos</h3><p>" + escapar(quitarEncabezado(m)) + "</p></div>";
+    }).join("");
 
     if (d.escalado.length) {
       html += d.escalado.map(function (m) {
@@ -603,12 +716,8 @@
 
     html += "</section>";
 
-    if (d.nivel === "rojo") {
-      html += bloqueMedicamentos();
-      html += '<a class="btn btn-rojo" target="_blank" rel="noopener" ' +
-        'href="https://www.google.com/maps/search/urgencias+mas+cercanas">' +
-        'Ubicar urgencias cercanas <span aria-hidden="true">→</span></a>';
-    }
+    html += bloqueMedicamentos();
+    if (d.nivel === "rojo") html += tarjetaParaUrgencias(d);
 
     if (d.municipio) {
       html += '<div class="tarjeta plana" style="margin-top:16px">' +
@@ -686,6 +795,8 @@
       estado.condiciones = [];
       estado.sintomas = [];
       estado.choque = [];
+      estado.municipio = null;
+      pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
       elFlujo.classList.add("oculto");
       elFlujo.innerHTML = "";
       elBienvenida.classList.remove("oculto");
@@ -764,12 +875,14 @@
   document.getElementById("btn-empezar").addEventListener("click", function () {
     estado.tipo = "inicial";
     estado.indice = 0;
+    pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
     pintar();
   });
 
   document.getElementById("btn-seguimiento").addEventListener("click", function () {
     estado.tipo = "seguimiento";
     estado.indice = 0;
+    pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
     pintar();
   });
 })();

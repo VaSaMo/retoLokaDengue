@@ -189,6 +189,7 @@ def _vista_territorio(request: Request):
     visibles = filtrar(riesgo.municipios, nivel, busqueda)
 
     seleccionado = riesgo.por_codigo(cod.zfill(5)) if cod else None
+    elegido_por_usuario = seleccionado is not None
     if seleccionado is None:
         # Sin seleccion, el panel abre en el municipio de mayor riesgo: es el
         # que justifica que exista una alerta temprana.
@@ -203,6 +204,7 @@ def _vista_territorio(request: Request):
         busqueda=busqueda,
         total=len(riesgo.municipios),
         seleccionado=seleccionado,
+        elegido_por_usuario=elegido_por_usuario,
         clima=clima_municipio(seleccionado.cod_dane, riesgo.semana_epi) if seleccionado else None,
         reportes_semana=contar_reportes_municipio(seleccionado.cod_dane) if seleccionado else 0,
         nacionales=NACIONALES,

@@ -10,32 +10,68 @@
     <h2>{{ r.titulo }}</h2>
   </div>
 
+  {#
+    En rojo la accion va ARRIBA. Antes quedaba despues de los consejos y del
+    bloque de medicamentos: a 100px por debajo del pliegue, justo cuando el
+    minuto importa.
+  #}
+  {% if r.nivel == 'rojo' %}
+    <a class="btn btn-rojo cta-urgencias" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/urgencias+mas+cercanas">
+      Ubicar urgencias cercanas <span aria-hidden="true">→</span></a>
+  {% endif %}
+
   {% if r.signos %}
     <ul class="lista-signos">
-      {% for s in r.signos %}<li><span aria-hidden="true">•</span><span>{{ s }}</span></li>{% endfor %}
+      {% for s in r.signos %}
+        <li><span aria-hidden="true">•</span><span>{{ s | replace('- ', '', 1) }}</span></li>
+      {% endfor %}
     </ul>
   {% endif %}
 
+  {#
+    Las reglas devuelven algunas lineas con "- " al frente: son vinetas de
+    texto plano. Dentro de un <li> se leian como "• - dolor de barriga".
+  #}
+  {#
+    La primera linea repite el titulo: debajo del <h2> sobra. Y la linea de
+    "cuando volver a urgencias" sale de la lista: es la mas importante de la
+    pantalla y venia como una vineta mas.
+  #}
+  {% set marca = 'urgencias de inmediato si aparece' %}
+  {% set urgencias = [] %}
+  {% for linea in r.mensaje if marca in linea %}{% set _ = urgencias.append(linea) %}{% endfor %}
+
   <ul>
-    {% for linea in r.mensaje %}<li>{{ linea }}</li>{% endfor %}
+    {% for linea in r.mensaje %}
+      {% if not linea.startswith(r.titulo) and marca not in linea %}
+        <li>{{ linea | replace('- ', '', 1) }}</li>
+      {% endif %}
+    {% endfor %}
   </ul>
+
+  {% for linea in urgencias %}
+    <div class="bloque-vigilancia">
+      <h3>Vuelve a urgencias si aparece alguno de estos</h3>
+      <p>{{ linea.split(':', 1)[1] | trim if ':' in linea else linea }}</p>
+    </div>
+  {% endfor %}
 
   {% for linea in r.escalado %}
     <p class="pildora-info">{{ linea }}</p>
   {% endfor %}
 </section>
 
-{% if r.nivel == 'rojo' %}
+{#
+  La advertencia de AINE no depende del nivel: quien se queda en casa con
+  dengue leve es justo quien se automedica ibuprofeno para la fiebre.
+#}
 <div class="bloque-medicamentos">
   <h3>No tomes estos medicamentos</h3>
   <p style="margin:0">Nada de <strong>ibuprofeno, aspirina, naproxeno ni
   diclofenaco</strong>. En el dengue aumentan el riesgo de sangrado. Para la
   fiebre y el dolor, acetaminofén (paracetamol).</p>
 </div>
-<a class="btn btn-rojo" target="_blank" rel="noopener"
-   href="https://www.google.com/maps/search/urgencias+mas+cercanas">
-  Ubicar urgencias cercanas <span aria-hidden="true">→</span></a>
-{% endif %}
 
 {% if r.municipio %}
 <div class="tarjeta plana" style="margin-top:16px">

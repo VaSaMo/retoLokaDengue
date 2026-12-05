@@ -94,5 +94,5 @@
 
 {% block scripts %}
 <script id="guion" type="application/json">{{ guion | safe }}</script>
-<script src="/static/anticipad.js" defer></script>
+<script src="/static/anticipad.js?v={{ version_reglas }}" defer></script>
 {% endblock %}
