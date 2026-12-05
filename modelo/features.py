@@ -44,30 +44,31 @@ def _calcular_canal_bortman_sin_fuga(df: pd.DataFrame) -> pd.DataFrame:
       creciente estrictamente <= t sobre z = ln(casos + 1) para garantizar cero fuga del futuro.
     """
     base = df[["cod_dane_municipio", "anio", "semana_epi", "casos_dengue"]].copy()
-    base["sem_ref"] = np.minimum(base["semana_epi"], 52)
 
     con = duckdb.connect()
-    con.register("t_casos", base[["cod_dane_municipio", "anio", "sem_ref", "casos_dengue"]])
+    con.register("t_casos", base)
 
+    # Semana 53 (solo ocurre cada ~5-6 anios) usa la serie historica de semana 52;
+    # semana 52 solo compara contra semanas 52 previas (sin mezclar semanas 53).
     por_sem = con.execute(
         f"""
         WITH llaves AS (
-            SELECT DISTINCT cod_dane_municipio, anio, sem_ref FROM t_casos
+            SELECT DISTINCT cod_dane_municipio, anio, semana_epi FROM t_casos
         )
         SELECT
             l.cod_dane_municipio,
             l.anio,
-            l.sem_ref,
+            l.semana_epi,
             COUNT(h.casos_dengue) AS n_prev,
             AVG(LN(h.casos_dengue + 1.0)) AS mean_z,
             STDDEV_SAMP(LN(h.casos_dengue + 1.0)) AS std_z
         FROM llaves l
         LEFT JOIN t_casos h
           ON h.cod_dane_municipio = l.cod_dane_municipio
-         AND h.sem_ref = l.sem_ref
+         AND h.semana_epi = CASE WHEN l.semana_epi = 53 THEN 52 ELSE l.semana_epi END
          AND h.anio < l.anio
          AND h.anio >= l.anio - {VENTANA_CANAL_ANIOS}
-        GROUP BY l.cod_dane_municipio, l.anio, l.sem_ref
+        GROUP BY l.cod_dane_municipio, l.anio, l.semana_epi
         """
     ).df()
     con.close()
@@ -89,10 +90,9 @@ def _calcular_canal_bortman_sin_fuga(df: pd.DataFrame) -> pd.DataFrame:
         np.nan,
     )
 
-    merged = df.assign(_sem_ref=np.minimum(df["semana_epi"], 52)).merge(
-        por_sem[["cod_dane_municipio", "anio", "sem_ref", "gm_prev", "ic95_prev"]],
-        left_on=["cod_dane_municipio", "anio", "_sem_ref"],
-        right_on=["cod_dane_municipio", "anio", "sem_ref"],
+    merged = df.merge(
+        por_sem[["cod_dane_municipio", "anio", "semana_epi", "gm_prev", "ic95_prev"]],
+        on=["cod_dane_municipio", "anio", "semana_epi"],
         how="left",
     )
 
@@ -117,7 +117,7 @@ def _calcular_canal_bortman_sin_fuga(df: pd.DataFrame) -> pd.DataFrame:
     merged["media_geom_7a"] = merged["gm_prev"].fillna(0.0).astype("float64")
     merged["ic95_sup_7a"] = merged["ic95_prev"].fillna(0.0).astype("float64")
     merged["umbral_brote"] = np.maximum(merged["ic95_sup_7a"], UMBRAL_MIN_CASOS_BROTE)
-    return merged.drop(columns=["_sem_ref", "sem_ref", "gm_prev", "ic95_prev"])
+    return merged.drop(columns=["gm_prev", "ic95_prev"])
 
 
 def _agregar_contexto_espacial_sin_fuga(df: pd.DataFrame) -> pd.DataFrame:

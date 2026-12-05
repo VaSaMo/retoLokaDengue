@@ -1,6 +1,6 @@
 {
-  "generado_en": "2026-12-05T01:20:17Z",
-  "version_modelo": "terr-0.5.0",
+  "generado_en": "2026-12-05T01:48:03Z",
+  "version_modelo": "terr-0.5.1",
   "fuente_datos": "oro/dengue_municipio_semana.parquet@2025-S53",
   "anio": 2025,
   "semana_epi": 53,
@@ -9,9 +9,23 @@
   "horizonte_semanas": 2,
   "municipios": [
     {
+      "cod_dane_municipio": "47001",
+      "nombre": "Santa Marta",
+      "prob_brote": 0.95,
+      "nivel": "alto",
+      "casos_esperados": 107,
+      "intervalo_casos": [
+        74,
+        150
+      ],
+      "casos_ultima_semana": 107,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "20013",
       "nombre": "Agustín Codazzi",
-      "prob_brote": 0.95,
+      "prob_brote": 0.91,
       "nivel": "alto",
       "casos_esperados": 19,
       "intervalo_casos": [
@@ -23,23 +37,9 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "47001",
-      "nombre": "Santa Marta",
-      "prob_brote": 0.94,
-      "nivel": "alto",
-      "casos_esperados": 107,
-      "intervalo_casos": [
-        73,
-        150
-      ],
-      "casos_ultima_semana": 107,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "47288",
       "nombre": "Fundación",
-      "prob_brote": 0.89,
+      "prob_brote": 0.87,
       "nivel": "alto",
       "casos_esperados": 21,
       "intervalo_casos": [
@@ -51,51 +51,9 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "20001",
-      "nombre": "Valledupar",
-      "prob_brote": 0.86,
-      "nivel": "alto",
-      "casos_esperados": 74,
-      "intervalo_casos": [
-        51,
-        104
-      ],
-      "casos_ultima_semana": 76,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "47980",
-      "nombre": "Zona Bananera",
-      "prob_brote": 0.85,
-      "nivel": "alto",
-      "casos_esperados": 13,
-      "intervalo_casos": [
-        7,
-        22
-      ],
-      "casos_ultima_semana": 12,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "50001",
-      "nombre": "Villavicencio",
-      "prob_brote": 0.82,
-      "nivel": "alto",
-      "casos_esperados": 107,
-      "intervalo_casos": [
-        73,
-        149
-      ],
-      "casos_ultima_semana": 101,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "68081",
       "nombre": "Barrancabermeja",
-      "prob_brote": 0.82,
+      "prob_brote": 0.8,
       "nivel": "alto",
       "casos_esperados": 21,
       "intervalo_casos": [
@@ -107,23 +65,51 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "13001",
-      "nombre": "Cartagena de Indias",
-      "prob_brote": 0.81,
+      "cod_dane_municipio": "47980",
+      "nombre": "Zona Bananera",
+      "prob_brote": 0.79,
       "nivel": "alto",
-      "casos_esperados": 240,
+      "casos_esperados": 14,
       "intervalo_casos": [
-        164,
-        334
+        7,
+        24
       ],
-      "casos_ultima_semana": 233,
+      "casos_ultima_semana": 12,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "20750",
+      "nombre": "San Diego",
+      "prob_brote": 0.79,
+      "nivel": "alto",
+      "casos_esperados": 12,
+      "intervalo_casos": [
+        6,
+        20
+      ],
+      "casos_ultima_semana": 11,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "20001",
+      "nombre": "Valledupar",
+      "prob_brote": 0.72,
+      "nivel": "alto",
+      "casos_esperados": 77,
+      "intervalo_casos": [
+        53,
+        108
+      ],
+      "casos_ultima_semana": 76,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
       "cod_dane_municipio": "20228",
       "nombre": "Curumaní",
-      "prob_brote": 0.78,
+      "prob_brote": 0.71,
       "nivel": "alto",
       "casos_esperados": 12,
       "intervalo_casos": [
@@ -135,37 +121,23 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "20750",
-      "nombre": "San Diego",
-      "prob_brote": 0.73,
-      "nivel": "alto",
-      "casos_esperados": 11,
-      "intervalo_casos": [
-        6,
-        19
-      ],
-      "casos_ultima_semana": 11,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "81065",
-      "nombre": "Arauquita",
-      "prob_brote": 0.72,
+      "cod_dane_municipio": "13670",
+      "nombre": "San Pablo",
+      "prob_brote": 0.71,
       "nivel": "alto",
       "casos_esperados": 9,
       "intervalo_casos": [
         0,
-        23
+        21
       ],
-      "casos_ultima_semana": 8,
+      "casos_ultima_semana": 7,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "08638",
       "nombre": "Sabanalarga",
-      "prob_brote": 0.7,
+      "prob_brote": 0.69,
       "nivel": "alto",
       "casos_esperados": 12,
       "intervalo_casos": [
@@ -177,51 +149,9 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "91001",
-      "nombre": "Leticia",
-      "prob_brote": 0.69,
-      "nivel": "alto",
-      "casos_esperados": 12,
-      "intervalo_casos": [
-        6,
-        20
-      ],
-      "casos_ultima_semana": 12,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "47720",
-      "nombre": "Santa Bárbara de Pinto",
-      "prob_brote": 0.69,
-      "nivel": "alto",
-      "casos_esperados": 11,
-      "intervalo_casos": [
-        5,
-        18
-      ],
-      "casos_ultima_semana": 17,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "47189",
-      "nombre": "Ciénaga",
-      "prob_brote": 0.69,
-      "nivel": "alto",
-      "casos_esperados": 9,
-      "intervalo_casos": [
-        0,
-        22
-      ],
-      "casos_ultima_semana": 11,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
       "cod_dane_municipio": "13667",
       "nombre": "San Martín de Loba",
-      "prob_brote": 0.68,
+      "prob_brote": 0.69,
       "nivel": "alto",
       "casos_esperados": 8,
       "intervalo_casos": [
@@ -233,9 +163,51 @@
       "confianza": "media"
     },
     {
+      "cod_dane_municipio": "47720",
+      "nombre": "Santa Bárbara de Pinto",
+      "prob_brote": 0.65,
+      "nivel": "alto",
+      "casos_esperados": 11,
+      "intervalo_casos": [
+        6,
+        18
+      ],
+      "casos_ultima_semana": 17,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "81065",
+      "nombre": "Arauquita",
+      "prob_brote": 0.64,
+      "nivel": "alto",
+      "casos_esperados": 10,
+      "intervalo_casos": [
+        0,
+        23
+      ],
+      "casos_ultima_semana": 8,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "47189",
+      "nombre": "Ciénaga",
+      "prob_brote": 0.63,
+      "nivel": "alto",
+      "casos_esperados": 9,
+      "intervalo_casos": [
+        0,
+        21
+      ],
+      "casos_ultima_semana": 11,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
       "cod_dane_municipio": "13442",
       "nombre": "María la Baja",
-      "prob_brote": 0.67,
+      "prob_brote": 0.59,
       "nivel": "alto",
       "casos_esperados": 8,
       "intervalo_casos": [
@@ -247,53 +219,11 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "13670",
-      "nombre": "San Pablo",
-      "prob_brote": 0.66,
-      "nivel": "alto",
-      "casos_esperados": 8,
-      "intervalo_casos": [
-        0,
-        20
-      ],
-      "casos_ultima_semana": 7,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "08296",
-      "nombre": "Galapa",
-      "prob_brote": 0.65,
-      "nivel": "alto",
-      "casos_esperados": 18,
-      "intervalo_casos": [
-        9,
-        30
-      ],
-      "casos_ultima_semana": 13,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "44430",
-      "nombre": "Maicao",
-      "prob_brote": 0.65,
-      "nivel": "alto",
-      "casos_esperados": 17,
-      "intervalo_casos": [
-        9,
-        29
-      ],
-      "casos_ultima_semana": 22,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "20621",
       "nombre": "La Paz",
-      "prob_brote": 0.63,
+      "prob_brote": 0.55,
       "nivel": "alto",
-      "casos_esperados": 9,
+      "casos_esperados": 10,
       "intervalo_casos": [
         0,
         23
@@ -303,79 +233,51 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "68689",
-      "nombre": "San Vicente de Chucurí",
-      "prob_brote": 0.61,
+      "cod_dane_municipio": "50001",
+      "nombre": "Villavicencio",
+      "prob_brote": 0.53,
+      "nivel": "alto",
+      "casos_esperados": 106,
+      "intervalo_casos": [
+        73,
+        148
+      ],
+      "casos_ultima_semana": 101,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "20060",
+      "nombre": "Bosconia",
+      "prob_brote": 0.53,
+      "nivel": "alto",
+      "casos_esperados": 7,
+      "intervalo_casos": [
+        0,
+        17
+      ],
+      "casos_ultima_semana": 8,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "44378",
+      "nombre": "Hatonuevo",
+      "prob_brote": 0.51,
       "nivel": "alto",
       "casos_esperados": 6,
       "intervalo_casos": [
         0,
         16
       ],
-      "casos_ultima_semana": 7,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "13244",
-      "nombre": "El Carmen de Bolívar",
-      "prob_brote": 0.6,
-      "nivel": "alto",
-      "casos_esperados": 10,
-      "intervalo_casos": [
-        5,
-        18
-      ],
-      "casos_ultima_semana": 12,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "73168",
-      "nombre": "Chaparral",
-      "prob_brote": 0.6,
-      "nivel": "alto",
-      "casos_esperados": 10,
-      "intervalo_casos": [
-        5,
-        17
-      ],
-      "casos_ultima_semana": 12,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "44650",
-      "nombre": "San Juan del Cesar",
-      "prob_brote": 0.6,
-      "nivel": "alto",
-      "casos_esperados": 7,
-      "intervalo_casos": [
-        0,
-        18
-      ],
-      "casos_ultima_semana": 6,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "05154",
-      "nombre": "Caucasia",
-      "prob_brote": 0.59,
-      "nivel": "alto",
-      "casos_esperados": 10,
-      "intervalo_casos": [
-        0,
-        23
-      ],
-      "casos_ultima_semana": 15,
+      "casos_ultima_semana": 5,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "54003",
       "nombre": "Ábrego",
-      "prob_brote": 0.57,
+      "prob_brote": 0.49,
       "nivel": "alto",
       "casos_esperados": 7,
       "intervalo_casos": [
@@ -387,65 +289,79 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "13468",
-      "nombre": "Santa Cruz de Mompox",
-      "prob_brote": 0.57,
+      "cod_dane_municipio": "08296",
+      "nombre": "Galapa",
+      "prob_brote": 0.48,
+      "nivel": "alto",
+      "casos_esperados": 17,
+      "intervalo_casos": [
+        9,
+        28
+      ],
+      "casos_ultima_semana": 13,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "91001",
+      "nombre": "Leticia",
+      "prob_brote": 0.48,
+      "nivel": "alto",
+      "casos_esperados": 12,
+      "intervalo_casos": [
+        6,
+        20
+      ],
+      "casos_ultima_semana": 12,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "54720",
+      "nombre": "Sardinata",
+      "prob_brote": 0.48,
       "nivel": "alto",
       "casos_esperados": 6,
       "intervalo_casos": [
         0,
         16
       ],
-      "casos_ultima_semana": 8,
+      "casos_ultima_semana": 3,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "20060",
-      "nombre": "Bosconia",
-      "prob_brote": 0.54,
+      "cod_dane_municipio": "68689",
+      "nombre": "San Vicente de Chucurí",
+      "prob_brote": 0.47,
       "nivel": "alto",
-      "casos_esperados": 7,
+      "casos_esperados": 6,
       "intervalo_casos": [
         0,
         16
       ],
-      "casos_ultima_semana": 8,
+      "casos_ultima_semana": 7,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "20400",
       "nombre": "La Jagua de Ibirico",
-      "prob_brote": 0.52,
+      "prob_brote": 0.46,
       "nivel": "alto",
       "casos_esperados": 7,
       "intervalo_casos": [
         0,
-        16
+        17
       ],
       "casos_ultima_semana": 9,
       "datos_suficientes": true,
       "confianza": "baja"
     },
     {
-      "cod_dane_municipio": "23555",
-      "nombre": "Planeta Rica",
-      "prob_brote": 0.51,
-      "nivel": "alto",
-      "casos_esperados": 7,
-      "intervalo_casos": [
-        0,
-        16
-      ],
-      "casos_ultima_semana": 8,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
       "cod_dane_municipio": "05250",
       "nombre": "El Bagre",
-      "prob_brote": 0.48,
+      "prob_brote": 0.42,
       "nivel": "alto",
       "casos_esperados": 6,
       "intervalo_casos": [
@@ -457,23 +373,51 @@
       "confianza": "baja"
     },
     {
-      "cod_dane_municipio": "44378",
-      "nombre": "Hatonuevo",
-      "prob_brote": 0.44,
+      "cod_dane_municipio": "13001",
+      "nombre": "Cartagena de Indias",
+      "prob_brote": 0.41,
+      "nivel": "alto",
+      "casos_esperados": 236,
+      "intervalo_casos": [
+        165,
+        331
+      ],
+      "casos_ultima_semana": 233,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "13468",
+      "nombre": "Santa Cruz de Mompox",
+      "prob_brote": 0.41,
       "nivel": "alto",
       "casos_esperados": 7,
       "intervalo_casos": [
         0,
         16
       ],
-      "casos_ultima_semana": 5,
+      "casos_ultima_semana": 8,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "44650",
+      "nombre": "San Juan del Cesar",
+      "prob_brote": 0.41,
+      "nivel": "alto",
+      "casos_esperados": 7,
+      "intervalo_casos": [
+        0,
+        18
+      ],
+      "casos_ultima_semana": 6,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "47053",
       "nombre": "Aracataca",
-      "prob_brote": 0.43,
+      "prob_brote": 0.38,
       "nivel": "alto",
       "casos_esperados": 6,
       "intervalo_casos": [
@@ -487,7 +431,7 @@
     {
       "cod_dane_municipio": "23162",
       "nombre": "Cereté",
-      "prob_brote": 0.38,
+      "prob_brote": 0.27,
       "nivel": "alto",
       "casos_esperados": 6,
       "intervalo_casos": [
@@ -499,23 +443,9 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "54720",
-      "nombre": "Sardinata",
-      "prob_brote": 0.38,
-      "nivel": "alto",
-      "casos_esperados": 6,
-      "intervalo_casos": [
-        0,
-        15
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
       "cod_dane_municipio": "08558",
       "nombre": "Polonuevo",
-      "prob_brote": 0.43,
+      "prob_brote": 0.45,
       "nivel": "medio",
       "casos_esperados": 5,
       "intervalo_casos": [
@@ -527,134 +457,64 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "44001",
-      "nombre": "Riohacha",
+      "cod_dane_municipio": "13244",
+      "nombre": "El Carmen de Bolívar",
       "prob_brote": 0.42,
       "nivel": "medio",
-      "casos_esperados": 38,
+      "casos_esperados": 11,
       "intervalo_casos": [
-        21,
-        63
+        5,
+        18
       ],
-      "casos_ultima_semana": 41,
+      "casos_ultima_semana": 12,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "13430",
-      "nombre": "Magangué",
+      "cod_dane_municipio": "73168",
+      "nombre": "Chaparral",
       "prob_brote": 0.4,
       "nivel": "medio",
-      "casos_esperados": 7,
+      "casos_esperados": 10,
       "intervalo_casos": [
-        0,
-        16
+        5,
+        17
       ],
-      "casos_ultima_semana": 9,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "13836",
-      "nombre": "Turbaco",
-      "prob_brote": 0.37,
-      "nivel": "medio",
-      "casos_esperados": 14,
-      "intervalo_casos": [
-        7,
-        23
-      ],
-      "casos_ultima_semana": 16,
+      "casos_ultima_semana": 12,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "54498",
-      "nombre": "Ocaña",
-      "prob_brote": 0.37,
+      "cod_dane_municipio": "44430",
+      "nombre": "Maicao",
+      "prob_brote": 0.39,
+      "nivel": "medio",
+      "casos_esperados": 18,
+      "intervalo_casos": [
+        9,
+        30
+      ],
+      "casos_ultima_semana": 22,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05154",
+      "nombre": "Caucasia",
+      "prob_brote": 0.34,
       "nivel": "medio",
       "casos_esperados": 10,
       "intervalo_casos": [
         0,
         23
       ],
-      "casos_ultima_semana": 10,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "23580",
-      "nombre": "Puerto Libertador",
-      "prob_brote": 0.34,
-      "nivel": "medio",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        12
-      ],
-      "casos_ultima_semana": 5,
+      "casos_ultima_semana": 15,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "44078",
       "nombre": "Barrancas",
-      "prob_brote": 0.34,
-      "nivel": "medio",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        13
-      ],
-      "casos_ultima_semana": 6,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "20238",
-      "nombre": "El Copey",
-      "prob_brote": 0.32,
-      "nivel": "medio",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        13
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "54261",
-      "nombre": "El Zulia",
-      "prob_brote": 0.32,
-      "nivel": "medio",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        12
-      ],
-      "casos_ultima_semana": 7,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "47745",
-      "nombre": "Sitionuevo",
-      "prob_brote": 0.32,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        10
-      ],
-      "casos_ultima_semana": 6,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "81736",
-      "nombre": "Saravena",
       "prob_brote": 0.31,
       "nivel": "medio",
       "casos_esperados": 5,
@@ -667,81 +527,25 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "23466",
-      "nombre": "Montelíbano",
-      "prob_brote": 0.3,
-      "nivel": "medio",
-      "casos_esperados": 6,
-      "intervalo_casos": [
-        0,
-        14
-      ],
-      "casos_ultima_semana": 6,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "23182",
-      "nombre": "Chinú",
-      "prob_brote": 0.3,
+      "cod_dane_municipio": "54261",
+      "nombre": "El Zulia",
+      "prob_brote": 0.31,
       "nivel": "medio",
       "casos_esperados": 5,
       "intervalo_casos": [
         0,
         12
       ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "68001",
-      "nombre": "Bucaramanga",
-      "prob_brote": 0.29,
-      "nivel": "medio",
-      "casos_esperados": 40,
-      "intervalo_casos": [
-        22,
-        67
-      ],
-      "casos_ultima_semana": 39,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "08078",
-      "nombre": "Baranoa",
-      "prob_brote": 0.29,
-      "nivel": "medio",
-      "casos_esperados": 10,
-      "intervalo_casos": [
-        5,
-        17
-      ],
-      "casos_ultima_semana": 11,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "81001",
-      "nombre": "Arauca",
-      "prob_brote": 0.28,
-      "nivel": "medio",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        11
-      ],
-      "casos_ultima_semana": 4,
+      "casos_ultima_semana": 7,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "54250",
       "nombre": "El Tarra",
-      "prob_brote": 0.27,
+      "prob_brote": 0.3,
       "nivel": "medio",
-      "casos_esperados": 5,
+      "casos_esperados": 4,
       "intervalo_casos": [
         0,
         11
@@ -751,23 +555,37 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "27361",
-      "nombre": "Istmina",
-      "prob_brote": 0.27,
+      "cod_dane_municipio": "23555",
+      "nombre": "Planeta Rica",
+      "prob_brote": 0.29,
       "nivel": "medio",
-      "casos_esperados": 4,
+      "casos_esperados": 7,
       "intervalo_casos": [
         0,
-        11
+        17
       ],
-      "casos_ultima_semana": 5,
+      "casos_ultima_semana": 8,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "76233",
-      "nombre": "Dagua",
-      "prob_brote": 0.26,
+      "cod_dane_municipio": "13744",
+      "nombre": "Simití",
+      "prob_brote": 0.29,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        10
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "20238",
+      "nombre": "El Copey",
+      "prob_brote": 0.25,
       "nivel": "medio",
       "casos_esperados": 5,
       "intervalo_casos": [
@@ -776,25 +594,11 @@
       ],
       "casos_ultima_semana": 3,
       "datos_suficientes": true,
-      "confianza": "baja"
-    },
-    {
-      "cod_dane_municipio": "05045",
-      "nombre": "Apartadó",
-      "prob_brote": 0.25,
-      "nivel": "medio",
-      "casos_esperados": 6,
-      "intervalo_casos": [
-        0,
-        15
-      ],
-      "casos_ultima_semana": 5,
-      "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "05837",
-      "nombre": "Turbo",
+      "cod_dane_municipio": "47745",
+      "nombre": "Sitionuevo",
       "prob_brote": 0.25,
       "nivel": "medio",
       "casos_esperados": 4,
@@ -802,70 +606,14 @@
         0,
         11
       ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "13744",
-      "nombre": "Simití",
-      "prob_brote": 0.25,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        10
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "baja"
-    },
-    {
-      "cod_dane_municipio": "23807",
-      "nombre": "Tierralta",
-      "prob_brote": 0.24,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        10
-      ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 6,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "08849",
       "nombre": "Usiacurí",
-      "prob_brote": 0.21,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        10
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "54405",
-      "nombre": "Los Patios",
-      "prob_brote": 0.2,
-      "nivel": "medio",
-      "casos_esperados": 8,
-      "intervalo_casos": [
-        0,
-        20
-      ],
-      "casos_ultima_semana": 10,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "23855",
-      "nombre": "Valencia",
-      "prob_brote": 0.2,
+      "prob_brote": 0.24,
       "nivel": "medio",
       "casos_esperados": 4,
       "intervalo_casos": [
@@ -877,44 +625,86 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "08001",
-      "nombre": "Barranquilla",
-      "prob_brote": 0.19,
-      "nivel": "medio",
-      "casos_esperados": 145,
-      "intervalo_casos": [
-        99,
-        202
-      ],
-      "casos_ultima_semana": 147,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68255",
-      "nombre": "El Playón",
-      "prob_brote": 0.18,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        8
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "44279",
-      "nombre": "Fonseca",
-      "prob_brote": 0.17,
+      "cod_dane_municipio": "23580",
+      "nombre": "Puerto Libertador",
+      "prob_brote": 0.23,
       "nivel": "medio",
       "casos_esperados": 4,
       "intervalo_casos": [
         0,
-        10
+        11
       ],
-      "casos_ultima_semana": 3,
+      "casos_ultima_semana": 5,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "13430",
+      "nombre": "Magangué",
+      "prob_brote": 0.22,
+      "nivel": "medio",
+      "casos_esperados": 7,
+      "intervalo_casos": [
+        0,
+        17
+      ],
+      "casos_ultima_semana": 9,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "81001",
+      "nombre": "Arauca",
+      "prob_brote": 0.19,
+      "nivel": "medio",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        11
+      ],
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "23807",
+      "nombre": "Tierralta",
+      "prob_brote": 0.19,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        11
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "13836",
+      "nombre": "Turbaco",
+      "prob_brote": 0.18,
+      "nivel": "medio",
+      "casos_esperados": 15,
+      "intervalo_casos": [
+        8,
+        25
+      ],
+      "casos_ultima_semana": 16,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "23182",
+      "nombre": "Chinú",
+      "prob_brote": 0.18,
+      "nivel": "medio",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        13
+      ],
+      "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "media"
     },
@@ -927,48 +717,6 @@
       "intervalo_casos": [
         0,
         8
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "20250",
-      "nombre": "El Paso",
-      "prob_brote": 0.17,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        8
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "50568",
-      "nombre": "Puerto Gaitán",
-      "prob_brote": 0.17,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        9
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "66170",
-      "nombre": "Dosquebradas",
-      "prob_brote": 0.17,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        7
       ],
       "casos_ultima_semana": 4,
       "datos_suficientes": true,
@@ -1003,18 +751,18 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "05736",
-      "nombre": "Segovia",
+      "cod_dane_municipio": "05837",
+      "nombre": "Turbo",
       "prob_brote": 0.15,
       "nivel": "medio",
-      "casos_esperados": 3,
+      "casos_esperados": 4,
       "intervalo_casos": [
         0,
-        8
+        11
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 3,
       "datos_suficientes": true,
-      "confianza": "baja"
+      "confianza": "media"
     },
     {
       "cod_dane_municipio": "50689",
@@ -1024,107 +772,149 @@
       "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        9
+        8
       ],
       "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "70215",
-      "nombre": "Corozal",
-      "prob_brote": 0.14,
-      "nivel": "medio",
-      "casos_esperados": 6,
-      "intervalo_casos": [
-        0,
-        15
-      ],
-      "casos_ultima_semana": 7,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "08573",
-      "nombre": "Puerto Colombia",
-      "prob_brote": 0.14,
+      "cod_dane_municipio": "68255",
+      "nombre": "El Playón",
+      "prob_brote": 0.15,
       "nivel": "medio",
       "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        7
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "15572",
-      "nombre": "Puerto Boyacá",
-      "prob_brote": 0.14,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        8
+        9
       ],
       "casos_ultima_semana": 3,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "68276",
-      "nombre": "Floridablanca",
-      "prob_brote": 0.12,
+      "cod_dane_municipio": "54498",
+      "nombre": "Ocaña",
+      "prob_brote": 0.14,
       "nivel": "medio",
-      "casos_esperados": 15,
-      "intervalo_casos": [
-        8,
-        25
-      ],
-      "casos_ultima_semana": 13,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "08141",
-      "nombre": "Candelaria",
-      "prob_brote": 0.12,
-      "nivel": "medio",
-      "casos_esperados": 3,
+      "casos_esperados": 9,
       "intervalo_casos": [
         0,
-        7
+        23
       ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 10,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "08372",
-      "nombre": "Juan de Acosta",
-      "prob_brote": 0.12,
+      "cod_dane_municipio": "23466",
+      "nombre": "Montelíbano",
+      "prob_brote": 0.14,
       "nivel": "medio",
-      "casos_esperados": 3,
+      "casos_esperados": 6,
       "intervalo_casos": [
         0,
-        8
+        14
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 6,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
       "cod_dane_municipio": "20045",
       "nombre": "Becerril",
-      "prob_brote": 0.12,
+      "prob_brote": 0.14,
+      "nivel": "medio",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        7
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "20250",
+      "nombre": "El Paso",
+      "prob_brote": 0.14,
       "nivel": "medio",
       "casos_esperados": 3,
       "intervalo_casos": [
         0,
         8
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "27361",
+      "nombre": "Istmina",
+      "prob_brote": 0.13,
+      "nivel": "medio",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        11
+      ],
+      "casos_ultima_semana": 5,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "81736",
+      "nombre": "Saravena",
+      "prob_brote": 0.13,
+      "nivel": "medio",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        13
+      ],
+      "casos_ultima_semana": 6,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "76233",
+      "nombre": "Dagua",
+      "prob_brote": 0.12,
+      "nivel": "medio",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        13
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "44279",
+      "nombre": "Fonseca",
+      "prob_brote": 0.12,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        10
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "50568",
+      "nombre": "Puerto Gaitán",
+      "prob_brote": 0.12,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        9
+      ],
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "media"
     },
@@ -1143,65 +933,9 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "68655",
-      "nombre": "Sabana de Torres",
-      "prob_brote": 0.12,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        8
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "70713",
-      "nombre": "San Onofre",
-      "prob_brote": 0.12,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        7
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "50573",
-      "nombre": "Puerto López",
-      "prob_brote": 0.11,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        10
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "44035",
-      "nombre": "Albania",
-      "prob_brote": 0.11,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        8
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
       "cod_dane_municipio": "47030",
       "nombre": "Algarrobo",
-      "prob_brote": 0.11,
+      "prob_brote": 0.12,
       "nivel": "medio",
       "casos_esperados": 3,
       "intervalo_casos": [
@@ -1213,8 +947,22 @@
       "confianza": "baja"
     },
     {
-      "cod_dane_municipio": "47570",
-      "nombre": "Puebloviejo",
+      "cod_dane_municipio": "08078",
+      "nombre": "Baranoa",
+      "prob_brote": 0.11,
+      "nivel": "medio",
+      "casos_esperados": 10,
+      "intervalo_casos": [
+        5,
+        17
+      ],
+      "casos_ultima_semana": 11,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "08372",
+      "nombre": "Juan de Acosta",
       "prob_brote": 0.11,
       "nivel": "medio",
       "casos_esperados": 3,
@@ -1222,126 +970,70 @@
         0,
         8
       ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "54001",
-      "nombre": "San José de Cúcuta",
-      "prob_brote": 0.1,
-      "nivel": "medio",
-      "casos_esperados": 55,
-      "intervalo_casos": [
-        38,
-        77
-      ],
-      "casos_ultima_semana": 57,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "05001",
-      "nombre": "Medellín",
-      "prob_brote": 0.1,
-      "nivel": "medio",
-      "casos_esperados": 15,
-      "intervalo_casos": [
-        8,
-        25
-      ],
-      "casos_ultima_semana": 15,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "54810",
-      "nombre": "Tibú",
-      "prob_brote": 0.1,
-      "nivel": "medio",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        7
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "13052",
-      "nombre": "Arjona",
-      "prob_brote": 0.09,
-      "nivel": "medio",
-      "casos_esperados": 7,
-      "intervalo_casos": [
-        0,
-        16
-      ],
-      "casos_ultima_semana": 5,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "13688",
-      "nombre": "Santa Rosa del Sur",
-      "prob_brote": 0.09,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        9
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "baja"
-    },
-    {
-      "cod_dane_municipio": "44090",
-      "nombre": "Dibulla",
-      "prob_brote": 0.09,
-      "nivel": "medio",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        9
-      ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "50606",
-      "nombre": "Restrepo",
-      "prob_brote": 0.09,
+      "cod_dane_municipio": "23855",
+      "nombre": "Valencia",
+      "prob_brote": 0.1,
       "nivel": "medio",
-      "casos_esperados": 3,
+      "casos_esperados": 5,
       "intervalo_casos": [
         0,
-        7
+        12
       ],
       "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "76364",
-      "nombre": "Jamundí",
-      "prob_brote": 0.08,
+      "cod_dane_municipio": "05736",
+      "nombre": "Segovia",
+      "prob_brote": 0.1,
       "nivel": "medio",
-      "casos_esperados": 5,
+      "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        13
+        8
       ],
-      "casos_ultima_semana": 8,
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "44001",
+      "nombre": "Riohacha",
+      "prob_brote": 0.09,
+      "nivel": "medio",
+      "casos_esperados": 39,
+      "intervalo_casos": [
+        21,
+        65
+      ],
+      "casos_ultima_semana": 41,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "50573",
+      "nombre": "Puerto López",
+      "prob_brote": 0.09,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        9
+      ],
+      "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "23189",
-      "nombre": "Ciénaga de Oro",
-      "prob_brote": 0.08,
+      "cod_dane_municipio": "70713",
+      "nombre": "San Onofre",
+      "prob_brote": 0.09,
       "nivel": "medio",
       "casos_esperados": 3,
       "intervalo_casos": [
@@ -1353,8 +1045,92 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "86571",
-      "nombre": "Puerto Guzmán",
+      "cod_dane_municipio": "54405",
+      "nombre": "Los Patios",
+      "prob_brote": 0.08,
+      "nivel": "medio",
+      "casos_esperados": 8,
+      "intervalo_casos": [
+        0,
+        19
+      ],
+      "casos_ultima_semana": 10,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "44035",
+      "nombre": "Albania",
+      "prob_brote": 0.08,
+      "nivel": "medio",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        8
+      ],
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "66170",
+      "nombre": "Dosquebradas",
+      "prob_brote": 0.08,
+      "nivel": "medio",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        7
+      ],
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "08001",
+      "nombre": "Barranquilla",
+      "prob_brote": 0.07,
+      "nivel": "medio",
+      "casos_esperados": 145,
+      "intervalo_casos": [
+        101,
+        204
+      ],
+      "casos_ultima_semana": 147,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "44090",
+      "nombre": "Dibulla",
+      "prob_brote": 0.07,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        9
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "08573",
+      "nombre": "Puerto Colombia",
+      "prob_brote": 0.07,
+      "nivel": "medio",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        7
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "15572",
+      "nombre": "Puerto Boyacá",
       "prob_brote": 0.07,
       "nivel": "medio",
       "casos_esperados": 3,
@@ -1367,22 +1143,36 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "68307",
-      "nombre": "Girón",
-      "prob_brote": 0.06,
+      "cod_dane_municipio": "54810",
+      "nombre": "Tibú",
+      "prob_brote": 0.07,
       "nivel": "medio",
-      "casos_esperados": 8,
+      "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        19
+        7
       ],
-      "casos_ultima_semana": 8,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "23660",
-      "nombre": "Sahagún",
+      "cod_dane_municipio": "68655",
+      "nombre": "Sabana de Torres",
+      "prob_brote": 0.07,
+      "nivel": "medio",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        8
+      ],
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "47570",
+      "nombre": "Puebloviejo",
       "prob_brote": 0.06,
       "nivel": "medio",
       "casos_esperados": 3,
@@ -1390,13 +1180,13 @@
         0,
         7
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "68190",
-      "nombre": "Cimitarra",
+      "cod_dane_municipio": "68235",
+      "nombre": "El Carmen de Chucurí",
       "prob_brote": 0.06,
       "nivel": "medio",
       "casos_esperados": 3,
@@ -1404,56 +1194,154 @@
         0,
         6
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 5,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "86573",
-      "nombre": "Puerto Leguízamo",
+      "cod_dane_municipio": "86571",
+      "nombre": "Puerto Guzmán",
       "prob_brote": 0.06,
       "nivel": "medio",
       "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        6
+        7
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "68001",
+      "nombre": "Bucaramanga",
+      "prob_brote": 0.05,
+      "nivel": "medio",
+      "casos_esperados": 41,
+      "intervalo_casos": [
+        22,
+        67
+      ],
+      "casos_ultima_semana": 39,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "13052",
+      "nombre": "Arjona",
+      "prob_brote": 0.05,
+      "nivel": "medio",
+      "casos_esperados": 7,
+      "intervalo_casos": [
+        0,
+        16
+      ],
+      "casos_ultima_semana": 5,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "05045",
+      "nombre": "Apartadó",
+      "prob_brote": 0.05,
+      "nivel": "medio",
+      "casos_esperados": 6,
+      "intervalo_casos": [
+        0,
+        14
+      ],
+      "casos_ultima_semana": 5,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "70215",
+      "nombre": "Corozal",
+      "prob_brote": 0.05,
+      "nivel": "medio",
+      "casos_esperados": 6,
+      "intervalo_casos": [
+        0,
+        16
+      ],
+      "casos_ultima_semana": 7,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "23189",
+      "nombre": "Ciénaga de Oro",
+      "prob_brote": 0.05,
+      "nivel": "medio",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        7
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "54001",
+      "nombre": "San José de Cúcuta",
+      "prob_brote": 0.03,
+      "nivel": "medio",
+      "casos_esperados": 56,
+      "intervalo_casos": [
+        39,
+        79
+      ],
+      "casos_ultima_semana": 57,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05001",
+      "nombre": "Medellín",
+      "prob_brote": 0.03,
+      "nivel": "medio",
+      "casos_esperados": 15,
+      "intervalo_casos": [
+        8,
+        25
+      ],
+      "casos_ultima_semana": 15,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "13688",
+      "nombre": "Santa Rosa del Sur",
+      "prob_brote": 0.03,
+      "nivel": "medio",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        9
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
+      "confianza": "baja"
+    },
+    {
+      "cod_dane_municipio": "68276",
+      "nombre": "Floridablanca",
+      "prob_brote": 0.02,
+      "nivel": "medio",
+      "casos_esperados": 15,
+      "intervalo_casos": [
+        8,
+        25
+      ],
+      "casos_ultima_semana": 13,
+      "datos_suficientes": true,
       "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "50006",
-      "nombre": "Acacías",
-      "prob_brote": 0.05,
-      "nivel": "medio",
-      "casos_esperados": 9,
-      "intervalo_casos": [
-        0,
-        22
-      ],
-      "casos_ultima_semana": 9,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "54874",
-      "nombre": "Villa del Rosario",
-      "prob_brote": 0.05,
-      "nivel": "medio",
-      "casos_esperados": 8,
-      "intervalo_casos": [
-        0,
-        20
-      ],
-      "casos_ultima_semana": 9,
-      "datos_suficientes": true,
-      "confianza": "media"
     },
     {
       "cod_dane_municipio": "73001",
       "nombre": "Ibagué",
-      "prob_brote": 0.04,
+      "prob_brote": 0.01,
       "nivel": "medio",
       "casos_esperados": 36,
       "intervalo_casos": [
@@ -1465,50 +1353,22 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "08758",
-      "nombre": "Soledad",
-      "prob_brote": 0.04,
-      "nivel": "medio",
-      "casos_esperados": 34,
-      "intervalo_casos": [
-        18,
-        55
-      ],
-      "casos_ultima_semana": 35,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "44847",
-      "nombre": "Uribia",
-      "prob_brote": 0.03,
-      "nivel": "medio",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        12
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "70235",
-      "nombre": "Galeras",
-      "prob_brote": 0.16,
+      "cod_dane_municipio": "05585",
+      "nombre": "Puerto Nare",
+      "prob_brote": 0.14,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
         6
       ],
-      "casos_ultima_semana": 4,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "05585",
-      "nombre": "Puerto Nare",
+      "cod_dane_municipio": "08141",
+      "nombre": "Candelaria",
       "prob_brote": 0.13,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -1517,6 +1377,20 @@
         6
       ],
       "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "70235",
+      "nombre": "Galeras",
+      "prob_brote": 0.13,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -1535,9 +1409,23 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "05665",
+      "nombre": "San Pedro de Urabá",
+      "prob_brote": 0.1,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
       "cod_dane_municipio": "47170",
       "nombre": "Chivolo",
-      "prob_brote": 0.12,
+      "prob_brote": 0.1,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
@@ -1549,48 +1437,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "08520",
-      "nombre": "Palmar de Varela",
-      "prob_brote": 0.11,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68235",
-      "nombre": "El Carmen de Chucurí",
-      "prob_brote": 0.11,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 5,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "95001",
-      "nombre": "San José del Guaviare",
-      "prob_brote": 0.11,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "73055",
       "nombre": "Armero",
       "prob_brote": 0.1,
@@ -1598,39 +1444,11 @@
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        5
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "81794",
-      "nombre": "Tame",
-      "prob_brote": 0.1,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "23672",
-      "nombre": "San Antero",
-      "prob_brote": 0.09,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
         6
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
-      "confianza": "media"
+      "confianza": "alta"
     },
     {
       "cod_dane_municipio": "54172",
@@ -1647,36 +1465,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "20011",
-      "nombre": "Aguachica",
-      "prob_brote": 0.08,
-      "nivel": "bajo",
-      "casos_esperados": 7,
-      "intervalo_casos": [
-        0,
-        18
-      ],
-      "casos_ultima_semana": 7,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "20570",
-      "nombre": "Pueblo Bello",
-      "prob_brote": 0.08,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "47798",
-      "nombre": "Tenerife",
+      "cod_dane_municipio": "50606",
+      "nombre": "Restrepo",
       "prob_brote": 0.08,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -1684,9 +1474,23 @@
         0,
         6
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "54206",
+      "nombre": "Convención",
+      "prob_brote": 0.08,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
     },
     {
       "cod_dane_municipio": "73349",
@@ -1703,148 +1507,36 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "05147",
-      "nombre": "Carepa",
+      "cod_dane_municipio": "47798",
+      "nombre": "Tenerife",
       "prob_brote": 0.07,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
         6
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "05172",
-      "nombre": "Chigorodó",
-      "prob_brote": 0.07,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "05604",
-      "nombre": "Remedios",
-      "prob_brote": 0.07,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "05665",
-      "nombre": "San Pedro de Urabá",
-      "prob_brote": 0.07,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "08685",
-      "nombre": "Santo Tomás",
-      "prob_brote": 0.07,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68077",
-      "nombre": "Barbosa",
-      "prob_brote": 0.07,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "70820",
-      "nombre": "Santiago de Tolú",
-      "prob_brote": 0.07,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
       ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "52835",
-      "nombre": "San Andrés de Tumaco",
-      "prob_brote": 0.06,
-      "nivel": "bajo",
-      "casos_esperados": 4,
-      "intervalo_casos": [
-        0,
-        11
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "05490",
-      "nombre": "Necoclí",
-      "prob_brote": 0.06,
+      "cod_dane_municipio": "81794",
+      "nombre": "Tame",
+      "prob_brote": 0.07,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        5
+        6
       ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "08832",
-      "nombre": "Tubará",
-      "prob_brote": 0.06,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "23068",
-      "nombre": "Ayapel",
+      "cod_dane_municipio": "08560",
+      "nombre": "Ponedera",
       "prob_brote": 0.06,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -1853,34 +1545,6 @@
         5
       ],
       "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "47268",
-      "nombre": "El Retén",
-      "prob_brote": 0.06,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "54206",
-      "nombre": "Convención",
-      "prob_brote": 0.06,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "media"
     },
@@ -1899,20 +1563,6 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "73411",
-      "nombre": "Líbano",
-      "prob_brote": 0.06,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
       "cod_dane_municipio": "81300",
       "nombre": "Fortul",
       "prob_brote": 0.06,
@@ -1927,8 +1577,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "85440",
-      "nombre": "Villanueva",
+      "cod_dane_municipio": "95001",
+      "nombre": "San José del Guaviare",
       "prob_brote": 0.06,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -1936,27 +1586,83 @@
         0,
         6
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "20011",
+      "nombre": "Aguachica",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 7,
+      "intervalo_casos": [
+        0,
+        18
+      ],
+      "casos_ultima_semana": 7,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "20178",
-      "nombre": "Chiriguaná",
+      "cod_dane_municipio": "05147",
+      "nombre": "Carepa",
       "prob_brote": 0.05,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        4
+        6
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "27050",
-      "nombre": "Atrato",
+      "cod_dane_municipio": "05172",
+      "nombre": "Chigorodó",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05604",
+      "nombre": "Remedios",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "08520",
+      "nombre": "Palmar de Varela",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "08832",
+      "nombre": "Tubará",
       "prob_brote": 0.05,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -1969,14 +1675,70 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "68861",
-      "nombre": "Vélez",
+      "cod_dane_municipio": "20570",
+      "nombre": "Pueblo Bello",
       "prob_brote": 0.05,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
         5
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "44098",
+      "nombre": "Distracción",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "47268",
+      "nombre": "El Retén",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "54553",
+      "nombre": "Puerto Santander",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "68190",
+      "nombre": "Cimitarra",
+      "prob_brote": 0.05,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
       ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
@@ -1997,50 +1759,22 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "68547",
-      "nombre": "Piedecuesta",
+      "cod_dane_municipio": "50006",
+      "nombre": "Acacías",
       "prob_brote": 0.04,
       "nivel": "bajo",
-      "casos_esperados": 5,
+      "casos_esperados": 9,
       "intervalo_casos": [
         0,
-        12
+        21
       ],
-      "casos_ultima_semana": 8,
+      "casos_ultima_semana": 9,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "05120",
-      "nombre": "Cáceres",
-      "prob_brote": 0.04,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "05266",
-      "nombre": "Envigado",
-      "prob_brote": 0.04,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "08560",
-      "nombre": "Ponedera",
+      "cod_dane_municipio": "05591",
+      "nombre": "Puerto Triunfo",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2048,9 +1782,23 @@
         0,
         5
       ],
-      "casos_ultima_semana": 3,
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "08685",
+      "nombre": "Santo Tomás",
+      "prob_brote": 0.04,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "alta"
     },
     {
       "cod_dane_municipio": "13074",
@@ -2109,6 +1857,20 @@
       "confianza": "media"
     },
     {
+      "cod_dane_municipio": "20178",
+      "nombre": "Chiriguaná",
+      "prob_brote": 0.04,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
       "cod_dane_municipio": "20614",
       "nombre": "Río de Oro",
       "prob_brote": 0.04,
@@ -2123,8 +1885,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "23500",
-      "nombre": "Moñitos",
+      "cod_dane_municipio": "23068",
+      "nombre": "Ayapel",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2132,23 +1894,23 @@
         0,
         5
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 3,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "27001",
-      "nombre": "Quibdó",
+      "cod_dane_municipio": "23672",
+      "nombre": "San Antero",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        5
+        6
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
-      "confianza": "alta"
+      "confianza": "media"
     },
     {
       "cod_dane_municipio": "27006",
@@ -2165,8 +1927,8 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "44098",
-      "nombre": "Distracción",
+      "cod_dane_municipio": "54245",
+      "nombre": "El Carmen",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2174,12 +1936,68 @@
         0,
         5
       ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "68077",
+      "nombre": "Barbosa",
+      "prob_brote": 0.04,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 3,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "44874",
+      "cod_dane_municipio": "68861",
+      "nombre": "Vélez",
+      "prob_brote": 0.04,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "70820",
+      "nombre": "Santiago de Tolú",
+      "prob_brote": 0.04,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "73411",
+      "nombre": "Líbano",
+      "prob_brote": 0.04,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "85440",
       "nombre": "Villanueva",
       "prob_brote": 0.04,
       "nivel": "bajo",
@@ -2188,13 +2006,13 @@
         0,
         6
       ],
-      "casos_ultima_semana": 0,
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
-      "confianza": "alta"
+      "confianza": "media"
     },
     {
-      "cod_dane_municipio": "47058",
-      "nombre": "Ariguaní",
+      "cod_dane_municipio": "86573",
+      "nombre": "Puerto Leguízamo",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2202,41 +2020,13 @@
         0,
         6
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
-      "confianza": "media"
+      "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "54553",
-      "nombre": "Puerto Santander",
-      "prob_brote": 0.04,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "86757",
-      "nombre": "San Miguel",
-      "prob_brote": 0.04,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "05088",
-      "nombre": "Bello",
+      "cod_dane_municipio": "13222",
+      "nombre": "Clemencia",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -2246,11 +2036,11 @@
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
-      "confianza": "media"
+      "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "95025",
-      "nombre": "El Retorno",
+      "cod_dane_municipio": "73616",
+      "nombre": "Rioblanco",
       "prob_brote": 0.04,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -2258,55 +2048,13 @@
         0,
         3
       ],
-      "casos_ultima_semana": 0,
+      "casos_ultima_semana": 3,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "76275",
-      "nombre": "Florida",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 5,
-      "intervalo_casos": [
-        0,
-        12
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "66001",
-      "nombre": "Pereira",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 3,
-      "intervalo_casos": [
-        0,
-        7
-      ],
-      "casos_ultima_semana": 4,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "05591",
-      "nombre": "Puerto Triunfo",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "13473",
-      "nombre": "Morales",
+      "cod_dane_municipio": "05051",
+      "nombre": "Arboletes",
       "prob_brote": 0.03,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2314,7 +2062,49 @@
         0,
         4
       ],
-      "casos_ultima_semana": 0,
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05088",
+      "nombre": "Bello",
+      "prob_brote": 0.03,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "05120",
+      "nombre": "Cáceres",
+      "prob_brote": 0.03,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05266",
+      "nombre": "Envigado",
+      "prob_brote": 0.03,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -2340,15 +2130,15 @@
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        5
+        4
       ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "41668",
-      "nombre": "San Agustín",
+      "cod_dane_municipio": "44874",
+      "nombre": "Villanueva",
       "prob_brote": 0.03,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2356,49 +2146,21 @@
         0,
         5
       ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "47460",
-      "nombre": "Nueva Granada",
+      "cod_dane_municipio": "47058",
+      "nombre": "Ariguaní",
       "prob_brote": 0.03,
       "nivel": "bajo",
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        4
+        6
       ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "54245",
-      "nombre": "El Carmen",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "63130",
-      "nombre": "Calarcá",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        5
-      ],
-      "casos_ultima_semana": 3,
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "media"
     },
@@ -2413,34 +2175,6 @@
         5
       ],
       "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "76147",
-      "nombre": "Cartago",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "76895",
-      "nombre": "Zarzal",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        6
-      ],
-      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -2473,22 +2207,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "05670",
-      "nombre": "San Roque",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "13222",
-      "nombre": "Clemencia",
+      "cod_dane_municipio": "13473",
+      "nombre": "Morales",
       "prob_brote": 0.03,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -2496,7 +2216,7 @@
         0,
         4
       ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -2508,21 +2228,7 @@
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        4
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "44560",
-      "nombre": "Manaure",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
+        3
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
@@ -2543,148 +2249,176 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "70717",
-      "nombre": "San Pedro",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "73616",
-      "nombre": "Rioblanco",
-      "prob_brote": 0.03,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 3,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "23001",
-      "nombre": "Montería",
+      "cod_dane_municipio": "08758",
+      "nombre": "Soledad",
       "prob_brote": 0.02,
       "nivel": "bajo",
-      "casos_esperados": 25,
+      "casos_esperados": 34,
       "intervalo_casos": [
-        14,
-        42
+        18,
+        55
       ],
-      "casos_ultima_semana": 22,
+      "casos_ultima_semana": 35,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "70001",
-      "nombre": "Sincelejo",
+      "cod_dane_municipio": "54874",
+      "nombre": "Villa del Rosario",
       "prob_brote": 0.02,
       "nivel": "bajo",
-      "casos_esperados": 11,
+      "casos_esperados": 8,
       "intervalo_casos": [
-        5,
-        18
+        0,
+        20
+      ],
+      "casos_ultima_semana": 9,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "68307",
+      "nombre": "Girón",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 8,
+      "intervalo_casos": [
+        0,
+        20
       ],
       "casos_ultima_semana": 8,
       "datos_suficientes": true,
-      "confianza": "alta"
+      "confianza": "media"
     },
     {
-      "cod_dane_municipio": "76892",
-      "nombre": "Yumbo",
+      "cod_dane_municipio": "52835",
+      "nombre": "San Andrés de Tumaco",
       "prob_brote": 0.02,
       "nivel": "bajo",
-      "casos_esperados": 4,
+      "casos_esperados": 5,
       "intervalo_casos": [
         0,
-        10
+        11
       ],
-      "casos_ultima_semana": 5,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "73449",
-      "nombre": "Melgar",
+      "cod_dane_municipio": "76275",
+      "nombre": "Florida",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        12
+      ],
+      "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "76364",
+      "nombre": "Jamundí",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        13
+      ],
+      "casos_ultima_semana": 8,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "23660",
+      "nombre": "Sahagún",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        8
+        7
       ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "05040",
-      "nombre": "Anorí",
+      "cod_dane_municipio": "66001",
+      "nombre": "Pereira",
       "prob_brote": 0.02,
       "nivel": "bajo",
-      "casos_esperados": 2,
+      "casos_esperados": 3,
       "intervalo_casos": [
         0,
-        4
+        7
       ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "05051",
-      "nombre": "Arboletes",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "23417",
-      "nombre": "Lorica",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "73026",
-      "nombre": "Alvarado",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 2,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 4,
       "datos_suficientes": true,
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "76109",
-      "nombre": "Buenaventura",
+      "cod_dane_municipio": "05490",
+      "nombre": "Necoclí",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "23500",
+      "nombre": "Moñitos",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "27001",
+      "nombre": "Quibdó",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "41668",
+      "nombre": "San Agustín",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "44560",
+      "nombre": "Manaure",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2697,8 +2431,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "76130",
-      "nombre": "Candelaria",
+      "cod_dane_municipio": "47460",
+      "nombre": "Nueva Granada",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -2708,11 +2442,53 @@
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "63130",
+      "nombre": "Calarcá",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "76895",
+      "nombre": "Zarzal",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "13490",
-      "nombre": "Norosí",
+      "cod_dane_municipio": "86757",
+      "nombre": "San Miguel",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "05190",
+      "nombre": "Cisneros",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -2720,19 +2496,19 @@
         0,
         3
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "13657",
-      "nombre": "San Juan Nepomuceno",
+      "cod_dane_municipio": "05670",
+      "nombre": "San Roque",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        4
+        3
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
@@ -2753,106 +2529,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "19142",
-      "nombre": "Caloto",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "23464",
-      "nombre": "Momil",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "23670",
-      "nombre": "San Andrés de Sotavento",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "25245",
-      "nombre": "El Colegio",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "50226",
-      "nombre": "Cumaral",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "media"
-    },
-    {
-      "cod_dane_municipio": "52250",
-      "nombre": "El Charco",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "54418",
-      "nombre": "Lourdes",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "54800",
-      "nombre": "Teorama",
+      "cod_dane_municipio": "27050",
+      "nombre": "Atrato",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -2861,76 +2539,6 @@
         4
       ],
       "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68179",
-      "nombre": "Chipatá",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68406",
-      "nombre": "Lebrija",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68500",
-      "nombre": "Oiba",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68615",
-      "nombre": "Rionegro",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "68770",
-      "nombre": "Suaita",
-      "prob_brote": 0.02,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -2949,18 +2557,18 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "70742",
-      "nombre": "San Luis de Sincé",
+      "cod_dane_municipio": "70717",
+      "nombre": "San Pedro",
       "prob_brote": 0.02,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        3
+        4
       ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 3,
       "datos_suficientes": true,
-      "confianza": "alta"
+      "confianza": "media"
     },
     {
       "cod_dane_municipio": "73217",
@@ -2970,7 +2578,7 @@
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        3
+        4
       ],
       "casos_ultima_semana": 2,
       "datos_suficientes": true,
@@ -3005,11 +2613,25 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "95025",
+      "nombre": "El Retorno",
+      "prob_brote": 0.02,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "76001",
       "nombre": "Santiago de Cali",
       "prob_brote": 0.01,
       "nivel": "bajo",
-      "casos_esperados": 33,
+      "casos_esperados": 34,
       "intervalo_casos": [
         18,
         55
@@ -3019,6 +2641,34 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "23001",
+      "nombre": "Montería",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 25,
+      "intervalo_casos": [
+        13,
+        40
+      ],
+      "casos_ultima_semana": 22,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "70001",
+      "nombre": "Sincelejo",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 10,
+      "intervalo_casos": [
+        5,
+        18
+      ],
+      "casos_ultima_semana": 8,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
       "cod_dane_municipio": "73268",
       "nombre": "Espinal",
       "prob_brote": 0.01,
@@ -3026,7 +2676,7 @@
       "casos_esperados": 6,
       "intervalo_casos": [
         0,
-        14
+        15
       ],
       "casos_ultima_semana": 3,
       "datos_suficientes": true,
@@ -3040,9 +2690,37 @@
       "casos_esperados": 5,
       "intervalo_casos": [
         0,
-        11
+        12
       ],
       "casos_ultima_semana": 4,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "44847",
+      "nombre": "Uribia",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        12
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "68547",
+      "nombre": "Piedecuesta",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 5,
+      "intervalo_casos": [
+        0,
+        12
+      ],
+      "casos_ultima_semana": 8,
       "datos_suficientes": true,
       "confianza": "media"
     },
@@ -3061,8 +2739,36 @@
       "confianza": "media"
     },
     {
-      "cod_dane_municipio": "85001",
-      "nombre": "Yopal",
+      "cod_dane_municipio": "76892",
+      "nombre": "Yumbo",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 4,
+      "intervalo_casos": [
+        0,
+        10
+      ],
+      "casos_ultima_semana": 5,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "73449",
+      "nombre": "Melgar",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        8
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "76147",
+      "nombre": "Cartago",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 3,
@@ -3070,9 +2776,37 @@
         0,
         7
       ],
-      "casos_ultima_semana": 3,
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "85001",
+      "nombre": "Yopal",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 3,
+      "intervalo_casos": [
+        0,
+        6
+      ],
+      "casos_ultima_semana": 3,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05040",
+      "nombre": "Anorí",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
     },
     {
       "cod_dane_municipio": "18001",
@@ -3089,8 +2823,36 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "23417",
+      "nombre": "Lorica",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "50313",
       "nombre": "Granada",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "54800",
+      "nombre": "Teorama",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 2,
@@ -3110,9 +2872,51 @@
       "casos_esperados": 2,
       "intervalo_casos": [
         0,
-        6
+        5
       ],
       "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "73026",
+      "nombre": "Alvarado",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
+      "cod_dane_municipio": "76109",
+      "nombre": "Buenaventura",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        5
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "76130",
+      "nombre": "Candelaria",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 2,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -3159,34 +2963,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "05129",
-      "nombre": "Caldas",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "05190",
-      "nombre": "Cisneros",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "05308",
       "nombre": "Girardota",
       "prob_brote": 0.01,
@@ -3208,7 +2984,7 @@
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        4
+        3
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
@@ -3257,20 +3033,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "08433",
-      "nombre": "Malambo",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "08634",
       "nombre": "Sabanagrande",
       "prob_brote": 0.01,
@@ -3279,20 +3041,6 @@
       "intervalo_casos": [
         0,
         3
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "08675",
-      "nombre": "Santa Lucía",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
       ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
@@ -3327,6 +3075,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "13490",
+      "nombre": "Norosí",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "13655",
       "nombre": "San Jacinto del Cauca",
       "prob_brote": 0.01,
@@ -3341,16 +3103,16 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "13683",
-      "nombre": "Santa Rosa",
+      "cod_dane_municipio": "13657",
+      "nombre": "San Juan Nepomuceno",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        3
+        4
       ],
-      "casos_ultima_semana": 0,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -3369,8 +3131,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "19455",
-      "nombre": "Miranda",
+      "cod_dane_municipio": "19142",
+      "nombre": "Caloto",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -3378,21 +3140,7 @@
         0,
         3
       ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "20383",
-      "nombre": "La Gloria",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -3409,20 +3157,6 @@
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "20710",
-      "nombre": "San Alberto",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        4
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "media"
     },
     {
       "cod_dane_municipio": "23090",
@@ -3449,6 +3183,34 @@
         3
       ],
       "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "23464",
+      "nombre": "Momil",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "23670",
+      "nombre": "San Andrés de Sotavento",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -3481,34 +3243,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "23686",
-      "nombre": "San Pelayo",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "23815",
-      "nombre": "Tuchín",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "25035",
       "nombre": "Anapoima",
       "prob_brote": 0.01,
@@ -3523,8 +3257,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "25290",
-      "nombre": "Fusagasugá",
+      "cod_dane_municipio": "25245",
+      "nombre": "El Colegio",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -3537,18 +3271,18 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "25386",
-      "nombre": "La Mesa",
+      "cod_dane_municipio": "25307",
+      "nombre": "Girardot",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        3
+        4
       ],
-      "casos_ultima_semana": 1,
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
-      "confianza": "alta"
+      "confianza": "media"
     },
     {
       "cod_dane_municipio": "25572",
@@ -3587,20 +3321,6 @@
       "intervalo_casos": [
         0,
         3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "27075",
-      "nombre": "Bahía Solano",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
@@ -3747,6 +3467,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "50226",
+      "nombre": "Cumaral",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "media"
+    },
+    {
       "cod_dane_municipio": "50270",
       "nombre": "El Dorado",
       "prob_brote": 0.01,
@@ -3845,6 +3579,34 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "52250",
+      "nombre": "El Charco",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "54418",
+      "nombre": "Lourdes",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "54673",
       "nombre": "San Cayetano",
       "prob_brote": 0.01,
@@ -3880,6 +3642,20 @@
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
+        3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "68179",
+      "nombre": "Chipatá",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
         4
       ],
       "casos_ultima_semana": 0,
@@ -3901,8 +3677,22 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "68575",
-      "nombre": "Puerto Wilches",
+      "cod_dane_municipio": "68406",
+      "nombre": "Lebrija",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "68500",
+      "nombre": "Oiba",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -3910,7 +3700,21 @@
         0,
         3
       ],
-      "casos_ultima_semana": 0,
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "68615",
+      "nombre": "Rionegro",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -3929,8 +3733,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "68755",
-      "nombre": "Socorro",
+      "cod_dane_municipio": "68770",
+      "nombre": "Suaita",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -3938,7 +3742,7 @@
         0,
         3
       ],
-      "casos_ultima_semana": 2,
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -3957,8 +3761,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "70670",
-      "nombre": "Sampués",
+      "cod_dane_municipio": "70742",
+      "nombre": "San Luis de Sincé",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -4027,20 +3831,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "73319",
-      "nombre": "Guamo",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "73408",
       "nombre": "Lérida",
       "prob_brote": 0.01,
@@ -4069,20 +3859,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "73504",
-      "nombre": "Ortega",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "73585",
       "nombre": "Purificación",
       "prob_brote": 0.01,
@@ -4107,6 +3883,20 @@
         3
       ],
       "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "73671",
+      "nombre": "Saldaña",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -4153,48 +3943,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "76563",
-      "nombre": "Pradera",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "76622",
-      "nombre": "Roldanillo",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "76670",
-      "nombre": "San Pedro",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        3
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "81591",
       "nombre": "Puerto Rondón",
       "prob_brote": 0.01,
@@ -4219,20 +3967,6 @@
         3
       ],
       "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "85410",
-      "nombre": "Tauramena",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -4279,8 +4013,36 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "23350",
-      "nombre": "La Apartada",
+      "cod_dane_municipio": "08675",
+      "nombre": "Santa Lucía",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "13600",
+      "nombre": "Río Viejo",
+      "prob_brote": 0.01,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "20383",
+      "nombre": "La Gloria",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 0,
@@ -4295,62 +4057,6 @@
     {
       "cod_dane_municipio": "25151",
       "nombre": "Cáqueza",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "25662",
-      "nombre": "San Juan de Rioseco",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "47605",
-      "nombre": "Remolino",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "50686",
-      "nombre": "San Juanito",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 2,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "52490",
-      "nombre": "Olaya Herrera",
       "prob_brote": 0.01,
       "nivel": "bajo",
       "casos_esperados": 0,
@@ -4391,48 +4097,6 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "68101",
-      "nombre": "Bolívar",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "70771",
-      "nombre": "Sucre",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "76400",
-      "nombre": "La Unión",
-      "prob_brote": 0.01,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 1,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
       "cod_dane_municipio": "76111",
       "nombre": "Guadalajara de Buga",
       "prob_brote": 0.0,
@@ -4447,8 +4111,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "05212",
-      "nombre": "Copacabana",
+      "cod_dane_municipio": "05129",
+      "nombre": "Caldas",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -4489,6 +4153,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "08433",
+      "nombre": "Malambo",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        4
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "13006",
       "nombre": "Achí",
       "prob_brote": 0.0,
@@ -4496,7 +4174,7 @@
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        3
+        2
       ],
       "casos_ultima_semana": 1,
       "datos_suficientes": true,
@@ -4511,6 +4189,20 @@
       "intervalo_casos": [
         0,
         2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "13683",
+      "nombre": "Santa Rosa",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
@@ -4573,32 +4265,32 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "19573",
-      "nombre": "Puerto Tejada",
+      "cod_dane_municipio": "19455",
+      "nombre": "Miranda",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        2
+        3
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "20310",
-      "nombre": "González",
+      "cod_dane_municipio": "20710",
+      "nombre": "San Alberto",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        2
+        4
       ],
-      "casos_ultima_semana": 0,
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
-      "confianza": "alta"
+      "confianza": "media"
     },
     {
       "cod_dane_municipio": "20770",
@@ -4671,8 +4363,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "25307",
-      "nombre": "Girardot",
+      "cod_dane_municipio": "23686",
+      "nombre": "San Pelayo",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -4685,6 +4377,48 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "23815",
+      "nombre": "Tuchín",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "25290",
+      "nombre": "Fusagasugá",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "25386",
+      "nombre": "La Mesa",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "25875",
       "nombre": "Villeta",
       "prob_brote": 0.0,
@@ -4693,6 +4427,20 @@
       "intervalo_casos": [
         0,
         3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "27075",
+      "nombre": "Bahía Solano",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        2
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
@@ -4734,21 +4482,7 @@
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        2
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "50680",
-      "nombre": "San Carlos de Guaroa",
-      "prob_brote": 0.0,
-      "nivel": "bajo",
-      "casos_esperados": 1,
-      "intervalo_casos": [
-        0,
-        2
+        3
       ],
       "casos_ultima_semana": 0,
       "datos_suficientes": true,
@@ -4797,16 +4531,30 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "68855",
-      "nombre": "Valle de San José",
+      "cod_dane_municipio": "68575",
+      "nombre": "Puerto Wilches",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
       "intervalo_casos": [
         0,
-        2
+        3
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "68755",
+      "nombre": "Socorro",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -4825,8 +4573,36 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "70670",
+      "nombre": "Sampués",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "73275",
       "nombre": "Flandes",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "73319",
+      "nombre": "Guamo",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -4853,8 +4629,8 @@
       "confianza": "alta"
     },
     {
-      "cod_dane_municipio": "73671",
-      "nombre": "Saldaña",
+      "cod_dane_municipio": "73504",
+      "nombre": "Ortega",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -4881,8 +4657,64 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "76563",
+      "nombre": "Pradera",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 2,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "76622",
+      "nombre": "Roldanillo",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "76670",
+      "nombre": "San Pedro",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        3
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "76828",
       "nombre": "Trujillo",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 1,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "85410",
+      "nombre": "Tauramena",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 1,
@@ -5311,6 +5143,20 @@
         2
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "05212",
+      "nombre": "Copacabana",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -6437,20 +6283,6 @@
     {
       "cod_dane_municipio": "13580",
       "nombre": "Regidor",
-      "prob_brote": 0.0,
-      "nivel": "bajo",
-      "casos_esperados": 0,
-      "intervalo_casos": [
-        0,
-        2
-      ],
-      "casos_ultima_semana": 0,
-      "datos_suficientes": true,
-      "confianza": "alta"
-    },
-    {
-      "cod_dane_municipio": "13600",
-      "nombre": "Río Viejo",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 0,
@@ -8689,6 +8521,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "19573",
+      "nombre": "Puerto Tejada",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "19585",
       "nombre": "Puracé",
       "prob_brote": 0.0,
@@ -8927,6 +8773,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "20310",
+      "nombre": "González",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "20517",
       "nombre": "Pailitas",
       "prob_brote": 0.0,
@@ -8979,6 +8839,20 @@
         2
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "23350",
+      "nombre": "La Apartada",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -9931,6 +9805,20 @@
         2
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "25662",
+      "nombre": "San Juan de Rioseco",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -11251,6 +11139,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "47605",
+      "nombre": "Remolino",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "47660",
       "nombre": "Sabanas de San Ángel",
       "prob_brote": 0.0,
@@ -11447,6 +11349,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "50680",
+      "nombre": "San Carlos de Guaroa",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "50683",
       "nombre": "San Juan de Arama",
       "prob_brote": 0.0,
@@ -11457,6 +11373,20 @@
         2
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "50686",
+      "nombre": "San Juanito",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 2,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -11919,6 +11849,20 @@
         2
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "52490",
+      "nombre": "Olaya Herrera",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },
@@ -12819,6 +12763,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "68101",
+      "nombre": "Bolívar",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "68121",
       "nombre": "Cabrera",
       "prob_brote": 0.0,
@@ -13603,6 +13561,20 @@
       "confianza": "alta"
     },
     {
+      "cod_dane_municipio": "68855",
+      "nombre": "Valle de San José",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
       "cod_dane_municipio": "68867",
       "nombre": "Vetas",
       "prob_brote": 0.0,
@@ -13773,6 +13745,20 @@
     {
       "cod_dane_municipio": "70702",
       "nombre": "San Juan de Betulia",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "70771",
+      "nombre": "Sucre",
       "prob_brote": 0.0,
       "nivel": "bajo",
       "casos_esperados": 0,
@@ -14257,6 +14243,20 @@
         2
       ],
       "casos_ultima_semana": 0,
+      "datos_suficientes": true,
+      "confianza": "alta"
+    },
+    {
+      "cod_dane_municipio": "76400",
+      "nombre": "La Unión",
+      "prob_brote": 0.0,
+      "nivel": "bajo",
+      "casos_esperados": 0,
+      "intervalo_casos": [
+        0,
+        2
+      ],
+      "casos_ultima_semana": 1,
       "datos_suficientes": true,
       "confianza": "alta"
     },

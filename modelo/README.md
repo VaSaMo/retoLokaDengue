@@ -7,7 +7,7 @@ Predice probabilidad de brote y casos esperados de dengue a **+2 semanas** por m
 ```python
 from modelo import predecir_territorio, version
 
-version()  # -> "terr-0.5.0"
+version()  # -> "terr-0.5.1"
 data = predecir_territorio("lakehouse/oro/dengue_municipio_semana.parquet")  # rapido con cache si ya fue precalculado
 ```
 
@@ -38,8 +38,8 @@ make test                  # corre pytest (contrato P4, cero fuga, 3 vias, Bortm
    - Regresion (6): `naive_ultima_semana`, `media_movil_4sem`, `misma_semana_anio_anterior`, `ridge_lineal`, `random_forest`, `hist_gradient_boosting`.
    - Clasificacion de brote (4): `naive_persistencia` (esperar a cruzar el IC 95%), `regresion_logistica`, `random_forest_clf`, `hist_gradient_boosting_clf`.
    - Reporta **alerta temprana sobre inicios nuevos de brote** (transicion de no-brote en `t` a brote en `t+2`), tasa real por nivel (`alto`/`medio`/`bajo`), calibracion de probabilidad y donde falla cada alternativa en `modelo/metricas_evaluacion.json`.
-4. **Incertidumbre honesta (Mondrian conformal 80%):** calibrado en validacion por tramos de casos (`0`, `1-9`, `10-49`, `>=50`) para reflejar la sobredispersión real del dengue, con cobertura condicional medida en test intacto.
+4. **Incertidumbre honesta (Mondrian conformal >=80%, conservador):** calibrado en validacion por tramos de casos (`0`, `1-9`, `10-49`, `>=50`) para reflejar la sobredispersión real del dengue, con cobertura condicional >=80% en todos los tramos en test intacto.
 5. **Limitaciones declaradas (C4):**
-   - El aporte cuantitativo fuerte esta en la **alerta temprana de brote** (PR-AUC y deteccion de inicios nuevos frente a `0%` de persistencia); en conteo puntual la ganancia sobre repetir la ultima semana es moderada.
+   - El aporte cuantitativo fuerte esta en la **alerta temprana de brote** (PR-AUC y deteccion de inicios nuevos frente a `0%` de persistencia); en conteo puntual el aporte sobre repetir la ultima semana es equivalente a persistencia.
    - En operacion en tiempo real la semana `t` llega incompleta por retraso de notificacion SIVIGILA.
-   - `modelo/divipola_municipios.json` incluye los 1.122 municipios de Colombia para operar 100% offline.
+   - `modelo/divipola_municipios.json` incluye **1.124** codigos territoriales de Colombia (1.122 DIVIPOLA base + `27086` Belen de Bajira y `94663` Mapiripana) para operar 100% offline.
