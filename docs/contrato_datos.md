@@ -63,6 +63,17 @@ Una fila por municipio y semana **donde haya al menos una estacion**.
 
 `lakehouse/oro/dengue_municipio_semana.parquet` = `casos` LEFT JOIN `clima` por la llave, mas variables derivadas (rezagos de casos y clima, promedios moviles, estacionalidad). Columnas minimas: las de ambas tablas de plata.
 
+**Como regenerarla desde un clon limpio:**
+
+```sh
+make oro     # entrega_modelo/*.parquet -> lakehouse/plata/ -> valida el contrato -> lakehouse/oro/
+```
+
+- `plata/` y `oro/` estan en `.gitignore`; la plata ya validada vive versionada en `entrega_modelo/` (agregada, sin datos personales). `scripts/preparar_plata.py` verifica su SHA-256 contra `entrega_modelo/SHA256SUMS` y la copia a `plata/`.
+- Si Persona A o B regeneran su parquet desde bronce, deben correr `python scripts/preparar_plata.py --actualizar` y commitear `entrega_modelo/` junto con `SHA256SUMS`. Una prueba (`tests/test_oro.py`) falla si no coinciden.
+- El bronce no se versiona (peso y datos personales de los microdatos INS); se obtiene con los scripts de `ingesta/`.
+- En la oro, `temp_min` igual a 0.0 exacto se anula (sensor que reporta cero). El arreglo de fondo es filtrarlo en `ingesta/clima/construir_clima.py`.
+
 ## 6. Rango y formato
 
 - Anios: 2007 a 2025 en casos (2007-2024 de SIVIGILA abierto, 2025 desde microdatos del INS). 2026 no disponible todavia.
@@ -88,3 +99,4 @@ Una fila por municipio y semana **donde haya al menos una estacion**.
 |---|---|---|
 | 2026-12-04 | inicial | Version 1 |
 | 2026-12-04 | Persona A | `casos_dengue_grave` y `casos_mortalidad` admiten nulo (= no disponible); casos llega hasta 2025 |
+| 2026-12-05 | Persona 4/5 | La oro se reconstruye con `make oro` desde `entrega_modelo/`; `temp_min == 0` pasa a nulo en oro |

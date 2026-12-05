@@ -2,6 +2,9 @@
 
     python scripts/construir_oro.py                 # usa lakehouse/plata
     python scripts/construir_oro.py --prueba        # usa lakehouse/plata/_prueba
+    python scripts/construir_oro.py --plata DIR --salida DIR   # rutas explicitas (pruebas)
+
+Para armar plata/ desde los parquets versionados en entrega_modelo/, usar `make oro`.
 
 Deriva rezagos y promedios moviles POR MUNICIPIO, ordenados en el tiempo.
 Se corre entre los dos cuando ambos parquets de plata pasan validar_contrato.py.
@@ -16,13 +19,15 @@ import duckdb
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prueba", action="store_true")
-    args = ap.parse_args()
+    ap.add_argument("--plata", type=Path, help="Carpeta con casos.parquet y clima.parquet.")
+    ap.add_argument("--salida", type=Path, help="Carpeta de salida de la tabla oro.")
+    args = ap.parse_args(argv)
 
-    plata = RAIZ / "lakehouse/plata" / ("_prueba" if args.prueba else "")
-    salida = RAIZ / "lakehouse/oro" / ("_prueba" if args.prueba else "")
+    plata = args.plata or RAIZ / "lakehouse/plata" / ("_prueba" if args.prueba else "")
+    salida = args.salida or RAIZ / "lakehouse/oro" / ("_prueba" if args.prueba else "")
     salida.mkdir(parents=True, exist_ok=True)
     destino = salida / "dengue_municipio_semana.parquet"
 
@@ -42,7 +47,12 @@ def main() -> None:
     sql = f"""
     COPY (
         SELECT c.*,
-            k.temp_media, k.temp_min, k.temp_max, k.precipitacion_acum,
+            k.temp_media,
+            -- 0.0 exacto en temp_min es un sensor que reporta cero, no una lectura (4.013 filas en
+            -- 320 municipios, 1.992 solo en 2025). Se anula aqui; el arreglo de fondo es filtrarlo
+            -- en ingesta/clima/construir_clima.py (Persona B).
+            NULLIF(k.temp_min, 0) AS temp_min,
+            k.temp_max, k.precipitacion_acum,
             k.humedad_media, COALESCE(k.n_estaciones, 0) AS n_estaciones,
             {rez_sql}
         FROM read_parquet('{(plata / 'casos.parquet').as_posix()}') c

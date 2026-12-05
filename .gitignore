@@ -52,3 +52,6 @@ lakehouse/plata/_aux/
 
 # Vercel: IDs del proyecto y salida de build. No va al repo.
 .vercel/
+
+# Salida de scripts/reproducir.py
+build/
