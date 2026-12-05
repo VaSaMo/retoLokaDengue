@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block titulo %}Seguimiento diario - Alerta Dengue{% endblock %}
+{% block contenido %}
+<h1>Como sigues hoy</h1>
+<p class="meta">
+  Las senales de alarma se revisan todos los dias: si aparece una hoy, la
+  orientacion cambia sin importar lo que dijiste ayer.
+</p>
+
+<form method="post" action="/seguimiento" class="formulario">
+
+  <fieldset class="etapa-critica">
+    <legend>{{ titulos.alarma }}</legend>
+    {% for campo in campos_alarma %}
+      <div class="pregunta">
+        <p class="enunciado" id="sg-{{ campo }}">{{ etiquetas_alarma[campo] }}</p>
+        <div class="opciones" role="radiogroup" aria-labelledby="sg-{{ campo }}">
+          <label class="opcion"><input type="radio" name="{{ campo }}" value="si" required> Si</label>
+          <label class="opcion"><input type="radio" name="{{ campo }}" value="no"> No</label>
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Fiebre</legend>
+    <div class="pregunta">
+      <p class="enunciado" id="sg-fh">{{ preguntas.fiebre_hoy }}</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="sg-fh">
+        <label class="opcion"><input type="radio" name="fiebre_hoy" value="si" required> Si</label>
+        <label class="opcion"><input type="radio" name="fiebre_hoy" value="no"> No</label>
+      </div>
+    </div>
+    <div class="pregunta">
+      <p class="enunciado" id="sg-fa">{{ preguntas.fiebre_ayer }}</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="sg-fa">
+        <label class="opcion"><input type="radio" name="fiebre_ayer" value="si" required> Si</label>
+        <label class="opcion"><input type="radio" name="fiebre_ayer" value="no"> No</label>
+      </div>
+    </div>
+    <label for="dias_sin">{{ preguntas.dias_sin_fiebre }}</label>
+    <input id="dias_sin" name="dias_sin_fiebre" type="number" min="0" max="14"
+           value="0" inputmode="numeric">
+    <label for="dia">Dia de enfermedad (1 a 14)</label>
+    <input id="dia" name="dia_enfermedad" type="number" min="1" max="14" inputmode="numeric">
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Como te sientes</legend>
+    <div class="pregunta">
+      <p class="enunciado" id="sg-ev">{{ preguntas.evolucion }}</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="sg-ev">
+        {% for e in evoluciones %}
+          <label class="opcion">
+            <input type="radio" name="evolucion" value="{{ e }}" required> {{ e|capitalize }}
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Sobre ti</legend>
+    <label for="rango_edad">{{ preguntas.rango_edad }}</label>
+    <select id="rango_edad" name="rango_edad" required>
+      <option value="">Seleccione</option>
+      {% for r in rangos_edad %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+    </select>
+    <label for="cod_dane">{{ preguntas.cod_dane_municipio }}</label>
+    <select id="cod_dane" name="cod_dane_municipio">
+      <option value="">Prefiero no decirlo</option>
+      {% for m in municipios %}<option value="{{ m.cod_dane }}">{{ m.nombre }}</option>{% endfor %}
+    </select>
+    <div class="pregunta">
+      <p class="enunciado" id="sg-emb">{{ preguntas.embarazo }}</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="sg-emb">
+        <label class="opcion"><input type="radio" name="embarazo" value="si"> Si</label>
+        <label class="opcion"><input type="radio" name="embarazo" value="no"> No</label>
+        <label class="opcion"><input type="radio" name="embarazo" value="" checked> No aplica</label>
+      </div>
+    </div>
+    {% for campo, etiqueta in etiquetas_riesgo.items() %}
+      <label class="casilla">
+        <input type="checkbox" name="{{ campo }}" value="si"> {{ etiqueta }}
+      </label>
+    {% endfor %}
+  </fieldset>
+
+  <button type="submit" class="boton-principal">Enviar seguimiento</button>
+</form>
+{% endblock %}
