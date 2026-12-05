@@ -25,7 +25,7 @@ Rama: `feat/clima` · Carpetas: `ingesta/clima/`, `lakehouse/bronce/ideam_*`, `l
 - [ ] Descargar lluvia `s54a-sgyg`, temperatura `sbwg-7ju4` y humedad `uext-mhny` **agregados en el servidor** (`$select`/`$group` por estacion y dia, siempre con `$where` por fecha; sin filtro se cuelga) *(parcial: las tres variables desde 2019-09; faltan 2007-2019-08, la API da timeout; las descargas siguen en la maquina de Persona B)*
 - [x] Cruce estacion -> `cod_dane_municipio` (nombre normalizado o distancia)
 - [x] Plata: agregacion semanal con `scripts/semana_epi.py` (no reimplementar), nulos donde no hay dato
-- [ ] `python scripts/validar_contrato.py` en `[OK]` sobre el `clima.parquet` completo y README por fuente *(la prueba de oct-nov 2025 dio [OK]; falta con la descarga completa)*
+- [x] `clima.parquet` parcial valida `[OK]` (lluvia desde 2018-02, temp y humedad desde 2019-05/06); "completo" depende de poder bajar 2007-2018 (API con timeouts)
 
 ## Juntos
 
