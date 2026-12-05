@@ -26,6 +26,7 @@ BRONCE = RAIZ / "lakehouse" / "bronce"
 # Umbrales documentados en lakehouse/bronce/ideam_*/README.md
 MIN_DIAS_TEMP_HUM = 4    # dias con dato (de 7) para aceptar la media/min/max semanal de una estacion
 MIN_DIAS_LLUVIA = 6      # el acumulado semanal con menos dias subestimaria la lluvia: nulo
+RACHA_MIN = {"precipitacion": 3, "temperatura": 5, "humedad": 5}  # dias seguidos con el mismo valor = sensor pegado
 MAX_LLUVIA_SEMANA = 600  # mm por estacion-semana; 988.00 repetido 13 veces en Cesar = sensor pegado (antes 1000)
 DIST_MAX_NOMBRE_KM = 80  # un cruce por nombre mas lejos que esto se considera sospechoso
 DIST_MAX_CERCANO_KM = 20 # radio maximo del cruce por distancia cuando falla el nombre
@@ -70,7 +71,19 @@ def leer_diario(variable: str, fecha: str) -> pd.DataFrame:
     if variable == "temperatura":
         ok &= df["media"] != 0  # 0.0 exacto = sensor danado/sin dato en el origen
     descartadas = int((~ok).sum())
-    print(f"{variable}: {len(df)} estacion-dia, {descartadas} fuera de rango plausible descartadas")
+    # Sensor pegado: el mismo valor diario (a 0.1) durante K dias seguidos o mas. Un 0 de lluvia es informacion
+    # y se respeta (solo se mira lluvia > 0.5 mm).
+    col = "suma" if variable == "precipitacion" else "media"
+    k_min = RACHA_MIN[variable]
+    df = df.sort_values(["codigoestacion", "dia"])
+    v = df[col].round(1)
+    nueva = ((df["codigoestacion"] != df["codigoestacion"].shift()) | (v != v.shift())
+             | ((df["dia"] - df["dia"].shift()).dt.days != 1))
+    largo = df.groupby(nueva.cumsum())[col].transform("size")
+    pegado = (largo >= k_min) & ((df[col] > 0.5) if variable == "precipitacion" else True)
+    ok = ok.reindex(df.index) & ~pegado
+    print(f"{variable}: {len(df)} estacion-dia, {descartadas} fuera de rango plausible y "
+          f"{int(pegado.sum())} en rachas de sensor pegado (>= {k_min} dias iguales) descartadas")
     return df[ok]
 
 

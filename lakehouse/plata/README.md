@@ -19,12 +19,12 @@ Porcentaje de las filas municipio-semana de `casos.parquet` que tienen cada vari
 |---|---|---|---|
 | 2007-2017 | sin datos (no descargado) | sin datos | sin datos |
 | 2018 | sin datos | sin datos | 52 % (desde feb) |
-| 2019 | 46 % | 41 % | 65 % |
-| 2020 | 63 % | 63 % | 62 % |
-| 2021 | 51 % | 50 % | 46 % |
-| 2022 | 44 % | 43 % | 38 % |
-| 2023 | 35 % | 33 % | 30 % |
-| 2024 | 28 % | 28 % | 25 % |
+| 2019 | 46 % | 40 % | 65 % |
+| 2020 | 63 % | 62 % | 62 % |
+| 2021 | 51 % | 49 % | 46 % |
+| 2022 | 44 % | 42 % | 38 % |
+| 2023 | 35 % | 32 % | 30 % |
+| 2024 | 28 % | 27 % | 25 % |
 | 2025 | 56 % | 58 % | 57 % |
 | 2026 | en `clima.parquet` pero **no hay casos 2026** | | |
 
