@@ -12,8 +12,8 @@ por municipio) e individual (orientacion segun sintomas).
 | App web | Persona 4 | esqueleto funcional, corre sin red |
 | Reglas clinicas (`app/reglas/recomendacion_dengue.py`) | Equipo B / Persona 3 | entregadas, con fuentes citadas. Pendiente revision por personal de salud |
 | Texto de consentimiento | Equipo B / Persona 3 | pendiente |
-| Lakehouse (`lakehouse/`) | Equipo A | pendiente |
-| Modelo territorial | Persona 5 | pendiente. La app consume un stub |
+| Lakehouse (`lakehouse/`) | Equipo A | plata y oro reproducibles con `make reproducir-datos` |
+| Modelo territorial (`modelo/`) | Persona 5 | entregado (`terr-0.5.1`); se reproduce con `make reproducir`. Ver `modelo/README.md` |
 
 ## Correr la app
 
@@ -34,6 +34,30 @@ Abrir http://127.0.0.1:8000
 Las reglas clinicas vienen del Equipo B con fuentes citadas, pero su propio
 archivo pide revision profesional antes de uso real: la app muestra un banner
 de prototipo que no se oculta.
+
+## Reproducir los datos y el modelo
+
+Desde un clon limpio, con `pip install -r requirements-dev.txt`:
+
+```sh
+make reproducir-datos   # ~10 s: plata -> contrato -> oro -> pruebas de la oro
+make reproducir         # lo anterior + modelo territorial (varios minutos)
+```
+
+Equivale a `python scripts/reproducir.py [--sin-modelo]`. Pasos:
+
+1. `scripts/preparar_plata.py` copia `entrega_modelo/casos.parquet` y `clima.parquet` a
+   `lakehouse/plata/` verificando su SHA-256 contra `entrega_modelo/SHA256SUMS`.
+2. `scripts/validar_contrato.py` revisa llave, nulos, rangos y calendario completo.
+3. `scripts/construir_oro.py` une casos y clima y deriva rezagos y promedios moviles.
+4. `tests/test_oro.py` verifica llave unica, rezagos por municipio, determinismo y filtros.
+5. `python -m modelo.cli --oro ...` entrena, evalua y escribe en `build/reproduccion/`
+   (no pisa `data/predicciones/`) y compara con el JSON versionado.
+
+Los datos crudos (bronce) no se versionan por peso y por los datos personales de los
+microdatos del INS; se obtienen con los scripts de `ingesta/` (ver `lakehouse/bronce/*/README.md`).
+Detalle del contrato: `docs/contrato_datos.md`. Calidad y limitaciones de los datos:
+`lakehouse/plata/README.md` y `docs/decisiones_y_limitaciones.md`.
 
 ## Pruebas
 
@@ -97,7 +121,3 @@ docs/
 
 - Equipo B: `docs/campos_clinicos_app.md` (las reglas lo referencian y no esta
   en el repo), texto de consentimiento, y revision por personal de salud.
-- Persona 5: confirmar `docs/contrato_predicciones.md` y escribir
-  `docs/definicion_brote.md` (sin definicion de brote no hay target que entrenar).
-- Equipo A: tabla oro con la llave `(cod_dane_municipio, anio, semana_epi)`
-  y una sola definicion de semana epidemiologica.
