@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Alerta Dengue{% endblock %}</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <a class="marca" href="/">Alerta Dengue</a>
+</header>
+
+<!-- Aviso en el layout base, no por pantalla: asi una pantalla nueva no puede
+     olvidarlo. Principio no negociable del proyecto. -->
+<p class="aviso-orienta" role="note">
+  Esta herramienta <strong>orienta, no diagnostica</strong>. No reemplaza una
+  consulta medica. Ante cualquier duda, acude a un servicio de salud.
+</p>
+
+<!-- Las reglas del Equipo B citan Minsalud y OPS, pero su propio archivo pide
+     revision profesional antes de uso real. El aviso se queda hasta que eso pase. -->
+<p class="banner-alerta" role="note">
+  <strong>Prototipo.</strong> Reglas clinicas version {{ version_reglas }},
+  pendientes de revision por personal de salud. No usar para decisiones reales.
+</p>
+
+<nav class="nav" aria-label="Secciones">
+  <a href="/info">Informacion</a>
+  <a href="/semaforo">Mi municipio</a>
+  <a href="/reportar">Reportar sintomas</a>
+  <a href="/seguimiento">Seguimiento</a>
+</nav>
+
+<main class="contenido">
+  {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie">
+  <p>
+    Prototipo de hackathon. Riesgo territorial con datos de demostracion.
+    Reglas clinicas basadas en Minsalud (adopcion OPS 2022) y OPS 2016.
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
-  "generado_en": "2026-12-05T01:48:03Z",
+  "generado_en": "2026-12-05T01:59:12Z",
   "version_modelo": "terr-0.5.1",
   "fuente_datos": "oro/dengue_municipio_semana.parquet@2025-S53",
-  "huella_fuente": "99f05e53c29700e9",
+  "huella_fuente": "1d8a123098d5e8e8",
   "es_datos_prueba": false,
   "anio": 2025,
   "semana_epi": 53,
@@ -60,19 +60,19 @@
     "modelo_seleccionado_en_validacion": "random_forest",
     "seleccion_validacion": {
       "ridge_lineal": {
-        "mae": 1.0086,
-        "rmse": 3.2234,
-        "score_combinado": 1.9545
+        "mae": 1.0093,
+        "rmse": 3.2235,
+        "score_combinado": 1.9552
       },
       "random_forest": {
-        "mae": 0.9631,
-        "rmse": 3.1992,
-        "score_combinado": 1.9026
+        "mae": 0.9632,
+        "rmse": 3.2031,
+        "score_combinado": 1.9039
       },
       "hist_gradient_boosting": {
-        "mae": 0.9635,
-        "rmse": 3.5678,
-        "score_combinado": 2.0131
+        "mae": 0.9625,
+        "rmse": 3.5655,
+        "score_combinado": 2.0114
       }
     },
     "supera_naive_ultima_semana_test": false,
@@ -81,31 +81,31 @@
       "evaluado_en": "test_intacto",
       "cuantiles_por_tramo": {
         "0": {
-          "q_inf": -0.2633,
+          "q_inf": -0.2623,
           "q_sup": 1.0,
           "modo": "aditivo",
-          "n_cal": 36292
+          "n_cal": 36279
         },
         "1-9": {
           "q_inf": -1.0,
-          "q_sup": 1.3669,
+          "q_sup": 1.3605,
           "modo": "relativo",
-          "n_cal": 16691
+          "n_cal": 16706
         },
         "10-49": {
-          "q_inf": -0.4476,
-          "q_sup": 0.6305,
+          "q_inf": -0.4451,
+          "q_sup": 0.6318,
           "modo": "relativo",
-          "n_cal": 1936
+          "n_cal": 1933
         },
         ">=50": {
-          "q_inf": -0.301,
-          "q_sup": 0.3996,
+          "q_inf": -0.3012,
+          "q_sup": 0.39,
           "modo": "relativo",
-          "n_cal": 263
+          "n_cal": 264
         }
       },
-      "cobertura_global_test": 0.9723,
+      "cobertura_global_test": 0.9722,
       "por_tramo_casos_reales": {
         "0": {
           "n_filas": 67220,
@@ -114,18 +114,18 @@
         },
         "1-9": {
           "n_filas": 37021,
-          "cobertura": 0.9463,
-          "ancho_medio": 6.95
+          "cobertura": 0.9462,
+          "ancho_medio": 6.94
         },
         "10-49": {
           "n_filas": 5776,
-          "cobertura": 0.856,
-          "ancho_medio": 22.26
+          "cobertura": 0.8558,
+          "ancho_medio": 22.22
         },
         ">=50": {
           "n_filas": 1429,
-          "cobertura": 0.8174,
-          "ancho_medio": 88.65
+          "cobertura": 0.8153,
+          "ancho_medio": 87.64
         }
       }
     },
@@ -203,72 +203,72 @@
         "donde_falla": "Falla drasticamente ante cambios de regimen interanuales (como el brote record de 2024 de ~309 mil casos frente al descenso de 2025 de ~120 mil casos)."
       },
       "ridge_lineal": {
-        "mae": 1.4174,
+        "mae": 1.4181,
         "rmse": 4.8156,
-        "mae_rel_vs_naive": 0.9856,
-        "sesgo_medio": -0.0271,
+        "mae_rel_vs_naive": 0.9861,
+        "sesgo_medio": -0.0258,
         "supera_baseline_naive": true,
         "por_anio": {
           "2024": {
-            "mae": 1.8389,
-            "rmse": 5.849,
-            "mae_rel_vs_naive": 0.9909,
-            "sesgo_medio": -0.1427,
+            "mae": 1.8394,
+            "rmse": 5.8489,
+            "mae_rel_vs_naive": 0.9911,
+            "sesgo_medio": -0.1418,
             "supera_baseline_naive": true
           },
           "2025": {
-            "mae": 0.9876,
+            "mae": 0.9885,
             "rmse": 3.4575,
-            "mae_rel_vs_naive": 0.9758,
-            "sesgo_medio": 0.0907,
+            "mae_rel_vs_naive": 0.9768,
+            "sesgo_medio": 0.0924,
             "supera_baseline_naive": true
           }
         },
         "donde_falla": "Asume relaciones lineales y aporta solo mejora moderada sobre el naive en conteo puntual; ademas no capturara curvas no lineales de temperatura/lluvia cuando se integre el clima IDEAM."
       },
       "random_forest": {
-        "mae": 1.4532,
-        "rmse": 8.9566,
-        "mae_rel_vs_naive": 1.0105,
-        "sesgo_medio": -0.075,
+        "mae": 1.4544,
+        "rmse": 8.9545,
+        "mae_rel_vs_naive": 1.0114,
+        "sesgo_medio": -0.0717,
         "supera_baseline_naive": false,
         "por_anio": {
           "2024": {
-            "mae": 1.9354,
-            "rmse": 12.1301,
-            "mae_rel_vs_naive": 1.0429,
-            "sesgo_medio": -0.2886,
+            "mae": 1.9372,
+            "rmse": 12.1266,
+            "mae_rel_vs_naive": 1.0438,
+            "sesgo_medio": -0.2824,
             "supera_baseline_naive": false
           },
           "2025": {
-            "mae": 0.9615,
-            "rmse": 3.4624,
-            "mae_rel_vs_naive": 0.95,
-            "sesgo_medio": 0.1427,
+            "mae": 0.9621,
+            "rmse": 3.4638,
+            "mae_rel_vs_naive": 0.9507,
+            "sesgo_medio": 0.1433,
             "supera_baseline_naive": true
           }
         },
         "donde_falla": "No extrapola por encima del maximo historico visto en entrenamiento (subestima brotes record como 2024) y requiere imputacion para semanas sin estacion IDEAM."
       },
       "hist_gradient_boosting": {
-        "mae": 1.4216,
-        "rmse": 9.8022,
-        "mae_rel_vs_naive": 0.9886,
-        "sesgo_medio": -0.5941,
+        "mae": 1.4184,
+        "rmse": 9.7583,
+        "mae_rel_vs_naive": 0.9863,
+        "sesgo_medio": -0.5865,
         "supera_baseline_naive": true,
         "por_anio": {
           "2024": {
-            "mae": 1.9349,
-            "rmse": 13.401,
-            "mae_rel_vs_naive": 1.0426,
-            "sesgo_medio": -0.9818,
+            "mae": 1.9276,
+            "rmse": 13.3359,
+            "mae_rel_vs_naive": 1.0387,
+            "sesgo_medio": -0.9666,
             "supera_baseline_naive": false
           },
           "2025": {
-            "mae": 0.8983,
-            "rmse": 3.3074,
-            "mae_rel_vs_naive": 0.8876,
-            "sesgo_medio": -0.1987,
+            "mae": 0.8992,
+            "rmse": 3.3137,
+            "mae_rel_vs_naive": 0.8885,
+            "sesgo_medio": -0.199,
             "supera_baseline_naive": true
           }
         },
@@ -280,24 +280,24 @@
     "modelo_seleccionado_en_validacion": "hist_gradient_boosting_clf",
     "seleccion_validacion": {
       "regresion_logistica": {
-        "precision": 0.3847,
-        "recall": 0.9497,
-        "f1": 0.5476,
-        "pr_auc": 0.7807,
-        "brier_score": 0.0882
+        "precision": 0.3844,
+        "recall": 0.9487,
+        "f1": 0.5471,
+        "pr_auc": 0.7803,
+        "brier_score": 0.0881
       },
       "random_forest_clf": {
-        "precision": 0.451,
-        "recall": 0.9243,
-        "f1": 0.6062,
-        "pr_auc": 0.7697,
-        "brier_score": 0.0602
+        "precision": 0.4528,
+        "recall": 0.9199,
+        "f1": 0.6068,
+        "pr_auc": 0.7735,
+        "brier_score": 0.0599
       },
       "hist_gradient_boosting_clf": {
-        "precision": 0.8182,
-        "recall": 0.5778,
+        "precision": 0.8161,
+        "recall": 0.5788,
         "f1": 0.6773,
-        "pr_auc": 0.798,
+        "pr_auc": 0.7986,
         "brier_score": 0.0281
       }
     },
@@ -312,59 +312,59 @@
           "alertas_emitidas_no_brote": 0
         },
         "modelo_prob_ge_0_30": {
-          "recall_inicios_nuevos": 0.2977,
-          "precision_en_no_brote": 0.4255,
-          "alertas_emitidas_no_brote": 2026
+          "recall_inicios_nuevos": 0.3077,
+          "precision_en_no_brote": 0.4269,
+          "alertas_emitidas_no_brote": 2087
         },
         "modelo_prob_ge_0_60": {
           "recall_inicios_nuevos": 0.0124,
-          "precision_en_no_brote": 0.6316,
-          "alertas_emitidas_no_brote": 57
+          "precision_en_no_brote": 0.5455,
+          "alertas_emitidas_no_brote": 66
         },
         "semaforo_medio_o_alto": {
-          "recall_inicios_nuevos": 0.8001,
-          "precision_en_no_brote": 0.1973,
-          "alertas_emitidas_no_brote": 11741
+          "recall_inicios_nuevos": 0.8028,
+          "precision_en_no_brote": 0.1972,
+          "alertas_emitidas_no_brote": 11790
         },
         "semaforo_alto": {
-          "recall_inicios_nuevos": 0.1454,
-          "precision_en_no_brote": 0.5091,
-          "alertas_emitidas_no_brote": 827
+          "recall_inicios_nuevos": 0.1461,
+          "precision_en_no_brote": 0.5078,
+          "alertas_emitidas_no_brote": 833
         }
       },
       "tasa_brote_real_por_nivel": {
         "alto": {
-          "n_filas": 9639,
-          "tasa_brote_real": 0.7613
+          "n_filas": 9635,
+          "tasa_brote_real": 0.7614
         },
         "medio": {
-          "n_filas": 12635,
+          "n_filas": 12689,
           "tasa_brote_real": 0.1925
         },
         "bajo": {
-          "n_filas": 89172,
-          "tasa_brote_real": 0.0065
+          "n_filas": 89122,
+          "tasa_brote_real": 0.0064
         }
       },
       "calibracion_probabilidad": {
         "<0.30": {
-          "n_filas": 99883,
-          "prob_media": 0.0219,
-          "frecuencia_brote_real": 0.0229
+          "n_filas": 99777,
+          "prob_media": 0.0217,
+          "frecuencia_brote_real": 0.0225
         },
         "0.30-0.60": {
-          "n_filas": 4973,
+          "n_filas": 5032,
           "prob_media": 0.438,
-          "frecuencia_brote_real": 0.4713
+          "frecuencia_brote_real": 0.47
         },
         "0.60-0.90": {
-          "n_filas": 4119,
-          "prob_media": 0.7519,
-          "frecuencia_brote_real": 0.798
+          "n_filas": 4110,
+          "prob_media": 0.7495,
+          "frecuencia_brote_real": 0.7915
         },
         ">=0.90": {
-          "n_filas": 2471,
-          "prob_media": 0.9444,
+          "n_filas": 2527,
+          "prob_media": 0.9447,
           "frecuencia_brote_real": 0.9858
         }
       }
@@ -395,72 +395,72 @@
         "donde_falla": "Vigilancia reactiva (esperar a que la semana actual supere el limite superior IC 95% de la media geometrica): detecta 0% de inicios nuevos de brote con 2 semanas de anticipacion."
       },
       "regresion_logistica": {
-        "precision": 0.35,
+        "precision": 0.3499,
         "recall": 0.9705,
-        "f1": 0.5145,
-        "pr_auc": 0.8134,
-        "brier_score": 0.1351,
+        "f1": 0.5143,
+        "pr_auc": 0.8133,
+        "brier_score": 0.1354,
         "por_anio": {
           "2024": {
-            "precision": 0.37,
+            "precision": 0.3699,
             "recall": 0.9817,
-            "f1": 0.5375,
-            "pr_auc": 0.851,
-            "brier_score": 0.1818
+            "f1": 0.5373,
+            "pr_auc": 0.8509,
+            "brier_score": 0.1821
           },
           "2025": {
-            "precision": 0.3019,
+            "precision": 0.3016,
             "recall": 0.939,
-            "f1": 0.4569,
-            "pr_auc": 0.6896,
-            "brier_score": 0.0875
+            "f1": 0.4565,
+            "pr_auc": 0.6895,
+            "brier_score": 0.0878
           }
         },
         "donde_falla": "Frontera lineal que dispara demasiadas falsas alarmas (baja precision) y no captura interacciones no lineales entre aceleracion local, onda departamental y clima."
       },
       "random_forest_clf": {
-        "precision": 0.4595,
-        "recall": 0.9364,
-        "f1": 0.6165,
-        "pr_auc": 0.8079,
+        "precision": 0.456,
+        "recall": 0.9358,
+        "f1": 0.6132,
+        "pr_auc": 0.8063,
         "brier_score": 0.079,
         "por_anio": {
           "2024": {
-            "precision": 0.5109,
-            "recall": 0.9466,
-            "f1": 0.6637,
-            "pr_auc": 0.8481,
-            "brier_score": 0.0951
+            "precision": 0.5059,
+            "recall": 0.9462,
+            "f1": 0.6593,
+            "pr_auc": 0.8473,
+            "brier_score": 0.0955
           },
           "2025": {
-            "precision": 0.3544,
-            "recall": 0.9076,
-            "f1": 0.5097,
-            "pr_auc": 0.6765,
-            "brier_score": 0.0625
+            "precision": 0.3532,
+            "recall": 0.9065,
+            "f1": 0.5083,
+            "pr_auc": 0.6698,
+            "brier_score": 0.0623
           }
         },
         "donde_falla": "Probabilidades menos calibradas en eventos desbalanceados y requiere imputacion cuando faltan estaciones climaticas."
       },
       "hist_gradient_boosting_clf": {
-        "precision": 0.817,
-        "recall": 0.6336,
-        "f1": 0.7137,
+        "precision": 0.8165,
+        "recall": 0.6381,
+        "f1": 0.7163,
         "pr_auc": 0.8298,
         "brier_score": 0.034,
         "por_anio": {
           "2024": {
-            "precision": 0.847,
-            "recall": 0.6684,
-            "f1": 0.7472,
-            "pr_auc": 0.865,
-            "brier_score": 0.0442
+            "precision": 0.8462,
+            "recall": 0.6736,
+            "f1": 0.7501,
+            "pr_auc": 0.8648,
+            "brier_score": 0.0441
           },
           "2025": {
-            "precision": 0.7262,
-            "recall": 0.5353,
-            "f1": 0.6163,
-            "pr_auc": 0.7161,
+            "precision": 0.7263,
+            "recall": 0.5375,
+            "f1": 0.6178,
+            "pr_auc": 0.7165,
             "brier_score": 0.0237
           }
         },
@@ -470,7 +470,7 @@
   },
   "ablacion_clima_test": {
     "n_features_clima": 33,
-    "cobertura_clima_test": 0.5031,
+    "cobertura_clima_test": 0.503,
     "todo_test_2024_2025": {
       "sin_clima": {
         "precision": 0.8197,
@@ -480,15 +480,15 @@
         "brier_score": 0.034
       },
       "con_clima": {
-        "precision": 0.817,
-        "recall": 0.6336,
-        "f1": 0.7137,
+        "precision": 0.8165,
+        "recall": 0.6381,
+        "f1": 0.7163,
         "pr_auc": 0.8298,
         "brier_score": 0.034
       }
     },
     "solo_filas_con_estacion_test": {
-      "n_filas": 56073,
+      "n_filas": 56062,
       "sin_clima": {
         "precision": 0.7836,
         "recall": 0.617,
@@ -497,9 +497,9 @@
         "brier_score": 0.03
       },
       "con_clima": {
-        "precision": 0.7747,
-        "recall": 0.6203,
-        "f1": 0.689,
+        "precision": 0.7779,
+        "recall": 0.6246,
+        "f1": 0.6929,
         "pr_auc": 0.7978,
         "brier_score": 0.03
       }
@@ -515,10 +515,10 @@
           "brier_score": 0.0337
         },
         "con_clima": {
-          "precision": 0.7914,
-          "recall": 0.6716,
-          "f1": 0.7266,
-          "pr_auc": 0.8312,
+          "precision": 0.7908,
+          "recall": 0.6691,
+          "f1": 0.7249,
+          "pr_auc": 0.8309,
           "brier_score": 0.0338
         }
       },
@@ -531,11 +531,11 @@
           "brier_score": 0.0299
         },
         "con_clima": {
-          "precision": 0.7702,
-          "recall": 0.6303,
-          "f1": 0.6933,
-          "pr_auc": 0.7969,
-          "brier_score": 0.0301
+          "precision": 0.7698,
+          "recall": 0.6256,
+          "f1": 0.6902,
+          "pr_auc": 0.7957,
+          "brier_score": 0.0302
         }
       }
     }

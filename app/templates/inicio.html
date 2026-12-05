@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Alerta temprana de dengue</h1>
+
+<p>Esta app hace tres cosas:</p>
+
+<ul class="lista-tarjetas">
+  <li>
+    <h2><a href="/info">Informar</a></h2>
+    <p>Etapas de la enfermedad, signos de alarma y que hacer en cada una.</p>
+  </li>
+  <li>
+    <h2><a href="/semaforo">Riesgo de mi municipio</a></h2>
+    <p>Probabilidad de brote en las proximas semanas.</p>
+  </li>
+  <li>
+    <h2><a href="/reportar">Reportar sintomas</a></h2>
+    <p>Orientacion segun sus sintomas, y seguimiento diario.</p>
+  </li>
+</ul>
+{% endblock %}

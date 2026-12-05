@@ -46,6 +46,9 @@ Resumen consolidado del trabajo de datos (casos y clima). El detalle por fuente 
 - **La red de estaciones cambia mucho:** en una semana de muestra, temperatura 313 estaciones (jun-2020), 84 (dic-2023), 79 (jun-2024), 363 (dic-2025). Hay semanas con poco o ningun dato; `n_estaciones` indica el respaldo de cada fila.
 - La lista de estaciones de `estaciones_con_datos.py` sale de ventanas muestreadas y puede perder alguna; la lista real sale de los datos descargados.
 - **Lluvia ~988 mm revisada:** el valor 988,00 se repetía 13 veces en Becerril y Agustín Codazzi (Cesar, zona seca): sensor pegado. El tope semanal por estación bajó de 1.000 a 600 mm (maximo actual 597 mm; afecta a ~0,05 % de las filas).
+- **Sensores pegados (revisado):** ademas del 988,00 de Cesar, se descartan rachas de >= 5 dias seguidos con el mismo valor diario (>= 3 en lluvia > 0,5 mm). Afecta 3,7 % de los dias de humedad (136 estaciones, p. ej. Cuitiva 27,1 % por 1.463 dias, Ocana 1,0 %), 0,17 % de temperatura y 0,15 % de lluvia.
+- **Efecto del tope de lluvia 600 mm:** descarta 420 de 148.479 estacion-semanas (0,28 %). Captura sensores pegados (Venecia ~236 mm/dia, Quibdo 345,6 mm/dia) pero tambien recorta algunas semanas legitimas muy lluviosas del Choco y la costa Pacifica (Rio Iro, Tumaco, Bojaya): quedan en nulo, no subestimadas.
+- **Posible ruido en temperatura (puede explicar que el clima no mejore la ablacion):** 68 % de las filas con temperatura vienen de municipios sin estacion propia (promedio de hasta 3 a < 30 km) y en ~40 % las estaciones enlazadas difieren > 500 m de altitud (~3 C). Alternativa: `cruzar_estaciones.py --max-cercanas 1` (pierde ~20 % de cobertura; 2024: 28 % a 19 %). No se adopto por defecto sin probarla en el modelo.
 - **Hueco 2022-2024 (cobertura 25-44 %):** decision de dejarlo en nulo, sin imputar; el modelo debe usar `n_estaciones` o un indicador de dato faltante.
 - La prueba de integracion uso solo 2 meses (oct-nov 2025): sirve para comparar metodos, no para estimar la cobertura final.
 
@@ -75,5 +78,5 @@ Busqueda hecha el 2026-12-04; son resumenes, no una revision sistematica.
 
 - Cobertura final del clima 2020-2025 (depende de las descargas en curso).
 - Que `construir_clima.py` rinda igual sobre varios anios (solo probado con 2 meses).
-- Que la semana MMWR coincida fecha a fecha con la de SIVIGILA.
+- ~~Que la semana MMWR coincida fecha a fecha con la de SIVIGILA.~~ Verificado (2026-12-04): `scripts/semana_epi.py` aplicado a la fecha de inicio de sintomas (`INI_SIN`) coincide con `SEMANA`/`ANO` de los microdatos 2020-2025 (100 % en 2022, 2023 y 2025; 4 de 309.627 casos difieren en 2024 y 0,2-0,4 % en 2020-2021). La semana de SIVIGILA es la de inicio de sintomas, no la de notificacion: las ultimas semanas se corrigen hacia arriba por rezago.
 - Las cifras del boletin INS 2026 (97.894 a la semana 43 y 102.164 a la 44) se leyeron del PDF del BES; son preliminares y se ajustan por rezago.

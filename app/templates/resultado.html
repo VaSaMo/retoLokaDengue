@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}{{ resultado.titulo }} - Alerta Dengue{% endblock %}
+{% block contenido %}
+
+<div class="resultado salida-{{ resultado.recomendacion }}" role="status">
+  <h1>{{ resultado.titulo }}</h1>
+</div>
+
+{# Los textos los redacta el Equipo B en recomendacion_dengue.py. La app no
+   escribe contenido clinico propio: solo lo presenta. #}
+<div class="mensaje">
+  {% for parrafo in resultado.mensaje %}
+    {% if parrafo.startswith("- ") %}
+      <ul class="motivos"><li>{{ parrafo[2:] }}</li></ul>
+    {% else %}
+      <p>{{ parrafo }}</p>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% if resultado.terminar_seguimiento %}
+<p class="banner-ok" role="note">Seguimiento diario terminado.</p>
+{% else %}
+<p>
+  <a href="/seguimiento" class="boton-principal">
+    {% if tipo_reporte == "seguimiento" %}Enviar otro seguimiento
+    {% else %}Activar seguimiento diario{% endif %}
+  </a>
+</p>
+{% endif %}
+
+{% if municipio and municipio.datos_suficientes %}
+<h2>Contexto de tu municipio</h2>
+<p>
+  {{ municipio.nombre }}:
+  {% if municipio.nivel == "sin_datos" %}riesgo no estimado
+  {% else %}riesgo {{ municipio.nivel }}{% endif %}
+  para las proximas semanas.
+</p>
+<p class="meta">
+  El riesgo del municipio es contexto. No cambia la orientacion de arriba:
+  las reglas clinicas mandan.
+</p>
+{% endif %}
+
+{% if error_guardado %}
+<p class="banner-alerta" role="alert">El reporte no se guardo: {{ error_guardado }}</p>
+{% endif %}
+
+<details class="trazabilidad">
+  <summary>Trazabilidad</summary>
+  <ul class="meta">
+    <li>Recomendacion: <code>{{ resultado.recomendacion }}</code></li>
+    <li>Fase: <code>{{ resultado.fase or "no aplica" }}</code></li>
+    <li>Version de reglas: <code>{{ resultado.version_reglas }}</code></li>
+    <li>Motivos: {{ resultado.motivos|join(", ") or "ninguno" }}</li>
+  </ul>
+</details>
+{% endblock %}
