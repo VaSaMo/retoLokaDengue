@@ -26,8 +26,18 @@ from modelo.evaluacion import (
     evaluar_modelos_territoriales,
 )
 from modelo.features import preparar_dataset
+from scripts.semana_epi import semanas_en_anio
 
 _RAIZ = Path(__file__).resolve().parent.parent
+
+
+def sumar_semanas_epi(anio: int, semana_epi: int, delta: int) -> tuple[int, int]:
+    """Suma semanas epidemiologicas usando el calendario MMWR oficial de scripts/semana_epi.py."""
+    a, s = int(anio), int(semana_epi) + int(delta)
+    while s > semanas_en_anio(a):
+        s -= semanas_en_anio(a)
+        a += 1
+    return a, s
 _JSON_PRECALCULADO = _RAIZ / "data/predicciones/territoriales.json"
 _METRICAS_PRECALCULADAS = _RAIZ / "modelo/metricas_evaluacion.json"
 _CACHE_MEMORIA: dict[tuple[str, str], dict[str, Any]] = {}
@@ -230,7 +240,7 @@ def entrenar_y_predecir(
                     "cod_dane_municipio": cod,
                     "nombre": nom,
                     "prob_brote": None,
-                    "nivel": None,
+                    "nivel": "sin_datos",
                     "casos_esperados": None,
                     "intervalo_casos": None,
                     "casos_ultima_semana": casos_ult,
@@ -278,7 +288,7 @@ def entrenar_y_predecir(
             }
         )
 
-    orden_nivel = {"alto": 0, "medio": 1, "bajo": 2, None: 3}
+    orden_nivel = {"alto": 0, "medio": 1, "bajo": 2, "sin_datos": 3, None: 3}
     municipios_out.sort(
         key=lambda m: (
             0 if m["datos_suficientes"] else 1,
@@ -289,6 +299,7 @@ def entrenar_y_predecir(
         )
     )
 
+    anio_objetivo, semana_objetivo = sumar_semanas_epi(anio_actual, semana_actual, horizonte)
     generado_en = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fuente_datos = _formatear_fuente_datos(ruta, anio_actual, semana_actual)
 
@@ -298,6 +309,8 @@ def entrenar_y_predecir(
         "fuente_datos": fuente_datos,
         "anio": anio_actual,
         "semana_epi": semana_actual,
+        "anio_objetivo": anio_objetivo,
+        "semana_epi_objetivo": semana_objetivo,
         "horizonte_semanas": int(horizonte),
         "municipios": municipios_out,
     }
@@ -308,6 +321,10 @@ def entrenar_y_predecir(
         "fuente_datos": fuente_datos,
         "huella_fuente": huella,
         "es_datos_prueba": "_prueba" in ruta.as_posix(),
+        "anio": anio_actual,
+        "semana_epi": semana_actual,
+        "anio_objetivo": anio_objetivo,
+        "semana_epi_objetivo": semana_objetivo,
         "n_municipios_total": len(municipios_out),
         "n_municipios_datos_suficientes": sum(1 for m in municipios_out if m["datos_suficientes"]),
         "horizonte_semanas": int(horizonte),

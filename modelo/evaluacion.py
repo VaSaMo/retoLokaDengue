@@ -42,6 +42,7 @@ from modelo.config import (
     HORIZONTE_SEMANAS,
     LIMITACIONES_CLAVE,
     NIVEL_INTERVALO,
+    PREFIJOS_FEATURES_CLIMA,
     TRAMOS_MONDRIAN,
     UMBRAL_MIN_CASOS_BROTE,
     UMBRAL_PROB_ALTO,
@@ -471,6 +472,77 @@ def _evaluar_alerta_temprana_inicios(
     }
 
 
+def _es_feature_clima(col: str) -> bool:
+    return any(col.startswith(p) for p in PREFIJOS_FEATURES_CLIMA)
+
+
+def _ablacion_clima(
+    df_tv: pd.DataFrame,
+    df_test: pd.DataFrame,
+    cols_activas: list[str],
+    mejor_clf: str,
+    prob_con_clima_full: np.ndarray,
+) -> dict[str, Any] | None:
+    """Compara el clasificador ganador SIN clima vs CON clima en test intacto 2024-2025."""
+    cols_clima = [c for c in cols_activas if _es_feature_clima(c) and c != "tiene_clima"]
+    if not cols_clima:
+        return None
+    if "tiene_clima" not in df_test.columns or (df_test["tiene_clima"] > 0).sum() == 0:
+        return None
+
+    cols_sin_clima = [c for c in cols_activas if not _es_feature_clima(c)]
+    y_tv = df_tv["target_brote"].to_numpy(dtype=int)
+    y_test = df_test["target_brote"].to_numpy(dtype=int)
+    if len(np.unique(y_tv)) < 2 or len(np.unique(y_test)) < 2:
+        return None
+
+    clf_sin = construir_clasificador(mejor_clf, n_train=len(df_tv))
+    clf_sin.fit(df_tv[cols_sin_clima], y_tv)
+    prob_sin = clf_sin.predict_proba(df_test[cols_sin_clima])[:, 1]
+
+    mask_clima = (df_test["tiene_clima"] > 0).to_numpy(dtype=bool)
+    res: dict[str, Any] = {
+        "n_features_clima": len(cols_clima),
+        "cobertura_clima_test": round(float(mask_clima.mean()), 4),
+        "todo_test_2024_2025": {
+            "sin_clima": _metricas_clasificacion_simple(y_test, prob_sin),
+            "con_clima": _metricas_clasificacion_simple(y_test, prob_con_clima_full),
+        },
+        "solo_filas_con_estacion_test": {
+            "n_filas": int(mask_clima.sum()),
+            "sin_clima": _metricas_clasificacion_simple(y_test[mask_clima], prob_sin[mask_clima]),
+            "con_clima": _metricas_clasificacion_simple(
+                y_test[mask_clima], prob_con_clima_full[mask_clima]
+            ),
+        },
+    }
+
+    # Experimento justo en ventana 2020-2025 (donde realmente existe cobertura IDEAM)
+    df_tv_2020 = df_tv[df_tv["anio"] >= 2020]
+    if len(df_tv_2020) >= 1000 and len(np.unique(df_tv_2020["target_brote"].to_numpy(dtype=int))) >= 2:
+        y_tv_20 = df_tv_2020["target_brote"].to_numpy(dtype=int)
+        clf_20_sin = construir_clasificador(mejor_clf, n_train=len(df_tv_2020))
+        clf_20_sin.fit(df_tv_2020[cols_sin_clima], y_tv_20)
+        p20_sin = clf_20_sin.predict_proba(df_test[cols_sin_clima])[:, 1]
+
+        clf_20_con = construir_clasificador(mejor_clf, n_train=len(df_tv_2020))
+        clf_20_con.fit(df_tv_2020[cols_activas], y_tv_20)
+        p20_con = clf_20_con.predict_proba(df_test[cols_activas])[:, 1]
+
+        res["ventana_2020_2025_train_2020_2023"] = {
+            "train_filas": int(len(df_tv_2020)),
+            "todo_test": {
+                "sin_clima": _metricas_clasificacion_simple(y_test, p20_sin),
+                "con_clima": _metricas_clasificacion_simple(y_test, p20_con),
+            },
+            "solo_con_estacion": {
+                "sin_clima": _metricas_clasificacion_simple(y_test[mask_clima], p20_sin[mask_clima]),
+                "con_clima": _metricas_clasificacion_simple(y_test[mask_clima], p20_con[mask_clima]),
+            },
+        }
+    return res
+
+
 def evaluar_modelos_territoriales(
     df_valid: pd.DataFrame,
     feature_cols: list[str],
@@ -633,10 +705,17 @@ def evaluar_modelos_territoriales(
         prob_brote=preds_clf_test[mejor_clf],
         casos_esp=preds_reg_test[mejor_reg],
     )
+    ablacion = _ablacion_clima(
+        df_tv=df_tv,
+        df_test=df_test,
+        cols_activas=cols_activas,
+        mejor_clf=mejor_clf,
+        prob_con_clima_full=preds_clf_test[mejor_clf],
+    )
 
     reporte = {
         "particion_temporal": meta_split,
-        "n_features": len(feature_cols),
+        "n_features": len(cols_activas),
         "tasa_brote_train": round(float(np.mean(y_clf_train)), 4),
         "tasa_brote_val": round(float(np.mean(y_clf_val)), 4),
         "tasa_brote_test": round(float(np.mean(y_clf_test)), 4),
@@ -662,6 +741,7 @@ def evaluar_modelos_territoriales(
             "alerta_temprana_test": alerta_temprana,
             "modelos_test": resultados_clf,
         },
+        "ablacion_clima_test": ablacion,
         "limitaciones_clave": LIMITACIONES_CLAVE,
     }
 

@@ -15,7 +15,7 @@ from modelo import predecir_territorio, version
 from modelo.divipola import nombre_municipio
 from modelo.evaluacion import dividir_temporalmente_3_vias
 from modelo.features import preparar_dataset
-from modelo.territorial import _CACHE_MEMORIA, entrenar_y_predecir
+from modelo.territorial import _CACHE_MEMORIA, entrenar_y_predecir, sumar_semanas_epi
 
 RAIZ = Path(__file__).resolve().parent.parent
 ORO_PRUEBA = RAIZ / "lakehouse/oro/_prueba/dengue_municipio_semana.parquet"
@@ -27,6 +27,8 @@ LLAVES_RAIZ_P4 = {
     "fuente_datos",
     "anio",
     "semana_epi",
+    "anio_objetivo",
+    "semana_epi_objetivo",
     "horizonte_semanas",
     "municipios",
 }
@@ -49,14 +51,17 @@ def _validar_esquema_p4(out: dict) -> None:
     assert out["horizonte_semanas"] == 2
     assert isinstance(out["anio"], int)
     assert 1 <= out["semana_epi"] <= 53
+    assert isinstance(out["anio_objetivo"], int)
+    assert 1 <= out["semana_epi_objetivo"] <= 53
     assert isinstance(out["municipios"], list) and len(out["municipios"]) > 0
 
-    orden = {"alto": 0, "medio": 1, "bajo": 2, None: 3}
+    orden = {"alto": 0, "medio": 1, "bajo": 2, "sin_datos": 3}
     rangos = []
     for m in out["municipios"]:
         assert set(m.keys()) == LLAVES_MPIO_P4
         assert re.fullmatch(r"\d{5}", m["cod_dane_municipio"])
         assert isinstance(m["nombre"], str) and len(m["nombre"]) > 0
+        assert not re.fullmatch(r"\d{5}", m["nombre"]) or m["cod_dane_municipio"].startswith("99")
         assert isinstance(m["datos_suficientes"], bool)
         assert m["confianza"] in {"baja", "media", "alta"}
         rangos.append((0 if m["datos_suficientes"] else 1, orden[m["nivel"]]))
@@ -71,7 +76,7 @@ def _validar_esquema_p4(out: dict) -> None:
             assert isinstance(m["casos_ultima_semana"], int) and m["casos_ultima_semana"] >= 0
         else:
             assert m["prob_brote"] is None
-            assert m["nivel"] is None
+            assert m["nivel"] == "sin_datos"
             assert m["casos_esperados"] is None
             assert m["intervalo_casos"] is None
             assert m["confianza"] == "baja"
@@ -91,7 +96,16 @@ def test_divipola_offline() -> None:
     assert nombre_municipio("05001") == "Medellín"
     assert nombre_municipio("76001") == "Santiago de Cali"
     assert nombre_municipio("08001") == "Barranquilla"
+    assert nombre_municipio("27086") == "Belén de Bajirá"
+    assert nombre_municipio("94663") == "Mapiripana"
     assert nombre_municipio("99999") == "99999"
+
+
+def test_sumar_semanas_epi_mmwr() -> None:
+    # 2025 tiene 53 semanas epi (MMWR); 2024 tiene 52 semanas
+    assert sumar_semanas_epi(2025, 53, 2) == (2026, 2)
+    assert sumar_semanas_epi(2024, 51, 2) == (2025, 1)
+    assert sumar_semanas_epi(2024, 10, 2) == (2024, 12)
 
 
 def test_contrato_json_p4() -> None:
@@ -160,7 +174,7 @@ def test_failsafe_insuficientes_sin_ultima_semana_y_reporte(tmp_path: Path) -> N
     for cod in ("99001", "99002"):
         m = por_cod[cod]
         assert m["datos_suficientes"] is False
-        assert m["nivel"] is None
+        assert m["nivel"] == "sin_datos"
         assert m["prob_brote"] is None
         assert m["casos_esperados"] is None
         assert m["intervalo_casos"] is None
@@ -268,7 +282,9 @@ def test_territoriales_json_real_si_existe() -> None:
     with TERRITORIALES_REAL.open("r", encoding="utf-8") as f:
         data = json.load(f)
     _validar_esquema_p4(data)
-    if "entrega_modelo/casos.parquet" in data["fuente_datos"]:
+    if "entrega_modelo/casos.parquet" in data["fuente_datos"] or "oro/dengue_municipio_semana.parquet" in data["fuente_datos"]:
         assert len(data["municipios"]) == 1082
+        assert data["anio_objetivo"] == 2026
+        assert data["semana_epi_objetivo"] == 2
         confianzas = {m["confianza"] for m in data["municipios"]}
         assert len(confianzas) >= 2, f"confianza debe diferenciar municipios, solo salio {confianzas}"

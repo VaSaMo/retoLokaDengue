@@ -1,7 +1,7 @@
 """Configuracion y constantes del modelo territorial de dengue (P5)."""
 from __future__ import annotations
 
-VERSION_MODELO = "terr-0.4.0"
+VERSION_MODELO = "terr-0.5.0"
 HORIZONTE_SEMANAS = 2
 
 # Requisitos minimos para emitir prediccion (fail-safe: ausencia de datos != riesgo bajo)
@@ -105,6 +105,15 @@ DONDE_FALLA_CLASIFICACION: dict[str, str] = {
 LIMITACIONES_CLAVE: list[str] = [
     "Retraso de notificacion: se entrena y evalua con series consolidadas de SIVIGILA; en tiempo real la semana t llega incompleta.",
     "El valor cuantitativo fuerte esta en la alerta temprana de brotes (PR-AUC y deteccion de inicios nuevos frente a 0% de vigilancia reactiva), no en el conteo puntual.",
-    "El canal endemico usa el metodo de media geometrica e IC 95% (t de Student, 7 anios previos por municipio y semana, transformacion ln(x+1)) con piso operativo de 5 casos para evitar falsas alarmas por 1-4 casos aislados.",
-    "Sin clima IDEAM todavia: al unirse clima.parquet en lakehouse/oro/ el modelo incorporara lluvia, temperatura y humedad rezagadas automaticamente.",
+    "El canal endemico usa media geometrica e IC 95% (t de Student, 7 anios previos por municipio y semana, transformacion ln(x+1)) con piso operativo de 5 casos aprobado por Persona 3.",
+    "Cobertura parcial de clima IDEAM: solo existe desde 2019-09 y cubre 25-64% de municipio-semanas (hueco en 2022-2024: 28-44%); las filas sin estacion se mantienen como nulo nativo (nunca 0).",
 ]
+
+PREFIJOS_FEATURES_CLIMA: tuple[str, ...] = (
+    "temp_",
+    "precipitacion_",
+    "humedad_",
+    "n_estaciones",
+    "tiene_clima",
+    "rango_termico",
+)

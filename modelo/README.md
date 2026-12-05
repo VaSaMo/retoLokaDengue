@@ -7,22 +7,24 @@ Predice probabilidad de brote y casos esperados de dengue a **+2 semanas** por m
 ```python
 from modelo import predecir_territorio, version
 
-version()  # -> "terr-0.4.0"
-data = predecir_territorio("entrega_modelo/casos.parquet")  # rapido con cache si ya fue precalculado
+version()  # -> "terr-0.5.0"
+data = predecir_territorio("lakehouse/oro/dengue_municipio_semana.parquet")  # rapido con cache si ya fue precalculado
 ```
 
-- **Semantica temporal del JSON:** `anio` y `semana_epi` indican la **ultima semana observada** en los datos (ej. `2025`, semana `53`). El pronostico corresponde a `semana_epi + horizonte_semanas` (`+2` semanas).
-- **Municipios ausentes y `datos_suficientes: false`:** cualquier municipio de DIVIPOLA ausente de `municipios[]` (40 municipios sin cobertura en `casos.parquet`) o con `datos_suficientes: false` (`nivel: null`) debe pintarse gris ("sin datos"), nunca verde.
+- **Semantica temporal del JSON:** `anio` y `semana_epi` indican la **ultima semana observada** en los datos (ej. `2025`, semana `53`). `anio_objetivo` y `semana_epi_objetivo` indican la **semana exacta del pronostico** (`+ horizonte_semanas`), calculada con el calendario MMWR oficial de `scripts/semana_epi.py` (ej. `2026`, semana `2`).
+- **Municipios ausentes y `datos_suficientes: false`:** cualquier municipio de DIVIPOLA ausente de `municipios[]` (42 municipios sin cobertura en `casos.parquet`) o con `datos_suficientes: false` (`nivel: "sin_datos"`) debe pintarse gris ("sin datos"), nunca verde.
+- **Definicion oficial de brote y cortes:** documentada en [docs/definicion_brote.md](../docs/definicion_brote.md).
 - **Formato visual sugerido:** cuando `prob_brote` es `0.0`, mostrar `<1%` en la UI.
-- **Velocidad in-process:** `predecir_territorio(oro_path)` devuelve en milisegundos el JSON precalculado cuando coincide la huella del archivo y la version del modelo; el reentrenamiento completo ocurre en `make predicciones` (o con `forzar_reentreno=True`).
+- **Velocidad in-process:** `predecir_territorio(oro_path)` devuelve en milisegundos el JSON precalculado cuando coincide la huella del archivo y la version del modelo; el reentrenamiento completo ocurre en `make predicciones` o `python -m modelo.generar` (o con `forzar_reentreno=True`).
 
 ## Comandos
 
 ```sh
 make predicciones          # orden automatico: lakehouse/oro/ -> entrega_modelo/casos.parquet -> _prueba
-make predicciones-casos    # fuerza ejecucion sobre entrega_modelo/casos.parquet (SIVIGILA real 2007-2025)
+python -m modelo.generar --oro lakehouse/oro/dengue_municipio_semana.parquet --salida data/predicciones/territoriales.json
+make predicciones-casos    # fuerza ejecucion sobre entrega_modelo/casos.parquet (solo SIVIGILA 2007-2025)
 make predicciones-prueba   # fuerza ejecucion sobre lakehouse/oro/_prueba/dengue_municipio_semana.parquet
-make test                  # corre pytest (contrato P4, cero fuga, 3 vias, offline, cache)
+make test                  # corre pytest (contrato P4, cero fuga, 3 vias, Bortman IC95, offline, cache)
 ```
 
 ## Decisiones metodologicas

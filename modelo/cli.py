@@ -89,6 +89,35 @@ def _imprimir_resumen(metricas: dict, destino_json: Path, destino_metricas: Path
     print(f"  Tasa real de brote por nivel -> {niv_txt}")
 
     print(
+        f"  Pronostico: ultima semana observada {metricas['anio']}-S{metricas['semana_epi']:02d} -> "
+        f"objetivo {metricas['anio_objetivo']}-S{metricas['semana_epi_objetivo']:02d} (+{metricas['horizonte_semanas']}s)"
+    )
+
+    abl = metricas.get("ablacion_clima_test")
+    if abl:
+        print(
+            f"\n  --- Ablacion SIN clima vs CON clima IDEAM "
+            f"({abl['n_features_clima']} features clima, cobertura test={abl['cobertura_clima_test']:.1%}) ---"
+        )
+        t_all = abl["todo_test_2024_2025"]
+        print(
+            f"  Todo test 2024-25   | sin clima: PR-AUC={t_all['sin_clima']['pr_auc']} F1={t_all['sin_clima']['f1']} Brier={t_all['sin_clima']['brier_score']} "
+            f"| con clima: PR-AUC={t_all['con_clima']['pr_auc']} F1={t_all['con_clima']['f1']} Brier={t_all['con_clima']['brier_score']}"
+        )
+        t_est = abl["solo_filas_con_estacion_test"]
+        print(
+            f"  Con estacion (n={t_est['n_filas']:,}) | sin clima: PR-AUC={t_est['sin_clima']['pr_auc']} F1={t_est['sin_clima']['f1']} Brier={t_est['sin_clima']['brier_score']} "
+            f"| con clima: PR-AUC={t_est['con_clima']['pr_auc']} F1={t_est['con_clima']['f1']} Brier={t_est['con_clima']['brier_score']}"
+        )
+        v20 = abl.get("ventana_2020_2025_train_2020_2023")
+        if v20:
+            s20 = v20["solo_con_estacion"]
+            print(
+                f"  Ventana 2020-25 (con estacion) | sin clima: PR-AUC={s20['sin_clima']['pr_auc']} F1={s20['sin_clima']['f1']} "
+                f"| con clima: PR-AUC={s20['con_clima']['pr_auc']} F1={s20['con_clima']['f1']}"
+            )
+
+    print(
         f"\n  Salida JSON: {destino_json} "
         f"({metricas['n_municipios_datos_suficientes']}/{metricas['n_municipios_total']} municipios con datos suficientes)"
     )
