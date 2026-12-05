@@ -26,6 +26,7 @@ BRONCE = RAIZ / "lakehouse" / "bronce"
 # Umbrales documentados en lakehouse/bronce/ideam_*/README.md
 MIN_DIAS_TEMP_HUM = 4    # dias con dato (de 7) para aceptar la media/min/max semanal de una estacion
 MIN_DIAS_LLUVIA = 6      # el acumulado semanal con menos dias subestimaria la lluvia: nulo
+MAX_LLUVIA_SEMANA = 600  # mm por estacion-semana; 988.00 repetido 13 veces en Cesar = sensor pegado (antes 1000)
 DIST_MAX_NOMBRE_KM = 80  # un cruce por nombre mas lejos que esto se considera sospechoso
 DIST_MAX_CERCANO_KM = 20 # radio maximo del cruce por distancia cuando falla el nombre
 
@@ -159,7 +160,7 @@ def main() -> None:
         # 1) semana por ESTACION (con los umbrales de dias minimos)
         if variable == "precipitacion":
             g = d.groupby(k).agg(lluvia=("suma", "sum"), dias=("dia", "nunique")).reset_index()
-            g = g[(g["dias"] >= MIN_DIAS_LLUVIA) & (g["lluvia"] <= 1000)]  # >1000 mm/semana = error de sensor
+            g = g[(g["dias"] >= MIN_DIAS_LLUVIA) & (g["lluvia"] <= MAX_LLUVIA_SEMANA)]  # sobre el tope = sensor danado/pegado
         else:
             g = d.groupby(k).agg(m=("media", "mean"), mn=("minimo" if variable == "temperatura" else "media", "min"),
                                  mx=("maximo" if variable == "temperatura" else "media", "max"),
