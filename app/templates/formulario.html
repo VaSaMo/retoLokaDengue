@@ -42,15 +42,26 @@
       </div>
     </fieldset>
 
-    <label style="display:block;font-weight:600;margin-bottom:6px" for="dia">
-      {{ preguntas.dia_enfermedad }}
-    </label>
-    <input class="pildora" style="width:100%" id="dia" name="dia_enfermedad" type="number" min="1" max="14">
-    <label style="display:flex;gap:10px;align-items:center;margin-top:10px">
-      <input type="checkbox" name="sin_fiebre_nunca" value="si">
-      {{ preguntas.sin_fiebre_nunca }}
-    </label>
-    <p class="mini sec">{{ ayudas.sin_fiebre_nunca }}</p>
+    {#
+      Si el dia de enfermedad se pudo calcular con el reporte anterior, no se
+      pregunta: se muestra. Nadie recuerda bien en que dia va, y el calculo
+      sale de lo que esa misma persona reporto ayer.
+    #}
+    {% if deduccion and deduccion.dia_enfermedad %}
+      {% for linea in deduccion.lineas %}
+        <p class="pildora-info">{{ linea }}</p>
+      {% endfor %}
+    {% else %}
+      <label style="display:block;font-weight:600;margin-bottom:6px" for="dia">
+        {{ preguntas.dia_enfermedad }}
+      </label>
+      <input class="pildora" style="width:100%" id="dia" name="dia_enfermedad" type="number" min="1" max="14">
+      <label style="display:flex;gap:10px;align-items:center;margin-top:10px">
+        <input type="checkbox" name="sin_fiebre_nunca" value="si">
+        {{ preguntas.sin_fiebre_nunca }}
+      </label>
+      <p class="mini sec">{{ ayudas.sin_fiebre_nunca }}</p>
+    {% endif %}
 
     <label style="display:block;font-weight:600;margin:16px 0 6px" for="edad">
       {{ preguntas.rango_edad }}
@@ -125,12 +136,34 @@
         {% endfor %}
       </div>
     </fieldset>
-    <label style="display:block;font-weight:600;margin-bottom:6px" for="sinfiebre">
-      {{ preguntas.dias_sin_fiebre }}
-    </label>
-    <input class="pildora" style="width:100%" id="sinfiebre" name="dias_sin_fiebre"
-           type="number" min="0" max="14" value="0">
+    {#
+      Con un reporte de ayer, "fiebre ayer" y "dias sin fiebre" salen de ese
+      reporte. Si pasaron dos dias o mas, no se pueden calcular sin inventar
+      dias que nadie reporto: se preguntan.
+    #}
+    {% if deduccion and deduccion.continuo %}
+      {% for linea in deduccion.lineas %}
+        <p class="pildora-info">{{ linea }}</p>
+      {% endfor %}
+    {% else %}
+      <fieldset style="border:none;padding:0;margin:0 0 16px">
+        <legend style="font-weight:600;margin-bottom:8px">{{ textos_seguimiento.pregunta_fiebre_ayer }}</legend>
+        <div class="pildoras">
+          <label class="pildora"><input type="radio" name="fiebre_ayer" value="si"> Sí</label>
+          <label class="pildora"><input type="radio" name="fiebre_ayer" value="no"> No</label>
+        </div>
+      </fieldset>
+      <label style="display:block;font-weight:600;margin-bottom:6px" for="sinfiebre">
+        {{ preguntas.dias_sin_fiebre }}
+      </label>
+      <input class="pildora" style="width:100%" id="sinfiebre" name="dias_sin_fiebre"
+             type="number" min="0" max="14" value="0">
+      {% if deduccion and deduccion.hubo_hueco %}
+        <p class="mini sec">{{ textos_seguimiento.pregunta_dias_sin_fiebre_ayuda }}</p>
+      {% endif %}
+    {% endif %}
   </section>
+
   {% endif %}
 
   <p class="consentimiento-inline">
@@ -141,4 +174,18 @@
     Ver mi resultado <span aria-hidden="true">→</span>
   </button>
 </form>
+
+{% if tipo_reporte == 'seguimiento' and deduccion and deduccion.activo %}
+{#
+  Formulario aparte, despues del grande: el telefono se comparte. Si el reporte
+  es del conviviente, sus dias no son los del primer enfermo, asi que se borra
+  la cookie y el siguiente reporte empieza de cero.
+#}
+<form method="post" action="/seguimiento/otra-persona" class="tarjeta plana"
+      style="margin-top:18px">
+  <input type="hidden" name="redirigir" value="1">
+  <p class="chico sec" style="margin:0 0 10px">{{ textos_seguimiento.otra_persona_ayuda }}</p>
+  <button class="btn btn-secundario" type="submit">{{ textos_seguimiento.otra_persona }}</button>
+</form>
+{% endif %}
 {% endblock %}

@@ -68,10 +68,46 @@
 </p>
 {% endif %}
 
+{#
+  Seguimiento diario. El enlace de antes se volvio una accion: activar el
+  seguimiento guarda en ESTE telefono los tres datos del reporte que se acaba de
+  hacer (dia de enfermedad, fiebre de hoy, dias sin fiebre), para no volver a
+  preguntarlos de memoria manana. Nada de eso entra a la base: los reportes
+  siguen sueltos. Se crea solo si la persona elige seguir.
+#}
+{% if seguimiento_terminado %}
+  <div class="tarjeta plana" style="margin-top:16px">
+    <p class="chico sec" style="margin:0">{{ textos_seguimiento.terminado }}</p>
+  </div>
+{% elif seguimiento_activo %}
+  <section class="tarjeta" style="margin-top:16px">
+    <h3 style="margin-top:0">{{ seguimiento_textos.titulo }}</h3>
+    {% for linea in lineas_seguimiento %}
+      <p class="pildora-info">{{ linea }}</p>
+    {% endfor %}
+    <p class="chico sec" style="margin:0 0 10px">{{ textos_seguimiento.activar_ayuda }}</p>
+    <a class="btn btn-turquesa" href="/seguimiento">Reportar cómo sigo</a>
+  </section>
+  <form method="post" action="/seguimiento/otra-persona" class="tarjeta plana"
+        style="margin-top:14px">
+    <input type="hidden" name="redirigir" value="1">
+    <p class="chico sec" style="margin:0 0 10px">{{ textos_seguimiento.otra_persona_ayuda }}</p>
+    <button class="btn btn-secundario" type="submit">{{ textos_seguimiento.otra_persona }}</button>
+  </form>
+{% elif r.nivel != 'rojo' and activacion %}
+  <form method="post" action="/seguimiento/activar" class="tarjeta"
+        style="margin-top:16px">
+    <input type="hidden" name="redirigir" value="1">
+    <input type="hidden" name="dia_enfermedad" value="{{ activacion.dia_enfermedad }}">
+    <input type="hidden" name="fiebre_hoy" value="{{ activacion.fiebre_hoy }}">
+    <input type="hidden" name="dias_sin_fiebre" value="{{ activacion.dias_sin_fiebre }}">
+    <h3 style="margin-top:0">{{ seguimiento_textos.titulo }}</h3>
+    <p class="chico sec" style="margin:0 0 12px">{{ textos_seguimiento.activar_ayuda }}</p>
+    <button class="btn btn-turquesa" type="submit">{{ textos_seguimiento.activar }}</button>
+  </form>
+{% endif %}
+
 <div style="margin-top:18px">
-  {% if r.nivel != 'rojo' %}
-    <a class="btn btn-turquesa" href="/seguimiento">Hacer seguimiento diario</a>
-  {% endif %}
   <a class="btn btn-secundario" href="/">Volver al inicio</a>
 </div>
 {% endblock %}

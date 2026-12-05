@@ -21,6 +21,19 @@
   var TARJETAS = GUION.tarjetas;
   var TEXTOS = GUION.textos;
 
+  /* Seguimiento diario: que preguntas ya no hacen falta.
+
+     Lo calcula el SERVIDOR con la cookie `seguimiento`, que es httponly: este
+     archivo no la lee ni la interpreta, solo recibe el resultado. Igual que con
+     la clasificacion clinica, aqui no hay una segunda verdad. */
+  var SG = GUION.seguimiento_estado || { activo: false, deducidos: [], lineas: [],
+                                         pregunta_fiebre_ayer: true };
+  var TEXTOS_SG = TEXTOS.cookie || {};
+
+  function deduce(campo) {
+    return (SG.deducidos || []).indexOf(campo) !== -1;
+  }
+
   var elBienvenida = document.getElementById("bienvenida");
   var elFlujo = document.getElementById("flujo");
 
@@ -76,17 +89,59 @@
     var sinFiebre = estado.respuestas.dia_fiebre === "0";
     var edad = estado.respuestas.edad;
 
+    var seguimiento = estado.tipo === "seguimiento";
+
     var lista = TARJETAS.filter(function (t) {
       // Sin fiebre nunca: no tiene sentido preguntar si hay fiebre hoy ni la
       // fase 3, que existe para graduar el riesgo de una fiebre en curso.
       if (sinFiebre && (t.id === "fiebre_hoy" || t.fase === 3)) return false;
       if (t.id === "embarazo" && t.omitir_si_edad && t.omitir_si_edad.indexOf(edad) !== -1) return false;
+      // El dia de enfermedad no se pregunta si sale del reporte anterior.
+      if (seguimiento && t.id === "dia_fiebre" && deduce("dia_enfermedad")) return false;
       return true;
     });
 
-    if (estado.tipo === "seguimiento") lista = lista.concat([TARJETA_EVOLUCION]);
-    return lista;
+    if (!seguimiento) return lista;
+
+    // Con un hueco de dos dias o mas (o sin seguimiento activo) no se puede
+    // calcular nada de ayer sin inventarlo: se pregunta.
+    if (SG.pregunta_fiebre_ayer) {
+      lista = lista.concat([TARJETA_FIEBRE_AYER]);
+      // Preguntar "cuantos dias sin fiebre" a quien tiene fiebre hoy no tiene
+      // sentido: las reglas lo cuentan como 0 de todos modos.
+      if (estado.respuestas.fiebre_hoy === "no") lista = lista.concat([TARJETA_DIAS_SIN_FIEBRE]);
+    }
+    return lista.concat([TARJETA_EVOLUCION]);
   }
+
+  var TARJETA_FIEBRE_AYER = {
+    id: "fiebre_ayer",
+    campo: "fiebre_ayer",
+    tipo: "sino",
+    fase: 2,
+    icono: "termometro",
+    pregunta: TEXTOS_SG.pregunta_fiebre_ayer || "¿Tuvo fiebre ayer?",
+    pregunta_mi: TEXTOS_SG.pregunta_fiebre_ayer || "¿Tuviste fiebre ayer?"
+  };
+
+  var TARJETA_DIAS_SIN_FIEBRE = {
+    id: "dias_sin_fiebre",
+    campo: "dias_sin_fiebre",
+    tipo: "opciones",
+    fase: 2,
+    icono: "calendario",
+    pregunta: TEXTOS_SG.pregunta_dias_sin_fiebre || "¿Cuántos días seguidos lleva sin fiebre?",
+    pregunta_mi: TEXTOS_SG.pregunta_dias_sin_fiebre || "¿Cuántos días seguidos llevas sin fiebre?",
+    ayuda: SG.hubo_hueco ? TEXTOS_SG.pregunta_dias_sin_fiebre_ayuda : "",
+    // Esta tarjeta solo aparece cuando hoy NO hay fiebre, asi que el minimo es
+    // 1: hoy ya cuenta. Es la misma cuenta que hace el servidor al deducir.
+    opciones: [
+      { valor: "1", etiqueta: "Solo hoy" },
+      { valor: "2", etiqueta: "2 días" },
+      { valor: "3", etiqueta: "3 días" },
+      { valor: "4", etiqueta: "4 días o más", ancha: true }
+    ]
+  };
 
   var TARJETA_EVOLUCION = {
     id: "evolucion",
@@ -242,10 +297,44 @@
         '<h1 class="pregunta-texto">' + escapar(texto(t, "pregunta")) + "</h1>" +
         (t.ayuda ? '<p class="pregunta-ayuda">' + escapar(t.ayuda) + "</p>" : "") +
         cuerpo +
+        bloqueDeducido(t) +
       "</article>"
     );
 
     conectar(t);
+  }
+
+  /* Lo deducido se muestra, no se esconde: es la unica forma de que alguien
+     note que vamos contando mal su enfermedad. Va en la tarjeta de fiebre de
+     hoy, que es la que reemplaza a la pregunta del dia. */
+  function bloqueDeducido(t) {
+    if (estado.tipo !== "seguimiento" || t.id !== "fiebre_hoy") return "";
+    if (!SG.activo || !(SG.lineas || []).length) return "";
+    return '<div style="margin-top:18px">' +
+      SG.lineas.map(function (l) {
+        return '<p class="pildora-info">' + escapar(l) + "</p>";
+      }).join("") +
+      '<button type="button" class="btn-fantasma" id="otra-persona" ' +
+      'style="display:block;margin:6px auto 0">' +
+      escapar(TEXTOS_SG.otra_persona || "Este reporte es de otra persona") +
+      "</button></div>";
+  }
+
+  /* El telefono se comparte. Si el reporte es del conviviente, sus dias no son
+     los del primer enfermo: se borra la cookie en el servidor y el flujo
+     vuelve a preguntar todo. */
+  function olvidarSeguimiento(despues) {
+    fetch("/seguimiento/otra-persona", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { activo: false }; })
+      .then(function () {
+        SG = { activo: false, deducidos: [], lineas: [], pregunta_fiebre_ayer: true };
+        if (despues) despues();
+      });
   }
 
   function avanzar() {
@@ -351,6 +440,17 @@
 
     var continuar = document.getElementById("continuar");
     if (continuar) continuar.addEventListener("click", avanzar);
+
+    var otra = document.getElementById("otra-persona");
+    if (otra) otra.addEventListener("click", function () {
+      otra.disabled = true;
+      olvidarSeguimiento(function () {
+        estado.indice = 0;
+        estado.respuestas = {};
+        estado.choque = [];
+        pintar();
+      });
+    });
   }
 
   // --- Buscador de municipio ----------------------------------------------
@@ -425,10 +525,15 @@
     if (r.dia_fiebre === "0") {
       datos.sin_fiebre_nunca = "si";
       datos.fiebre_hoy = "no";
-    } else if (r.dia_fiebre) {
-      datos.dia_enfermedad = r.dia_fiebre;
+    } else {
+      // Sin dia_fiebre en el seguimiento, el dia lo calcula el servidor con el
+      // reporte anterior. La fiebre de hoy se pregunta siempre.
+      if (r.dia_fiebre) datos.dia_enfermedad = r.dia_fiebre;
       datos.fiebre_hoy = r.fiebre_hoy;
     }
+
+    if (r.fiebre_ayer) datos.fiebre_ayer = r.fiebre_ayer;
+    if (r.dias_sin_fiebre) datos.dias_sin_fiebre = r.dias_sin_fiebre;
 
     datos.rango_edad = r.edad;
     if (estado.municipio) datos.cod_dane_municipio = estado.municipio.cod;
@@ -516,7 +621,7 @@
         "</div>";
     }
 
-    if (d.nivel !== "rojo") html += tarjetaSeguimiento();
+    if (d.nivel !== "rojo") html += tarjetaSeguimiento(d);
 
     html += '<div style="margin-top:18px">' +
       '<button type="button" class="btn btn-secundario" id="ver-json">' +
@@ -528,32 +633,45 @@
     conectarResultado(d);
   }
 
-  function tarjetaSeguimiento() {
-    var dias = [1, 2, 3, 4, 5, 6, 7].map(function (n) {
-      return '<button type="button" class="pildora" data-dia="' + n + '">Día ' + n + "</button>";
-    }).join("");
+  /* Seguimiento diario. Antes esta tarjeta era un mini formulario que pedia
+     otra vez el dia, la fiebre y la evolucion en la misma pantalla del
+     resultado. Ahora es una ACCION: activar el seguimiento guarda en este
+     telefono los tres datos del reporte que se acaba de hacer, y manana el
+     flujo los calcula en vez de preguntarlos de memoria.
 
-    return '<section class="tarjeta seguimiento-tarjeta" id="seguimiento">' +
-      "<h3>" + escapar(TEXTOS.seguimiento.titulo) + "</h3>" +
+     La cookie se crea solo aqui, al elegir seguir. Reportar una vez no
+     significa querer seguimiento diario. */
+  function tarjetaSeguimiento(d) {
+    var sg = d.seguimiento || {};
+
+    if (sg.terminado) {
+      return '<section class="tarjeta plana" style="margin-top:16px">' +
+        '<p class="chico sec" style="margin:0">' +
+        escapar(TEXTOS_SG.terminado || "") + "</p></section>";
+    }
+
+    if (sg.activo) {
+      return '<section class="tarjeta" id="seguimiento" style="margin-top:16px">' +
+        "<h3 style=\"margin-top:0\">" + escapar(TEXTOS.seguimiento.titulo) + "</h3>" +
+        (sg.lineas || []).map(function (l) {
+          return '<p class="pildora-info">' + escapar(l) + "</p>";
+        }).join("") +
+        '<p class="chico sec" style="margin:0 0 10px">' +
+        escapar(TEXTOS_SG.otra_persona_ayuda || "") + "</p>" +
+        '<button type="button" class="btn btn-secundario" id="sg-otra">' +
+        escapar(TEXTOS_SG.otra_persona || "") + "</button>" +
+        '<div id="sg-salida"></div></section>';
+    }
+
+    if (!sg.activacion) return "";
+
+    return '<section class="tarjeta" id="seguimiento" style="margin-top:16px">' +
+      "<h3 style=\"margin-top:0\">" + escapar(TEXTOS.seguimiento.titulo) + "</h3>" +
       '<p class="chico sec">' + escapar(TEXTOS.seguimiento.subtitulo) + "</p>" +
-      '<div class="seguimiento-paso"><span>' + escapar(TEXTOS.seguimiento.dia) + "</span>" +
-        '<div class="pildoras" id="sg-dia">' + dias + "</div></div>" +
-      '<div class="seguimiento-paso"><span>1. ' + escapar(TEXTOS.seguimiento.fiebre) + "</span>" +
-        '<div class="sino" id="sg-fiebre">' +
-          '<button type="button" class="btn-sino" data-valor="si">Sí</button>' +
-          '<button type="button" class="btn-sino" data-valor="no">No</button></div></div>' +
-      '<div class="seguimiento-paso"><span>2. ' + escapar(TEXTOS.seguimiento.signo_nuevo) + "</span>" +
-        '<div class="sino" id="sg-signo">' +
-          '<button type="button" class="btn-sino" data-valor="si">Sí</button>' +
-          '<button type="button" class="btn-sino" data-valor="no">No</button></div></div>' +
-      '<div class="seguimiento-paso"><span>3. ' + escapar(TEXTOS.seguimiento.evolucion) + "</span>" +
-        '<div class="pildoras" id="sg-evolucion">' +
-          GUION.evoluciones.map(function (e) {
-            return '<button type="button" class="pildora" data-valor="' + e.valor + '">' +
-              escapar(e.etiqueta) + "</button>";
-          }).join("") + "</div></div>" +
-      '<button type="button" class="btn btn-turquesa" id="sg-enviar">' +
-        escapar(TEXTOS.seguimiento.enviar) + "</button>" +
+      '<p class="chico sec" style="margin:0 0 12px">' +
+      escapar(TEXTOS_SG.activar_ayuda || "") + "</p>" +
+      '<button type="button" class="btn btn-turquesa" id="sg-activar">' +
+      escapar(TEXTOS_SG.activar || "") + "</button>" +
       '<div id="sg-salida"></div></section>';
   }
 
@@ -574,85 +692,42 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    var sg = { dia: null, fiebre: null, signo: null, evolucion: null };
-
-    function grupo(id, campo, atributo) {
-      var caja = document.getElementById(id);
-      if (!caja) return;
-      caja.querySelectorAll("button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          caja.querySelectorAll("button").forEach(function (o) {
-            o.classList.remove("elegida"); o.classList.remove("activa");
-          });
-          b.classList.add(b.classList.contains("pildora") ? "activa" : "elegida");
-          sg[campo] = b.getAttribute(atributo);
-
-          // Signo de alarma nuevo: se escala en el acto, sin esperar el envio.
-          if (campo === "signo" && sg.signo === "si") escalarARojo();
-        });
-      });
-    }
-
-    grupo("sg-dia", "dia", "data-dia");
-    grupo("sg-fiebre", "fiebre", "data-valor");
-    grupo("sg-signo", "signo", "data-valor");
-    grupo("sg-evolucion", "evolucion", "data-valor");
-
-    var enviarSg = document.getElementById("sg-enviar");
-    if (enviarSg) enviarSg.addEventListener("click", function () {
+    var activar = document.getElementById("sg-activar");
+    if (activar) activar.addEventListener("click", function () {
       var salida = document.getElementById("sg-salida");
-      if (!sg.evolucion || !sg.fiebre || !sg.dia) {
-        salida.innerHTML = '<p class="pildora-info">Marca el día, si hay fiebre hoy y cómo te sientes.</p>';
-        return;
-      }
-      estado.tipo = "seguimiento";
-      estado.respuestas.evolucion = sg.evolucion;
-      estado.respuestas.fiebre_hoy = sg.fiebre;
-      estado.respuestas.dia_fiebre = sg.dia;
-
-      salida.innerHTML = '<p class="chico sec" style="margin-top:12px">Enviando…</p>';
-      fetch("/api/evaluar", {
+      activar.disabled = true;
+      fetch("/seguimiento/activar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tipo_reporte: "seguimiento", respuestas: cargaUtil() })
+        body: JSON.stringify(d.seguimiento.activacion)
       })
         .then(function (r) { return r.json(); })
         .then(function (res) {
-          if (res.nivel === "rojo") return pintarResultado(res);
+          if (!res.activo) throw new Error("no se activo");
+          // Sin recargar la pagina, el flujo de seguimiento ya no tiene que
+          // preguntar el dia: desde ahora sale de lo que se acaba de guardar.
+          SG.activo = true;
+          SG.deducidos = ["dia_enfermedad"];
+          activar.remove();
           salida.innerHTML = '<div class="pildora-info" style="background:var(--turquesa-suave);' +
-            'border-color:#C9EDE8;color:var(--azul)">' + escapar(TEXTOS.seguimiento.confirmacion) +
-            '</div><button type="button" class="btn btn-secundario" style="margin-top:12px" id="sg-json">' +
-            escapar(TEXTOS.seguimiento.ver_json) + "</button>";
-          document.getElementById("sg-json").addEventListener("click", function () {
-            abrirModal(res.json_anonimo);
-          });
+            'border-color:#C9EDE8;color:var(--azul)">' +
+            escapar(TEXTOS_SG.activado || "") + "</div>";
         })
         .catch(function () {
-          salida.innerHTML = '<p class="pildora-info">No se pudo enviar. Intenta de nuevo.</p>';
+          activar.disabled = false;
+          salida.innerHTML = '<p class="pildora-info">No se pudo activar. Intenta de nuevo.</p>';
         });
     });
-  }
 
-  function escalarARojo() {
-    var salida = document.getElementById("sg-salida");
-    if (!salida) return;
-    salida.innerHTML = '<div class="resultado res-rojo" style="margin-top:14px">' +
-      '<div class="encabezado"><div class="emoji" aria-hidden="true">🚨</div>' +
-      "<h2>Acude a urgencias de inmediato</h2></div>" +
-      "<p>Un signo de alarma nuevo cambia todo: no esperes al reporte de mañana.</p>" +
-      "</div>" + bloqueMedicamentos() +
-      '<a class="btn btn-rojo" target="_blank" rel="noopener" ' +
-      'href="https://www.google.com/maps/search/urgencias+mas+cercanas">' +
-      'Ubicar urgencias cercanas <span aria-hidden="true">→</span></a>' +
-      '<button type="button" class="btn btn-secundario" id="precisar" style="margin-top:10px">' +
-      "Precisar qué signo (6 preguntas)</button>";
-
-    document.getElementById("precisar").addEventListener("click", function () {
-      estado.tipo = "seguimiento";
-      estado.indice = 0;
-      estado.respuestas = { evolucion: "peor" };
-      estado.choque = [];
-      pintar();
+    var otra = document.getElementById("sg-otra");
+    if (otra) otra.addEventListener("click", function () {
+      var salida = document.getElementById("sg-salida");
+      otra.disabled = true;
+      olvidarSeguimiento(function () {
+        otra.remove();
+        salida.innerHTML = '<p class="pildora-info">' +
+          escapar(TEXTOS_SG.otra_persona_listo || "") + "</p>";
+      });
     });
   }
 

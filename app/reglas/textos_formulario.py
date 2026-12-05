@@ -338,3 +338,41 @@ SEGUIMIENTO = {
 }
 
 EVOLUCION_ETIQUETAS = {"mejor": "Mejor", "igual": "Igual", "peor": "Peor"}
+
+
+# ===========================================================================
+# SEGUIMIENTO DIARIO CALCULADO (cookie en el telefono)
+# ===========================================================================
+#
+# El seguimiento ya no pregunta de memoria "cuantos dias sin fiebre llevas" ni
+# "en que dia de la enfermedad vas": los calcula con el reporte anterior, que
+# queda guardado SOLO en el telefono de la persona (cookie `seguimiento`, 21
+# dias). Nada de esto se escribe en la base: ver docs/contrato_app.md.
+#
+# PENDIENTE PARA EL EQUIPO B: redactar el texto de consentimiento sobre esta
+# cookie. `aviso` de aqui abajo es provisional y dice lo minimo honesto (que se
+# guarda en el telefono y que se puede corregir); falta la redaccion legal, al
+# nivel de la linea de consentimiento de BIENVENIDA.
+SEGUIMIENTO_COOKIE = {
+    "dia": "Vas en el día {dia} de la enfermedad.",
+    "fiebre_ayer_si": "En tu reporte de ayer tenías fiebre.",
+    "fiebre_ayer_no": "En tu reporte de ayer no tenías fiebre.",
+    "dias_sin_fiebre_uno": "Llevas 1 día sin fiebre.",
+    "dias_sin_fiebre_varios": "Llevas {n} días seguidos sin fiebre.",
+    "aviso": "Esto lo calculamos con tu reporte anterior, guardado solo en este "
+             "teléfono. Si algo no cuadra, dinos que el reporte es de otra persona.",
+    "activar": "Activar seguimiento diario",
+    "activar_ayuda": "Mañana te preguntamos cómo sigues. El día de la enfermedad "
+                     "lo contamos nosotros, no tienes que recordarlo.",
+    "activado": "Seguimiento activado. Mañana solo te preguntamos cómo sigues.",
+    "otra_persona": "Este reporte es de otra persona",
+    "otra_persona_ayuda": "Si alguien más de tu casa tiene síntomas y comparten el "
+                          "teléfono, toca aquí: su reporte empieza desde cero.",
+    "otra_persona_listo": "Listo. El siguiente reporte empieza desde cero.",
+    "terminado": "Terminamos el seguimiento. Borramos de este teléfono lo que "
+                 "guardábamos para contar tus días.",
+    "pregunta_fiebre_ayer": "¿Tuviste fiebre ayer?",
+    "pregunta_dias_sin_fiebre": "¿Cuántos días seguidos llevas sin fiebre?",
+    "pregunta_dias_sin_fiebre_ayuda": "Pasaron varios días desde tu último reporte, "
+                                      "así que esta no la podemos calcular.",
+}

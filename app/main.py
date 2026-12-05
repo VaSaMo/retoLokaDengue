@@ -21,20 +21,26 @@ Por que el servidor evalua y el navegador solo dibuja:
   logica clinica, y un navegador viejo o un script bloqueado no pueden producir
   un "verde" que las reglas nunca dieron. `/formulario` es el mismo flujo en una
   sola pagina, sin JavaScript.
+
+El seguimiento diario calcula `fiebre_ayer`, `dias_sin_fiebre` y
+`dia_enfermedad` con una cookie en el telefono de la persona (`datos/
+seguimiento.py`) en vez de pedirselos de memoria. Esa cookie nunca entra a la
+base: los reportes siguen sueltos. Ver docs/contrato_app.md.
 """
 
 from __future__ import annotations
 
 import json
 import unicodedata
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from datos import seguimiento as sg
 from datos.clima import NACIONALES, clima_municipio
 from datos.reportes import (
     ReporteInvalido,
@@ -61,7 +67,9 @@ from reglas.adaptador import (
     VERSION_REGLAS,
     DatosIncompletos,
     FormularioDict,
+    booleano_estricto,
     construir_respuestas,
+    entero_o_none,
     evaluar_respuestas,
     nivel_visual,
     resultado_datos_incompletos,
@@ -70,6 +78,7 @@ from reglas.textos_formulario import (
     BIENVENIDA,
     EVOLUCION_ETIQUETAS,
     SEGUIMIENTO,
+    SEGUIMIENTO_COOKIE,
     TARJETAS,
 )
 
@@ -84,6 +93,12 @@ plantillas = Jinja2Templates(directory=str(AQUI / "templates"))
 MUNICIPIOS_RAPIDOS = ("76001", "41001", "68001", "08001", "05001", "11001")
 
 MAX_RESULTADOS_BUSQUEDA = 12
+
+# Confirmaciones del camino sin JavaScript, que vuelve al inicio con ?seguimiento=
+AVISOS_SEGUIMIENTO = {
+    "activado": SEGUIMIENTO_COOKIE["activado"],
+    "cero": SEGUIMIENTO_COOKIE["otra_persona_listo"],
+}
 
 
 def _sin_tildes(texto: str) -> str:
@@ -119,10 +134,20 @@ def personas(request: Request):
     riesgo = cargar_riesgo()
     rapidos = [m for cod in MUNICIPIOS_RAPIDOS if (m := riesgo.por_codigo(cod))]
 
+    # El flujo de tarjetas necesita saber que preguntas del seguimiento ya no
+    # hacen falta. Viaja en el guion embebido, con la cookie leida y validada
+    # en el servidor: el navegador no la lee (es httponly) ni la interpreta.
+    _, deduccion = _deduccion(request, "seguimiento", date.today())
+
     ctx = _contexto_base(request, "personas")
     ctx.update(
         bienvenida=BIENVENIDA,
         seguimiento_textos=SEGUIMIENTO,
+        textos_seguimiento=SEGUIMIENTO_COOKIE,
+        deduccion=deduccion,
+        aviso_seguimiento=AVISOS_SEGUIMIENTO.get(
+            request.query_params.get("seguimiento", "")
+        ),
         evolucion_etiquetas=EVOLUCION_ETIQUETAS,
         # El guion de tarjetas viaja embebido: una peticion menos en un celular
         # con mala senal, y el flujo arranca sin esperar red.
@@ -136,7 +161,12 @@ def personas(request: Request):
                 "evoluciones": [
                     {"valor": v, "etiqueta": EVOLUCION_ETIQUETAS[v]} for v in EVOLUCIONES
                 ],
-                "textos": {"bienvenida": BIENVENIDA, "seguimiento": SEGUIMIENTO},
+                "textos": {
+                    "bienvenida": BIENVENIDA,
+                    "seguimiento": SEGUIMIENTO,
+                    "cookie": SEGUIMIENTO_COOKIE,
+                },
+                "seguimiento_estado": deduccion.como_dict(),
             },
             ensure_ascii=False,
         ),
@@ -275,8 +305,14 @@ def _json_anonimo(respuestas, resultado, senales: list[str]) -> dict:
     }
 
 
-def _evaluar_y_guardar(datos: dict, tipo_reporte: str) -> dict:
-    """Unico camino de evaluacion: reglas del Equipo B + escritura anonima."""
+def _evaluar_y_guardar(datos: dict, tipo_reporte: str) -> tuple[dict, object]:
+    """Unico camino de evaluacion: reglas del Equipo B + escritura anonima.
+
+    Devuelve (salida_para_la_vista, respuestas). Las `Respuestas` salen para
+    que quien llama pueda actualizar la cookie de seguimiento: solo se avanza
+    el contador de dias cuando hubo una evaluacion de verdad, no cuando el
+    formulario llego a medias.
+    """
     formulario = FormularioDict(datos)
 
     respuestas = None
@@ -312,7 +348,7 @@ def _evaluar_y_guardar(datos: dict, tipo_reporte: str) -> dict:
         except ReporteInvalido as exc:
             error_guardado = str(exc)
 
-    return {
+    salida = {
         "nivel": nivel,
         "recomendacion": resultado.recomendacion,
         "titulo": resultado.titulo,
@@ -337,21 +373,213 @@ def _evaluar_y_guardar(datos: dict, tipo_reporte: str) -> dict:
             _json_anonimo(respuestas, resultado, senales) if respuestas else None
         ),
     }
+    return salida, respuestas
+
+
+
+# ---------------------------------------------------------------------------
+# Seguimiento diario: calcular en vez de preguntar de memoria
+# ---------------------------------------------------------------------------
+#
+# Nadie recuerda bien cuantos dias seguidos lleva sin fiebre, y ese dato es el
+# criterio de alta (48 h sin fiebre). Se calcula con el reporte anterior, que
+# vive en una cookie en el telefono de la persona. La base no cambia: los
+# reportes siguen sueltos, sin nada que los una. Ver `datos/seguimiento.py`.
+
+
+def _deduccion(request: Request, tipo_reporte: str, hoy: date):
+    """Lo que se puede calcular hoy. (estado_de_la_cookie, deduccion)."""
+    if tipo_reporte != "seguimiento":
+        return None, sg.SIN_SEGUIMIENTO
+    estado = sg.leer(request.cookies.get(sg.NOMBRE), hoy)
+    return estado, sg.deducir(estado, hoy)
+
+
+def _aplicar_deduccion(datos: dict, deduccion) -> dict:
+    """Mete lo deducido en las respuestas, antes de construir `Respuestas`.
+
+    Lo deducido manda sobre lo que venga del formulario: las preguntas
+    calculadas se ocultan, asi que si llega un valor es de un cliente viejo o
+    de un reenvio, y el calculo con el reporte anterior es mas fiable que la
+    memoria de alguien con fiebre.
+    """
+    if not deduccion.activo:
+        return datos
+
+    datos = dict(datos)
+    if deduccion.dia_enfermedad is not None:
+        datos["dia_enfermedad"] = str(deduccion.dia_enfermedad)
+        # La casilla "no he tenido fiebre nunca" dejaria el dia en None y
+        # borraria el conteo que acabamos de calcular.
+        datos.pop("sin_fiebre_nunca", None)
+
+    if deduccion.continuo:
+        datos["fiebre_ayer"] = "si" if deduccion.fiebre_ayer else "no"
+        fiebre_hoy = booleano_estricto(datos.get("fiebre_hoy"))
+        if fiebre_hoy is not None:
+            dias = deduccion.dias_sin_fiebre(fiebre_hoy)
+            if dias is not None:
+                datos["dias_sin_fiebre"] = str(dias)
+    return datos
+
+
+def _lineas_usadas(deduccion, datos: dict) -> list[str]:
+    """Lo que calculamos hoy, en palabras, para mostrarlo en el resultado."""
+    if not deduccion.activo:
+        return []
+    lineas = list(deduccion.lineas)
+    dias = entero_o_none(datos.get("dias_sin_fiebre"))
+    if deduccion.continuo and dias:
+        clave = "dias_sin_fiebre_uno" if dias == 1 else "dias_sin_fiebre_varios"
+        lineas.insert(1, SEGUIMIENTO_COOKIE[clave].format(n=dias))
+    return lineas
+
+
+def _cookie_tras_evaluar(tipo_reporte: str, salida: dict, datos: dict,
+                         respuestas, estado, hoy: date) -> tuple[str, object, bool]:
+    """Que hacer con la cookie. (accion, estado_nuevo, queda_activa).
+
+    Se decide antes de construir la respuesta para no tener que serializar el
+    JSON dos veces. Un reporte inicial NO crea la cookie: seguir o no seguir es
+    una decision de la persona, no una consecuencia de haber reportado una vez.
+    """
+    if salida.get("terminar_seguimiento"):
+        return "borrar", None, False
+    if tipo_reporte != "seguimiento" or respuestas is None:
+        return "nada", None, estado is not None
+
+    nuevo = sg.siguiente_estado(
+        estado,
+        hoy,
+        bool(booleano_estricto(datos.get("fiebre_hoy"))),
+        entero_o_none(datos.get("dias_sin_fiebre")) or 0,
+        entero_o_none(datos.get("dia_enfermedad")),
+    )
+    if nuevo is None:
+        # Sin dia de enfermedad no hay nada que contar (nunca hubo fiebre).
+        return "nada", None, estado is not None
+    return "guardar", nuevo, True
+
+
+def _escribir_cookie(respuesta, accion: str, estado) -> None:
+    if accion == "guardar":
+        sg.guardar(respuesta, estado)
+    elif accion == "borrar":
+        sg.borrar(respuesta)
+
+
+def _datos_de_activacion(datos: dict) -> dict | None:
+    """Lo que necesita la cookie si la persona elige seguir desde el resultado.
+
+    Son los tres numeros del reporte que acaba de hacer, nada mas. Sin dia de
+    enfermedad no hay seguimiento posible: no hubo fiebre que contar.
+    """
+    dia = entero_o_none(datos.get("dia_enfermedad"))
+    if dia is None or not 1 <= dia <= sg.DIA_MAXIMO:
+        return None
+    fiebre = booleano_estricto(datos.get("fiebre_hoy"))
+    return {
+        "dia_enfermedad": dia,
+        "fiebre_hoy": "si" if fiebre else "no",
+        "dias_sin_fiebre": entero_o_none(datos.get("dias_sin_fiebre")) or 0,
+    }
+
+
+async def _cuerpo_de_accion(request: Request) -> dict:
+    """Lee el cuerpo de una accion, venga en JSON (fetch) o en form (sin JS)."""
+    if (request.headers.get("content-type") or "").startswith("application/json"):
+        try:
+            cuerpo = await request.json()
+        except (ValueError, TypeError):
+            return {}
+        return cuerpo if isinstance(cuerpo, dict) else {}
+    formulario = await request.form()
+    return {clave: formulario[clave] for clave in formulario.keys()}
+
+
+def _respuesta_de_accion(datos: dict, destino: str, payload: dict):
+    """El camino sin JavaScript necesita una redireccion; el fetch, JSON."""
+    if datos.get("redirigir"):
+        return RedirectResponse(destino, status_code=303)
+    return JSONResponse(payload)
+
+
+@app.post("/seguimiento/activar")
+async def activar_seguimiento(request: Request):
+    """Enciende el seguimiento con los datos del reporte que se acaba de hacer."""
+    datos = await _cuerpo_de_accion(request)
+    # Sin estado anterior a proposito: activar establece la linea base. Si el
+    # telefono traia el seguimiento de otra persona de la casa, sus dias no
+    # arrastran a este.
+    nuevo = sg.siguiente_estado(
+        None,
+        date.today(),
+        bool(booleano_estricto(datos.get("fiebre_hoy"))),
+        entero_o_none(datos.get("dias_sin_fiebre")) or 0,
+        entero_o_none(datos.get("dia_enfermedad")),
+    )
+    respuesta = _respuesta_de_accion(
+        datos,
+        "/?seguimiento=activado",
+        {"activo": nuevo is not None, "mensaje": SEGUIMIENTO_COOKIE["activado"]},
+    )
+    if nuevo is not None:
+        sg.guardar(respuesta, nuevo)
+    return respuesta
+
+
+@app.post("/seguimiento/otra-persona")
+async def seguimiento_otra_persona(request: Request):
+    """Borra la cookie: en una casa con varios enfermos se comparte el telefono.
+
+    Nuestro propio mensaje de prevencion le pide al conviviente con sintomas que
+    haga su reporte. Si lo hace en el mismo telefono, sus dias no son los del
+    primero.
+    """
+    datos = await _cuerpo_de_accion(request)
+    respuesta = _respuesta_de_accion(
+        datos,
+        "/?seguimiento=cero",
+        {"activo": False, "mensaje": SEGUIMIENTO_COOKIE["otra_persona_listo"]},
+    )
+    sg.borrar(respuesta)
+    return respuesta
 
 
 @app.post("/api/evaluar")
 async def api_evaluar(request: Request):
     cuerpo = await request.json()
     tipo = "seguimiento" if cuerpo.get("tipo_reporte") == "seguimiento" else "inicial"
-    return JSONResponse(_evaluar_y_guardar(cuerpo.get("respuestas") or {}, tipo))
+    hoy = date.today()
+
+    estado, deduccion = _deduccion(request, tipo, hoy)
+    datos = _aplicar_deduccion(cuerpo.get("respuestas") or {}, deduccion)
+
+    salida, respuestas = _evaluar_y_guardar(datos, tipo)
+    accion, nuevo, activo = _cookie_tras_evaluar(
+        tipo, salida, datos, respuestas, estado, hoy
+    )
+    salida["seguimiento"] = {
+        "activo": activo,
+        "terminado": bool(salida["terminar_seguimiento"]) and deduccion.activo,
+        "lineas": _lineas_usadas(deduccion, datos),
+        "activacion": _datos_de_activacion(datos),
+    }
+    respuesta = JSONResponse(salida)
+    _escribir_cookie(respuesta, accion, nuevo)
+    return respuesta
 
 
 # ---------------------------------------------------------------------------
 # Camino sin JavaScript: el mismo flujo en una sola pagina
 # ---------------------------------------------------------------------------
 
-def _contexto_formulario(request: Request) -> dict:
+def _contexto_formulario(request: Request, deduccion=sg.SIN_SEGUIMIENTO) -> dict:
     ctx = _contexto_base(request, "personas")
+    # Las preguntas que se pudieron calcular no se muestran; lo calculado se
+    # muestra como texto para que la persona note si algo no cuadra.
+    ctx["deduccion"] = deduccion
+    ctx["textos_seguimiento"] = SEGUIMIENTO_COOKIE
     ctx.update(
         campos_alarma=CAMPOS_ALARMA,
         alarma_invertida=ALARMA_INVERTIDA,
@@ -376,8 +604,10 @@ def _contexto_formulario(request: Request) -> dict:
 
 @app.get("/formulario", response_class=HTMLResponse)
 def formulario_clasico(request: Request):
-    ctx = _contexto_formulario(request)
-    ctx["tipo_reporte"] = request.query_params.get("tipo", "inicial")
+    tipo = "seguimiento" if request.query_params.get("tipo") == "seguimiento" else "inicial"
+    _, deduccion = _deduccion(request, tipo, date.today())
+    ctx = _contexto_formulario(request, deduccion)
+    ctx["tipo_reporte"] = tipo
     return plantillas.TemplateResponse(request, "formulario.html", ctx)
 
 
@@ -388,7 +618,8 @@ def reportar_alias(request: Request):
 
 @app.get("/seguimiento", response_class=HTMLResponse)
 def seguimiento_alias(request: Request):
-    ctx = _contexto_formulario(request)
+    _, deduccion = _deduccion(request, "seguimiento", date.today())
+    ctx = _contexto_formulario(request, deduccion)
     ctx["tipo_reporte"] = "seguimiento"
     return plantillas.TemplateResponse(request, "formulario.html", ctx)
 
@@ -400,11 +631,28 @@ async def _procesar_formulario(request: Request, tipo_reporte: str):
         valores = formulario.getlist(clave)
         datos[clave] = valores if len(valores) > 1 or clave in ("sintomas", "condiciones") else valores[0]
 
-    salida = _evaluar_y_guardar(datos, tipo_reporte)
+    hoy = date.today()
+    estado, deduccion = _deduccion(request, tipo_reporte, hoy)
+    datos = _aplicar_deduccion(datos, deduccion)
+
+    salida, respuestas = _evaluar_y_guardar(datos, tipo_reporte)
+    accion, nuevo, activo = _cookie_tras_evaluar(
+        tipo_reporte, salida, datos, respuestas, estado, hoy
+    )
+
     ctx = _contexto_base(request, "personas")
     ctx["r"] = salida
     ctx["tipo_reporte"] = tipo_reporte
-    return plantillas.TemplateResponse(request, "resultado.html", ctx)
+    ctx["textos_seguimiento"] = SEGUIMIENTO_COOKIE
+    ctx["seguimiento_textos"] = SEGUIMIENTO
+    ctx["seguimiento_activo"] = activo
+    ctx["seguimiento_terminado"] = bool(salida["terminar_seguimiento"]) and deduccion.activo
+    ctx["lineas_seguimiento"] = _lineas_usadas(deduccion, datos)
+    ctx["activacion"] = _datos_de_activacion(datos)
+
+    respuesta = plantillas.TemplateResponse(request, "resultado.html", ctx)
+    _escribir_cookie(respuesta, accion, nuevo)
+    return respuesta
 
 
 @app.post("/reportar", response_class=HTMLResponse)

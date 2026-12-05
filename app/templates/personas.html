@@ -47,6 +47,21 @@
           {{ bienvenida.boton_secundario }}
         </button>
         <p class="consentimiento-inline">{{ bienvenida.consentimiento }}</p>
+
+        {% if aviso_seguimiento %}
+          <p class="pildora-info">{{ aviso_seguimiento }}</p>
+        {% endif %}
+
+        {#
+          Con seguimiento activo, lo que calculamos se muestra ANTES de empezar:
+          es la unica forma de que la persona note si vamos contando mal sus
+          dias. El dato vive en una cookie de este telefono, nunca en la base.
+        #}
+        {% if deduccion and deduccion.activo %}
+          {% for linea in deduccion.lineas %}
+            <p class="pildora-info">{{ linea }}</p>
+          {% endfor %}
+        {% endif %}
       </div>
     </div>
 
