@@ -204,3 +204,22 @@ def test_panel_municipal_muestra_clima_y_contador(cliente):
     assert "Temp. media" in texto
     assert "Reportes ciudadanos anónimos" in texto
     assert "simulados para demostración" in texto
+
+
+# --- Procedencia de los datos en el pie ------------------------------------
+
+@pytest.mark.parametrize("ruta", ["/", "/territorio", "/guia", "/formulario"])
+def test_el_pie_no_dice_demostracion_con_datos_reales(cliente, ruta):
+    """Con predicciones del modelo, el pie no puede decir que son de demo."""
+    riesgo = mod_riesgo.cargar_riesgo()
+    if riesgo.es_demo:
+        pytest.skip("no hay predicciones reales en este arbol de trabajo")
+    texto = cliente.get(ruta).text
+    assert "datos de demostracion" not in texto
+    assert riesgo.version_modelo in texto
+
+
+@pytest.mark.parametrize("ruta", ["/", "/guia"])
+def test_el_pie_avisa_cuando_son_datos_de_demostracion(cliente, ruta, tmp_path, monkeypatch):
+    monkeypatch.setattr(mod_riesgo, "RUTA_REAL", tmp_path / "no_existe.json")
+    assert "datos de demostracion" in cliente.get(ruta).text

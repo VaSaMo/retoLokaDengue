@@ -79,10 +79,22 @@
 </main>
 
 <footer class="pie">
+  {#
+    La procedencia de los datos territoriales se dice segun lo que la app leyo,
+    no segun lo que escribimos una vez. Con predicciones reales, "datos de
+    demostracion" seria una frase falsa; sin ellas, callarlo seria peor.
+  #}
   <p>
-    Prototipo de hackathon. Riesgo territorial: capa oro (INS + IDEAM + reportes
-    ciudadanos anonimos). Reglas clinicas basadas en Minsalud (adopcion OPS 2022)
-    y OPS 2016. Nunca pedimos nombre, documento, telefono ni direccion.
+    Prototipo de hackathon.
+    {% if datos_son_demo %}
+      Riesgo territorial con <strong>datos de demostracion</strong>: el modelo
+      todavia no entrego predicciones.
+    {% else %}
+      Riesgo territorial del modelo {{ version_modelo }} sobre la capa oro
+      (INS + IDEAM + reportes ciudadanos anonimos).
+    {% endif %}
+    Reglas clinicas basadas en Minsalud (adopcion OPS 2022) y OPS 2016.
+    Nunca pedimos nombre, documento, telefono ni direccion.
   </p>
 </footer>
 

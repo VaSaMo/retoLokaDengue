@@ -160,8 +160,32 @@ def _cargar_divipola(ruta: Path | None = None) -> dict[str, str]:
     return {str(k).zfill(5): str(v) for k, v in d.items()} if isinstance(d, dict) else {}
 
 
+# Cache en memoria. Son 1.082 municipios (~330 KB de JSON) y ahora TODAS las
+# pantallas necesitan saber si los datos son reales o de demostracion, asi que
+# sin esto cada vista del pie de pagina reparsearia el archivo entero. La clave
+# incluye la fecha de modificacion: si Persona 5 regenera el JSON, la siguiente
+# peticion lo relee sola, sin reiniciar el servidor.
+_CACHE: dict[tuple, Riesgo] = {}
+
+
+def _firma(ruta: Path, ruta_divipola: Path | None) -> tuple:
+    def marca(p: Path) -> tuple:
+        try:
+            est = p.stat()
+            return (str(p), est.st_mtime_ns, est.st_size)
+        except OSError:
+            return (str(p), None, None)
+
+    return (marca(ruta), marca(RUTA_STUB), marca(ruta_divipola or RUTA_DIVIPOLA))
+
+
 def cargar_riesgo(ruta_divipola: Path | None = None) -> Riesgo:
     """Carga predicciones reales; cae al stub si no existen o no parsean."""
+    firma = _firma(RUTA_REAL, ruta_divipola)
+    en_cache = _CACHE.get(firma)
+    if en_cache is not None:
+        return en_cache
+
     aviso = None
     ruta = RUTA_REAL
     es_demo = False
@@ -204,7 +228,7 @@ def cargar_riesgo(ruta_divipola: Path | None = None) -> Riesgo:
 
     municipios.sort(key=lambda m: (ORDEN_NIVEL[m.nivel], m.nombre_visible))
 
-    return Riesgo(
+    riesgo = Riesgo(
         municipios=municipios,
         generado_en=str(doc.get("generado_en", "")),
         version_modelo=str(doc.get("version_modelo", "desconocida")),
@@ -218,6 +242,10 @@ def cargar_riesgo(ruta_divipola: Path | None = None) -> Riesgo:
         aviso_carga=aviso,
         municipios_ausentes=ausentes,
     )
+
+    _CACHE.clear()        # una sola entrada: la version vigente del archivo
+    _CACHE[firma] = riesgo
+    return riesgo
 
 
 def filtrar(municipios: list[Municipio], nivel: str = "", busqueda: str = "") -> list[Municipio]:

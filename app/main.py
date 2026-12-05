@@ -95,11 +95,18 @@ def _sin_tildes(texto: str) -> str:
 
 
 def _contexto_base(request: Request, pestana: str = "") -> dict:
+    # El pie nombra la procedencia de los datos territoriales en TODAS las
+    # pantallas, asi que tiene que saber si son reales o de demostracion. Con
+    # datos reales, decir "datos de demostracion" seria una frase falsa delante
+    # de un jurado; al reves, peor. `cargar_riesgo` cachea, no relee el JSON.
+    riesgo = cargar_riesgo()
     return {
         "request": request,
         "version_reglas": VERSION_REGLAS,
         "signos_alarma_texto": SIGNOS_DE_ALARMA_TEXTO,
         "pestana": pestana,
+        "datos_son_demo": riesgo.es_demo,
+        "version_modelo": riesgo.version_modelo,
     }
 
 
