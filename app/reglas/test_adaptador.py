@@ -211,7 +211,8 @@ def test_mensaje_nunca_sale_vacio():
 # --- 2. Regresion de las reglas del Equipo B --------------------------------
 
 ESPERADO_EJEMPLOS = {
-    "1. Sangrado y dificultad para respirar": ("urgencias", "critica"),
+    # Día 4 sin fiebre hoy en el primer reporte: cede_fiebre desde reglas 0.2.0.
+    "1. Sangrado y dificultad para respirar": ("urgencias", "cede_fiebre"),
     "2. Sin fiebre": ("sin_fiebre", None),
     "3. Embarazada, día 2, con dolores": ("vigilancia", "febril"),
     "4. Adulto sin riesgo, día 2, dolor y náuseas": ("casa", "febril"),

@@ -31,7 +31,7 @@ import json
 from dataclasses import dataclass, field, asdict
 from typing import Optional
 
-VERSION_REGLAS = "0.1.0"
+VERSION_REGLAS = "0.2.0"
 
 AVISO = (
     "Esta app orienta, no diagnostica. Si tienes dudas o te sientes peor, "
@@ -172,6 +172,22 @@ def motivos_vigilancia(r: Respuestas) -> list[str]:
     return motivos
 
 
+def dias_sin_fiebre_efectivos(r: Respuestas) -> int:
+    """
+    Días seguidos sin fiebre que usan las reglas.
+    - Con fiebre hoy: 0, diga lo que diga dias_sin_fiebre.
+    - Sin fiebre ayer ni hoy: al menos 2, aunque dias_sin_fiebre llegue menor.
+    Protección temporal mientras la app no calcule dias_sin_fiebre con los reportes
+    anteriores del mismo seguimiento (hoy lo escribe la persona y puede venir en 0,
+    lo que impediría terminar el seguimiento).
+    """
+    if r.fiebre_hoy:
+        return 0
+    if r.fiebre_ayer is False:
+        return max(r.dias_sin_fiebre, 2)
+    return r.dias_sin_fiebre
+
+
 def fase_enfermedad(r: Respuestas) -> str:
     """
     febril: días 1-2 con fiebre.
@@ -179,10 +195,17 @@ def fase_enfermedad(r: Respuestas) -> str:
              aparecen cerca de la caída de la fiebre; fase crítica hacia los días 3 a 7).
     recuperacion: 2 días o más sin fiebre (decisión de producto basada en el criterio
              de alta de MSPS-ALG: 48 h sin fiebre).
+    Si hoy hay fiebre no puede ser recuperación, aunque dias_sin_fiebre diga otra
+    cosa (llega del formulario y puede venir desactualizado).
+    Primer reporte con fiebre antes pero no hoy (no hay fiebre_ayer): cuenta como
+    cede_fiebre. Lo más probable es que acabe de ceder, y es cuando aparecen los
+    signos de alarma (OPS-2016). Decisión de producto: errar hacia lo prudente.
     """
-    if r.dias_sin_fiebre >= 2:
+    if dias_sin_fiebre_efectivos(r) >= 2:
         return "recuperacion"
     if r.fiebre_ayer and not r.fiebre_hoy:
+        return "cede_fiebre"
+    if r.fiebre_ayer is None and r.dia_enfermedad is not None and not r.fiebre_hoy:
         return "cede_fiebre"
     if r.dia_enfermedad is not None and r.dia_enfermedad >= 3:
         return "critica"
@@ -212,7 +235,11 @@ def contar_sintomas_caso(r: Respuestas) -> int:
 def _mensaje_urgencias(r: Respuestas, signos: list[str]) -> Resultado:
     quien = "Lleva al niño" if es_nino(r) else "Ve"
     mensaje = [f"{quien} a urgencias ahora. Nos dijiste:"]
-    mensaje += [f"- {URGENCIA_POR_SIGNO[s]}" for s in signos]
+    # La pregunta de vómito del formulario cubre también "no retener líquidos":
+    # si marcó vómito, no repetir el mismo signo con otras palabras.
+    a_mostrar = [s for s in signos
+                 if not (s == "tolera_liquidos" and "sa_vomito_persistente" in signos)]
+    mensaje += [f"- {URGENCIA_POR_SIGNO[s]}" for s in a_mostrar]
     if SIGNOS_GRAVEDAD.intersection(signos):
         mensaje.append(
             "Si no puedes llegar por tus medios o empeora en el camino, llama a la línea de emergencias 123."
@@ -266,7 +293,8 @@ def _consejos_por_sintoma(r: Respuestas) -> list[str]:
 
 def _texto_fase(fase: str, r: Respuestas) -> str:
     if fase == "febril":
-        return (f"Vas en el día {r.dia_enfermedad} de fiebre. En los primeros días lo más importante es "
+        cuando = f"Vas en el día {r.dia_enfermedad} de fiebre." if r.dia_enfermedad else "Tienes fiebre."
+        return (f"{cuando} En los primeros días lo más importante es "
                 "descansar, tomar muchos líquidos y bajar la fiebre con acetaminofén.")
     if fase == "critica":
         return (f"Vas en el día {r.dia_enfermedad}. Entre el día 3 y el 7 es cuando más pueden aparecer "
