@@ -19,9 +19,15 @@ por municipio) e individual (orientacion segun sintomas).
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .venv\Scripts\python.exe -m uvicorn main:app --reload --app-dir app --port 8000
 ```
+
+Las dependencias estan partidas en tres: `requirements.txt` trae solo la app
+web (es lo que instala Vercel, donde el bundle no puede pesar),
+`requirements-datos.txt` trae pandas, duckdb y scikit-learn para el lakehouse y
+el modelo, y `requirements-dev.txt` incluye los dos mas pytest. En local y en
+CI se instala `requirements-dev.txt`.
 
 Abrir http://127.0.0.1:8000
 

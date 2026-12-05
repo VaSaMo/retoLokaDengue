@@ -1,0 +1,110 @@
+name: Desplegar en Vercel
+
+# Preview en cada PR, produccion al entrar a main.
+#
+# SUPUESTO QUE HAY QUE CONFIRMAR: produccion sale de `main`, y `dev` genera
+# preview. Si el equipo decide que produccion salga de `dev`, es cambiar las
+# dos lineas marcadas RAMA-DE-PRODUCCION.
+#
+# El job no corre si faltan los secretos, en vez de fallar en rojo en cada PR
+# mientras nadie los haya configurado. Secretos necesarios:
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# Ver docs/despliegue.md.
+
+on:
+  push:
+    branches: [main]          # RAMA-DE-PRODUCCION
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: desplegar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar-secretos:
+    runs-on: ubuntu-latest
+    outputs:
+      hay_secretos: ${{ steps.mirar.outputs.hay_secretos }}
+    steps:
+      - id: mirar
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          ORG: ${{ secrets.VERCEL_ORG_ID }}
+          PROYECTO: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ORG" ] && [ -n "$PROYECTO" ]; then
+            echo "hay_secretos=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay_secretos=false" >> "$GITHUB_OUTPUT"
+            echo "Faltan secretos de Vercel. Ver docs/despliegue.md." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  desplegar:
+    needs: comprobar-secretos
+    if: needs.comprobar-secretos.outputs.hay_secretos == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # RAMA-DE-PRODUCCION
+      ES_PRODUCCION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Traer la configuracion del proyecto
+        run: |
+          entorno=preview
+          [ "$ES_PRODUCCION" = "true" ] && entorno=production
+          vercel pull --yes --environment=$entorno --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Construir
+        run: |
+          if [ "$ES_PRODUCCION" = "true" ]; then
+            vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          else
+            vercel build --token=${{ secrets.VERCEL_TOKEN }}
+          fi
+
+      - name: Desplegar
+        id: desplegar
+        run: |
+          if [ "$ES_PRODUCCION" = "true" ]; then
+            url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          else
+            url=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Desplegado en $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comprobar que responde
+        # Un deploy verde con la app caida es peor que un deploy rojo.
+        run: |
+          url="${{ steps.desplegar.outputs.url }}"
+          for i in $(seq 1 10); do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" "$url/")
+            [ "$codigo" = "200" ] && echo "OK $url" && exit 0
+            sleep 5
+          done
+          echo "La app desplegada no respondio 200 (ultimo: $codigo)"
+          exit 1
+
+      - name: Comentar la URL en el PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `Preview desplegado: ${{ steps.desplegar.outputs.url }}`
+            })

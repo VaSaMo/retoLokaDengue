@@ -1,16 +1,15 @@
-# Lakehouse y modelo territorial
-pandas>=2.0
-pyarrow>=14.0
-duckdb>=1.0
-requests>=2.31
-numpy>=1.26
-scipy>=1.11
-scikit-learn>=1.4
+# Dependencias de la APP WEB unicamente.
+#
+# Vercel instala este archivo para construir la funcion serverless, y el limite
+# de tamano del bundle es estrecho. pandas, duckdb y scikit-learn pesan cientos
+# de MB y la app no los usa (no lee el lakehouse: consume
+# data/predicciones/territoriales.json ya calculado).
+#
+# Lakehouse y modelo:  requirements-datos.txt
+# Todo junto, para desarrollo o CI:  requirements-dev.txt
 
-# App web (FastAPI) y pruebas
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
 jinja2==3.1.5
 python-multipart==0.0.20
 httpx==0.28.1
-pytest>=8.3.4

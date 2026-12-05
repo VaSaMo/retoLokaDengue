@@ -43,6 +43,7 @@ from fastapi.templating import Jinja2Templates
 from datos import seguimiento as sg
 from datos.clima import NACIONALES, clima_municipio
 from datos.reportes import (
+    ErrorAlmacen,
     ReporteInvalido,
     contar_reportes_municipio,
     guardar_reporte,
@@ -348,7 +349,16 @@ def _evaluar_y_guardar(datos: dict, tipo_reporte: str) -> tuple[dict, object]:
             )
             guardado = True
         except ReporteInvalido as exc:
+            # Dato fuera de contrato: es un bug del formulario y se dice cual.
             error_guardado = str(exc)
+        except ErrorAlmacen:
+            # El dato era valido y el guardado fallo (Supabase caido). La
+            # orientacion clinica ya esta calculada y se muestra igual: perder
+            # el reporte no puede costarle la respuesta al usuario.
+            error_guardado = (
+                "No pudimos registrar tu reporte en este momento. "
+                "La orientacion de arriba sigue siendo valida."
+            )
 
     salida = {
         "nivel": nivel,

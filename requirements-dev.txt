@@ -1,0 +1,6 @@
+# Todo lo del proyecto mas las herramientas de prueba.
+# Es el que se instala en local y en CI.
+-r requirements.txt
+-r requirements-datos.txt
+
+pytest>=8.3.4

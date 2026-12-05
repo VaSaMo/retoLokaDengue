@@ -1,6 +1,8 @@
 # Secretos y configuración local
 .env
 .env.*
+# .env.example si va al repo: es la plantilla, sin secretos.
+!.env.example
 *.key
 *.pem
 

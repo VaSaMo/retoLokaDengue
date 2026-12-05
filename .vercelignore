@@ -1,0 +1,22 @@
+# Nada de esto viaja al bundle serverless: la app web no lo usa y el limite de
+# tamano de la funcion es estrecho.
+lakehouse/
+entrega_modelo/
+ingesta/
+scripts/
+tests/
+docs/
+*.parquet
+*.sqlite
+.venv/
+requirements-datos.txt
+requirements-dev.txt
+
+# De modelo/ solo viaja la maestra DIVIPOLA. Negar un archivo dentro de un
+# directorio ya excluido no funciona, por eso se excluye el contenido y se
+# vuelve a incluir el archivo.
+modelo/*
+!modelo/divipola_municipios.json
+
+# data/ SI viaja entero: predicciones de Persona 5 y el stub al que cae la app
+# si el archivo real falta o no parsea. Son ~350 KB.

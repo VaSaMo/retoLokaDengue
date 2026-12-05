@@ -1,0 +1,81 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-datos.txt
+            requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Correr pruebas
+        # Sin SUPABASE_URL ni SUPABASE_ANON_KEY: las pruebas corren contra
+        # SQLite y con httpx interceptado. CI nunca toca la base real.
+        run: python -m pytest
+
+  app-arranca-como-en-vercel:
+    # Vercel importa api/index.py, no `uvicorn --app-dir app`. Ya nos paso una
+    # vez que pytest pasara y el servidor no arrancara por el sys.path.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar solo las dependencias de la app
+        # Las mismas que instala Vercel. Si la app empieza a importar pandas,
+        # este paso falla aqui y no en el despliegue.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Importar la app por el mismo camino que Vercel
+        run: |
+          python -c "
+          import importlib.util
+          spec = importlib.util.spec_from_file_location('api_index', 'api/index.py')
+          m = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          print('app:', m.app.title, '| rutas:', len(m.app.routes))
+          "
+
+      - name: Pedir las paginas principales
+        run: |
+          python -m uvicorn main:app --app-dir app --port 8010 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8010/ >/dev/null && break
+            sleep 1
+          done
+          for ruta in / /territorio /guia /formulario; do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8010$ruta")
+            echo "$ruta -> $codigo"
+            case "$codigo" in 200|303) ;; *) echo "FALLO en $ruta"; exit 1 ;; esac
+          done

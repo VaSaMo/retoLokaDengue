@@ -12,14 +12,17 @@ Ver docs/contrato_app.md para el porque de cada campo.
 
 from __future__ import annotations
 
-import sqlite3
 import uuid
 from datetime import date, timedelta
 from pathlib import Path
 
+from datos.almacen import ESQUEMA_SQLITE, ErrorAlmacen, almacen
 from reglas.adaptador import RANGOS_EDAD
 
 RAIZ = Path(__file__).resolve().parents[2]
+
+# Solo la usa el backend SQLite. En produccion (Supabase) se ignora.
+# Las pruebas la redirigen con monkeypatch a un tmp_path.
 RUTA_DB = RAIZ / "reportes.sqlite"  # ignorado por .gitignore
 
 # Si alguno de estos llega, se rechaza el reporte completo. No se recorta en
@@ -33,29 +36,19 @@ CAMPOS_PROHIBIDOS = frozenset({
 
 RECOMENDACIONES = ("urgencias", "vigilancia", "casa", "sin_fiebre")
 
-ESQUEMA = """
-CREATE TABLE IF NOT EXISTS reportes (
-    id_reporte          TEXT PRIMARY KEY,
-    cod_dane_municipio  TEXT,
-    rango_edad          TEXT NOT NULL,
-    dia_enfermedad      INTEGER,
-    senales             TEXT NOT NULL,
-    fecha_reporte       TEXT NOT NULL,
-    tipo_reporte        TEXT NOT NULL,
-    recomendacion       TEXT NOT NULL,
-    fase                TEXT,
-    version_reglas      TEXT NOT NULL
-);
-"""
+ESQUEMA = ESQUEMA_SQLITE
 
 
 class ReporteInvalido(ValueError):
     """El reporte trae datos personales o campos fuera de contrato."""
 
 
-def _conectar() -> sqlite3.Connection:
+def _conectar():
+    """Compatibilidad: algunas pruebas inspeccionan la base directamente."""
+    import sqlite3
+
     con = sqlite3.connect(RUTA_DB)
-    con.execute(ESQUEMA)
+    con.execute(ESQUEMA_SQLITE)
     return con
 
 
@@ -70,7 +63,12 @@ def guardar_reporte(
     fase: str | None = None,
     extra: dict | None = None,
 ) -> str:
-    """Guarda un reporte anonimizado. Devuelve el id aleatorio."""
+    """Guarda un reporte anonimizado. Devuelve el id aleatorio.
+
+    Lanza `ReporteInvalido` si el dato viola el contrato, y `ErrorAlmacen` si el
+    dato era valido pero el guardado fallo. Son cosas distintas: la primera es
+    un bug del formulario, la segunda una caida de Supabase.
+    """
 
     if extra:
         intrusos = CAMPOS_PROHIBIDOS & {k.lower() for k in extra}
@@ -108,22 +106,18 @@ def guardar_reporte(
 
     id_reporte = str(uuid.uuid4())
 
-    with _conectar() as con:
-        con.execute(
-            "INSERT INTO reportes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (
-                id_reporte,
-                cod,
-                rango_edad,
-                dia_enfermedad,
-                ",".join(senales),
-                date.today().isoformat(),   # dia, no timestamp
-                tipo_reporte,
-                recomendacion,
-                fase,
-                version_reglas,
-            ),
-        )
+    almacen().guardar({
+        "id_reporte": id_reporte,
+        "cod_dane_municipio": cod,
+        "rango_edad": rango_edad,
+        "dia_enfermedad": dia_enfermedad,
+        "senales": ",".join(senales),
+        "fecha_reporte": date.today().isoformat(),   # dia, no timestamp
+        "tipo_reporte": tipo_reporte,
+        "recomendacion": recomendacion,
+        "fase": fase,
+        "version_reglas": version_reglas,
+    })
     return id_reporte
 
 
@@ -154,8 +148,7 @@ def senales_de_respuestas(respuestas) -> list[str]:
 
 
 def contar_reportes() -> int:
-    with _conectar() as con:
-        return con.execute("SELECT COUNT(*) FROM reportes").fetchone()[0]
+    return almacen().contar_todos()
 
 
 def contar_reportes_municipio(cod_dane_municipio: str | None, dias: int = 7) -> int:
@@ -168,10 +161,22 @@ def contar_reportes_municipio(cod_dane_municipio: str | None, dias: int = 7) -> 
         return 0
     cod = str(cod_dane_municipio).zfill(5)
     desde = (date.today() - timedelta(days=dias)).isoformat()
-    with _conectar() as con:
-        fila = con.execute(
-            "SELECT COUNT(*) FROM reportes "
-            "WHERE cod_dane_municipio = ? AND fecha_reporte >= ?",
-            (cod, desde),
-        ).fetchone()
-    return fila[0] if fila else 0
+    try:
+        return almacen().contar_municipio(cod, desde)
+    except ErrorAlmacen:
+        # Un contador de contexto no puede tumbar la pagina territorial.
+        return 0
+
+
+__all__ = [
+    "CAMPOS_PROHIBIDOS",
+    "ESQUEMA",
+    "RECOMENDACIONES",
+    "RUTA_DB",
+    "ErrorAlmacen",
+    "ReporteInvalido",
+    "contar_reportes",
+    "contar_reportes_municipio",
+    "guardar_reporte",
+    "senales_de_respuestas",
+]
