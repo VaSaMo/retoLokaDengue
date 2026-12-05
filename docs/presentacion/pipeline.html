@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Pipeline de datos: dengue por municipio y semana</title>
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#f4f1ea;color:#1d2b2a}
+.s{width:1280px;height:720px;box-sizing:border-box;padding:44px 56px;margin:24px auto;background:#fff;box-shadow:0 2px 14px #0002;position:relative}
+h1{font-size:34px;margin:0 0 6px}h2{font-size:17px;font-weight:400;color:#546;margin:0 0 26px}
+.row{display:flex;gap:18px;align-items:stretch}
+.box{flex:1;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.35}
+.fuente{background:#e8f1f0;border:1px solid #9bbcb8}.bronce{background:#f3e6d6;border:1px solid #c9a37b}
+.plata{background:#e9ebef;border:1px solid #a4abb8}.oro{background:#f7ecc2;border:1px solid #d3b441}
+.box b{display:block;font-size:17px;margin-bottom:4px}.ar{align-self:center;font-size:28px;color:#8a8}
+.cap{margin-top:22px;font-size:15px}.cap li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:8px 12px;border-bottom:1px solid #ddd;text-align:center}
+th{background:#1d2b2a;color:#fff}td:first-child{text-align:left;font-weight:600}
+.lo{background:#fbe0dc}.md{background:#fdf0cf}.hi{background:#dcefd9}.no{background:#eee;color:#888}
+.n{font-size:13px;color:#666;margin-top:14px}
+</style></head><body>
+
+<section class="s">
+<h1>De tres fuentes abiertas a una tabla por municipio y semana</h1>
+<h2>Arquitectura lakehouse: bronce (crudo) → plata (limpio) → oro (listo para el modelo)</h2>
+<div class="row">
+ <div class="box fuente"><b>SIVIGILA (INS)</b>Casos de dengue, dengue grave y mortalidad, 2007-2024 (datos.gov.co) + 2025 (microdatos)</div>
+ <div class="box fuente"><b>IDEAM</b>Lluvia, temperatura y humedad de estaciones automáticas (datos.gov.co, cada 10 min)</div>
+ <div class="box fuente"><b>DANE</b>Población proyectada y DIVIPOLA (código y coordenadas por municipio)</div>
+</div>
+<div style="text-align:center;font-size:26px;color:#8a8;margin:6px">↓</div>
+<div class="row">
+ <div class="box bronce"><b>Bronce: tal como llega</b>Una carpeta por fuente y fecha de descarga, con README (origen, fecha, limitaciones). IDEAM se agrega por día en el servidor.</div>
+ <div class="ar">→</div>
+ <div class="box plata"><b>Plata: limpio, con contrato</b><code>casos.parquet</code> (calendario completo, ceros) y <code>clima.parquet</code> (cruce estación→municipio, semana epidemiológica MMWR). Llave: código DANE + año + semana. Validado por script.</div>
+ <div class="ar">→</div>
+ <div class="box oro"><b>Oro: para el modelo</b>JOIN casos + clima por la llave, con rezagos de 1 a 8 semanas y promedios móviles por municipio. 1,07 millones de filas, 1.082 municipios.</div>
+</div>
+<ul class="cap">
+ <li><b>Reproducible:</b> todo se regenera con scripts; los datos pesados no se suben a git.</li>
+ <li><b>Sin datos personales:</b> solo agregados por municipio y semana.</li>
+ <li><b>Cruce estación→municipio:</b> por nombre normalizado; si no hay estación propia, hasta 3 a menos de 30 km. Cobertura de enlaces: 91-94 % de los municipios.</li>
+</ul>
+</section>
+
+<section class="s">
+<h1>Qué cubren los datos hoy, sin maquillar</h1>
+<h2>% de filas municipio-semana de casos que tienen cada variable de clima (descarga del IDEAM parcial al 2026-12-04)</h2>
+<table>
+<tr><th>Año</th><th>Casos</th><th>Temperatura</th><th>Humedad</th><th>Lluvia</th></tr>
+<tr><td>2007-2018</td><td class="hi">Sí</td><td class="no">sin descargar</td><td class="no">sin descargar</td><td class="no">sin descargar</td></tr>
+<tr><td>2019</td><td class="hi">Sí</td><td class="lo">29 %</td><td class="lo">29 %</td><td class="lo">23 %</td></tr>
+<tr><td>2020</td><td class="hi">Sí</td><td class="hi">64 %</td><td class="hi">63 %</td><td class="hi">64 %</td></tr>
+<tr><td>2021</td><td class="hi">Sí</td><td class="md">51 %</td><td class="md">51 %</td><td class="md">48 %</td></tr>
+<tr><td>2022</td><td class="hi">Sí</td><td class="md">44 %</td><td class="md">43 %</td><td class="md">40 %</td></tr>
+<tr><td>2023</td><td class="hi">Sí</td><td class="lo">35 %</td><td class="lo">33 %</td><td class="lo">31 %</td></tr>
+<tr><td>2024</td><td class="hi">Sí</td><td class="lo">28 %</td><td class="lo">28 %</td><td class="lo">25 %</td></tr>
+<tr><td>2025</td><td class="md">Solo dengue (sin grave ni mortalidad)</td><td class="md">57 %</td><td class="md">58 %</td><td class="md">58 %</td></tr>
+<tr><td>2026 (brote actual)</td><td class="lo">No hay</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+</table>
+<p class="n"><b>Límites:</b> la API abierta del IDEAM se agota en años viejos; la red de estaciones automáticas cambia mucho (hueco 2022-2024); el 2026 no tiene casos municipales abiertos, así que el modelo aún no ve el brote actual. Fuente de las cifras: <code>lakehouse/plata/README.md</code>.</p>
+</section>
+</body></html>
