@@ -42,3 +42,8 @@ models/
 Thumbs.db
 .vscode/
 .idea/
+# --- Lakehouse (datos pesados se regeneran con ingesta/) ---
+lakehouse/bronce/*/*/
+lakehouse/plata/*.parquet
+lakehouse/oro/*.parquet
+lakehouse/plata/_aux/

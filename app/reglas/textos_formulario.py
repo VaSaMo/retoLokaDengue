@@ -25,16 +25,16 @@ from __future__ import annotations
 # pregunta sin responder NO se interpreta como "no".
 ETIQUETAS_ALARMA = {
     "sa_dolor_abdominal_intenso": "Dolor de barriga fuerte que no se quita",
-    "sa_vomito_persistente": "Vomito repetido, o no logras retener liquidos",
+    "sa_vomito_persistente": "Vómito repetido, o no logras retener líquidos",
     "sa_sangrado_mucosas": (
-        "Sangrado: encias, nariz, vomito con sangre, heces negras, orina con "
+        "Sangrado: encías, nariz, vómito con sangre, heces negras, orina con "
         "sangre, o sangrado vaginal fuera de lo normal"
     ),
-    "sa_letargo_irritabilidad": "Mucho sueno, dificultad para despertar, o irritabilidad",
+    "sa_letargo_irritabilidad": "Mucho sueño, dificultad para despertar, o irritabilidad",
     "sg_dificultad_respirar": "Dificultad para respirar",
-    "sg_piel_fria_palida": "Piel fria, palida o sudorosa",
+    "sg_piel_fria_palida": "Piel fría, pálida o sudorosa",
     "sa_mareo_al_ponerse_de_pie": "Mareo fuerte o desmayo al ponerte de pie",
-    "orino_ultimas_6h": "Has orinado en las ultimas 6 horas",
+    "orino_ultimas_6h": "Has orinado en las últimas 6 horas",
 }
 
 # Preguntas donde la respuesta tranquilizadora es "si". El resto: "no".
@@ -44,45 +44,45 @@ ALARMA_INVERTIDA = frozenset({"orino_ultimas_6h"})
 
 ETIQUETAS_SINTOMAS = {
     "sx_cefalea": "Dolor de cabeza",
-    "sx_dolor_retroocular": "Dolor detras de los ojos",
+    "sx_dolor_retroocular": "Dolor detrás de los ojos",
     "sx_mialgia": "Dolor muscular",
     "sx_artralgia": "Dolor de articulaciones",
     "sx_exantema": "Manchas rojas en la piel",
     "sx_petequias": "Puntitos rojos en la piel",
-    "sx_nauseas_vomito": "Nauseas o vomito",
+    "sx_nauseas_vomito": "Náuseas o vómito",
 }
 
 ETIQUETAS_RIESGO = {
     "condicion_riesgo": (
-        "Tienes una enfermedad cronica (diabetes, hipertension, renal, hepatica, "
-        "cardiaca, autoinmune), cancer, o tomas anticoagulantes"
+        "Tienes una enfermedad crónica (diabetes, hipertensión, renal, hepática, "
+        "cardíaca, autoinmune), cáncer, o tomas anticoagulantes"
     ),
     "riesgo_social": "Vives solo, lejos de un centro de salud, o sin transporte disponible",
 }
 
 ETIQUETAS_CONTEXTO = {
-    "viajo_zona_dengue_14d": "Viajaste a una zona con dengue en los ultimos 14 dias",
-    "conviviente_con_sintomas": "Alguien de tu casa tiene sintomas parecidos",
+    "viajo_zona_dengue_14d": "Viajaste a una zona con dengue en los últimos 14 días",
+    "conviviente_con_sintomas": "Alguien de tu casa tiene síntomas parecidos",
 }
 
 # Titulos de cada bloque del formulario.
 TITULOS_ETAPAS = {
-    "alarma": "1. Senales de alarma",
+    "alarma": "1. Señales de alarma",
     "fiebre": "2. Fiebre y tiempo",
     "perfil": "3. Sobre ti",
-    "sintomas": "4. Otros sintomas",
+    "sintomas": "4. Otros síntomas",
 }
 
 PREGUNTAS_SUELTAS = {
     "fiebre_hoy": "Tienes fiebre hoy",
     "fiebre_ayer": "Tuviste fiebre ayer",
-    "embarazo": "Estas embarazada",
-    "dia_enfermedad": "Cuantos dias llevas con fiebre (1 a 14)",
-    "dias_sin_fiebre": "Dias seguidos sin fiebre",
+    "embarazo": "Estás embarazada",
+    "dia_enfermedad": "Cuántos días llevas con fiebre (1 a 14)",
+    "dias_sin_fiebre": "Días seguidos sin fiebre",
     "rango_edad": "Edad",
     "cod_dane_municipio": "Municipio",
     "evolucion": "Comparado con ayer",
-    "sin_fiebre_nunca": "No he tenido fiebre en ningun momento",
+    "sin_fiebre_nunca": "No he tenido fiebre en ningún momento",
 }
 
 AYUDAS = {
@@ -91,20 +91,18 @@ AYUDAS = {
         "interpreta como \"no\"."
     ),
     "rango_edad": "En rangos, no edad exacta.",
-    "cod_dane_municipio": "Solo municipio. No pedimos barrio ni direccion.",
-    "sin_fiebre_nunca": "Si no has tenido fiebre, marca la casilla y deja el numero vacio.",
+    "cod_dane_municipio": "Solo municipio. No pedimos barrio ni dirección.",
+    "sin_fiebre_nunca": "Si no has tenido fiebre, marca la casilla y deja el número vacío.",
     "sintomas": "Opcional. Ayudan a afinar el mensaje.",
 }
 
-# NOTA PARA EL EQUIPO B
-# --------------------
-# El cuestionario original agrupaba en 6 preguntas lo que aqui son 8 radios
-# (la pregunta 5 juntaba dificultad para respirar, piel fria y mareo).
-# Persona 4 las separo porque, agrupadas, el mensaje nombra un signo que puede
-# no ser el que la persona tiene: dice "dificultad para respirar" cuando lo que
-# marco fue piel fria. Agrupar es mas rapido de responder; separar da un mensaje
-# exacto. La decision es del Equipo B: para volver a agrupar, borra las claves
-# sobrantes de ETIQUETAS_ALARMA y ajusta el mapeo en adaptador.py.
+# DECISIÓN DEL EQUIPO B: preguntas de alarma separadas
+# ----------------------------------------------------
+# El cuestionario original agrupaba en 6 preguntas lo que aquí son 8 (la
+# pregunta 5 juntaba dificultad para respirar, piel fría y mareo). Se quedan
+# separadas: las reglas ya trabajan con un campo por signo y el mensaje de
+# urgencias nombra exactamente los signos que la persona marcó. Agrupadas, podía
+# decir "dificultad para respirar" cuando lo marcado era piel fría.
 
 
 # ===========================================================================
