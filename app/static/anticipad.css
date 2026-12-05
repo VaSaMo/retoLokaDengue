@@ -146,15 +146,6 @@ a  { color: var(--azul); }
 }
 .aviso-orienta strong { color: var(--azul); }
 
-.aviso-prototipo {
-  max-width: var(--ancho);
-  margin: 0 auto;
-  padding: 5px 18px;
-  font-size: 11px;
-  color: #8A6412;
-  background: var(--amarillo-suave);
-}
-
 /* --- Contenido ---------------------------------------------------------- */
 .contenido {
   max-width: var(--ancho);
