@@ -1,6 +1,6 @@
 # Despliegue: Vercel + Supabase
 
-Estado: **Supabase creado y verificado. Falta solo Vercel.**
+Estado: **desplegado y funcionando.** URL abajo.
 Ultima edicion: 2026-12-05
 
 ## Que ya esta en el repo
@@ -75,26 +75,77 @@ unico modo de mostrar "N reportes en tu municipio" sin dar permiso de lectura:
 la funcion lee la tabla, pero lo unico que sale por la API es un `integer`.
 Si alguien las cambia para devolver filas, se rompe la promesa de privacidad.
 
-### 3. Crear el proyecto de Vercel y conectarlo al repositorio
+### 3. ~~Crear el proyecto de Vercel~~ — HECHO
 
-Framework: **Other**. Vercel detecta `vercel.json` solo.
+**La app esta en vivo:**
 
-### 4. Cargar los secretos en GitHub
+<https://anticipad-i892so6mn-mariana-agudelo-salazars-projects.vercel.app>
+
+| | |
+|---|---|
+| Proyecto | `anticipad` |
+| `VERCEL_PROJECT_ID` | `prj_JAi2HdjzwbcSa5DvpyWBaPtZoOur` |
+| `VERCEL_ORG_ID` | `team_7bRg8LbepnOjI7lcQSeFC1UF` |
+| Framework | **Other** (`null`): manda `vercel.json` |
+| Region de funciones | `iad1`, la misma que Supabase |
+| Subida al desplegar | 1.4 MB (el `.vercelignore` funciona) |
+
+Comprobado en vivo: `/`, `/territorio`, `/guia`, `/formulario`, `/seguimiento`,
+`/info` y `/api/municipios` devuelven 200. El buscador trae los datos reales de
+P5 (`q=jambalo` da Jambalo 19364, que solo existe en el JSON de 1.082
+municipios), busca por codigo DANE, ignora tildes y ordena por cercania (Cali
+antes que California). Un reporte enviado por HTTP a `/reportar` quedo escrito
+en Supabase con `recomendacion=urgencias`, `fase=critica` y sin un solo campo
+personal. La fila de prueba se borro.
+
+**Vercel Authentication quedo apagada**, con autorizacion de Mariana. Era
+obligatorio para el 5/5 de C5: venia activa por defecto y mandaba las 7 rutas a
+un login de Vercel con un 302, asi que el jurado no habria podido entrar. Lo que
+eso expone: cualquiera con el link puede enviar reportes anonimos. Lo que **no**
+expone: leer, editar o borrar reportes sigue dando 401 incluso con la clave
+anonima. Si aparece ruido de bots, se le pone BotID o un limite por IP.
+
+### Tres cosas que se encontraron al desplegar
+
+**La GitHub App de Vercel no esta instalada en la organizacion `VaSaMo`** (si en
+`lilmagusa17` y `ICESI-CI3`). Por eso el proyecto **no esta ligado a Git**: no
+hay deploy automatico al hacer push. Lo tiene que instalar un owner de VaSaMo.
+Efecto util de rebote: no hay dos caminos de despliegue pisandose, y el unico
+que existe (Actions) corre despues de las pruebas.
+
+**Mariana no tiene admin en `VaSaMo/retoLokaDengue`**, solo push. Cargar
+secretos de repositorio pide admin, asi que los tres secretos de abajo los tiene
+que poner un owner de VaSaMo. Mientras no esten, el workflow de despliegue se
+salta y nadie queda bloqueado: se despliega a mano con el CLI.
+
+**`vercel build` no corre en Windows**: busca `python3` y aqui el binario es
+`python`. No afecta al despliegue (se construye en Vercel) ni a CI (el runner es
+ubuntu). Para desplegar a mano desde esta maquina:
+
+```powershell
+$env:VERCEL_ORG_ID = "team_7bRg8LbepnOjI7lcQSeFC1UF"
+$env:VERCEL_PROJECT_ID = "prj_JAi2HdjzwbcSa5DvpyWBaPtZoOur"
+vercel deploy --yes
+```
+
+Sin `--prebuilt`: asi construye Vercel y no la maquina local.
+
+### 4. Cargar los secretos en GitHub (lo tiene que hacer un owner de VaSaMo)
 
 `Settings -> Secrets and variables -> Actions`:
 
 | Secreto | De donde sale |
 |---|---|
 | `VERCEL_TOKEN` | Vercel -> Account Settings -> Tokens |
-| `VERCEL_ORG_ID` | del archivo `.vercel/project.json` tras `vercel link` |
-| `VERCEL_PROJECT_ID` | del mismo archivo |
+| `VERCEL_ORG_ID` | `team_7bRg8LbepnOjI7lcQSeFC1UF` |
+| `VERCEL_PROJECT_ID` | `prj_JAi2HdjzwbcSa5DvpyWBaPtZoOur` |
 
 Mientras falte cualquiera de los tres, el workflow de despliegue **se salta en
 vez de fallar**: los PR no se ponen rojos por algo que nadie ha configurado.
 
-### 5. Cargar las variables en Vercel
+### 5. ~~Cargar las variables en Vercel~~ — HECHO
 
-`Project -> Settings -> Environment Variables`, en Production y Preview:
+Ya estan en el proyecto, en Production y Preview, y verificadas:
 
 - `SUPABASE_URL` = `https://xcwehnyeulsmzvbemdvx.supabase.co`
 - `SUPABASE_ANON_KEY` = la clave `anon` del dashboard del proyecto
