@@ -14,6 +14,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
+from datos import clima as mod_clima
 from datos import reportes
 from datos import riesgo as mod_riesgo
 from main import app
@@ -203,7 +204,33 @@ def test_panel_municipal_muestra_clima_y_contador(cliente):
     texto = cliente.get("/territorio?municipio=76001").text
     assert "Temp. media" in texto
     assert "Reportes ciudadanos anónimos" in texto
-    assert "simulados para demostración" in texto
+
+
+def test_el_clima_simulado_no_se_presenta_como_medicion_del_ideam(cliente):
+    """Numeros sinteticos bajo el rotulo "IDEAM" serian un dato falso."""
+    texto = cliente.get("/territorio?municipio=76001").text
+    assert "Variables climáticas" in texto
+    if mod_clima.ES_SIMULADO:
+        assert "(simuladas)" in texto
+        assert "Variables climáticas\n        (IDEAM)" not in texto
+        assert mod_clima.FUENTE in texto
+
+
+def test_el_panel_no_llama_simulado_al_riesgo_del_modelo(cliente):
+    """Con predicciones reales, decir "datos municipales simulados" las borra."""
+    riesgo = mod_riesgo.cargar_riesgo()
+    if riesgo.es_demo:
+        pytest.skip("no hay predicciones reales en este arbol de trabajo")
+    texto = cliente.get("/territorio?municipio=76001").text
+    assert "Datos municipales simulados" not in texto
+    assert riesgo.version_modelo in texto
+
+
+def test_el_panel_no_atribuye_los_reportes_al_modelo(cliente):
+    """Los reportes de la app no entran a la capa oro: no decir que si."""
+    texto = cliente.get("/territorio?municipio=76001").text
+    assert "no alimentan el modelo" in texto
+    assert "INS + IDEAM + reportes ciudadanos" not in texto
 
 
 # --- Procedencia de los datos en el pie ------------------------------------
