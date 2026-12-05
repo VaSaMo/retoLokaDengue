@@ -105,7 +105,13 @@
       </div>
 
       {% if clima %}
-      <h3 style="margin-top:16px">Variables climáticas (IDEAM)</h3>
+      {# El bloque dice de donde salen SUS numeros. `clima.py` los simula hasta
+         que el JSON del modelo traiga clima real; poner "IDEAM" a secas seria
+         presentar valores sinteticos como medicion. #}
+      <h3 style="margin-top:16px">
+        Variables climáticas
+        {% if clima.es_simulado %}(simuladas){% else %}(IDEAM){% endif %}
+      </h3>
       <div class="clima">
         <div class="dato">
           <div class="valor">{{ clima.temp_media }}°C</div>
@@ -120,6 +126,9 @@
           <div class="nombre">Humedad</div>
         </div>
       </div>
+      {% if clima.es_simulado %}
+      <p class="mini sec" style="margin:-6px 0 0">{{ clima.fuente }}</p>
+      {% endif %}
       {% endif %}
 
       <div class="contador-reportes">
@@ -130,9 +139,21 @@
         </div>
       </div>
 
+      {#
+        La procedencia se dice por pieza, no en bloque: el riesgo sale del
+        modelo sobre la capa oro, el clima de este panel esta simulado y los
+        reportes ciudadanos los cuenta esta app. Llamar "simulado" a todo el
+        panel con predicciones reales encima era tan falso como lo contrario.
+      #}
       <p class="mini sec" style="margin-top:14px">
-        Datos municipales simulados para demostración del prototipo
-        (capa oro: INS + IDEAM + reportes ciudadanos).
+        {% if riesgo.es_demo %}
+          Riesgo y casos de un archivo de demostración: el modelo todavía no
+          entregó predicciones.
+        {% else %}
+          Riesgo y casos esperados del modelo {{ riesgo.version_modelo }} sobre
+          la capa oro (casos INS + clima IDEAM).
+        {% endif %}
+        Los reportes ciudadanos son de esta app y no alimentan el modelo.
         {% if seleccionado.confianza %}Confianza del modelo: {{ seleccionado.confianza }}.{% endif %}
       </p>
     {% endif %}
