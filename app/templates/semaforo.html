@@ -5,51 +5,102 @@
 
 {% if riesgo.es_demo %}
 <p class="banner-alerta" role="alert">
-  <strong>Datos de demostracion.</strong>
-  {{ riesgo.aviso_carga }}
+  <strong>Datos de demostracion.</strong> {{ riesgo.aviso_carga }}
   Ninguna cifra de esta pantalla es real.
 </p>
 {% endif %}
 
+{# La semana del JSON es la ULTIMA OBSERVADA, no la del pronostico. Decir solo
+   "semana 53" se lee como si el pronostico fuera para esa semana. #}
+<dl class="ficha">
+  <dt>Ultima semana con datos</dt>
+  <dd>{{ riesgo.texto_observado }}</dd>
+  <dt>El pronostico es para</dt>
+  <dd>{{ riesgo.texto_pronostico }}</dd>
+  <dt>Modelo</dt>
+  <dd><code>{{ riesgo.version_modelo }}</code></dd>
+</dl>
+
+{% if riesgo.esta_viejo %}
+<p class="banner-alerta" role="alert">
+  Las predicciones se generaron hace mas de una semana
+  ({{ (riesgo.edad_horas / 24)|round(0)|int }} dias). El pronostico cubre
+  {{ riesgo.texto_pronostico }}, que puede no ser el periodo actual.
+</p>
+{% endif %}
+
+<form method="get" action="/semaforo" class="buscador" role="search">
+  <label for="q">Busca tu municipio</label>
+  <input id="q" name="q" type="search" value="{{ busqueda }}"
+         placeholder="Nombre o codigo DANE" autocomplete="off">
+  <input type="hidden" name="nivel" value="{{ nivel }}">
+  <button type="submit" class="boton-principal">Buscar</button>
+</form>
+
+<nav class="filtros" aria-label="Filtrar por nivel">
+  {% set opciones = [("", "Requieren atencion"), ("alto", "Alto"), ("medio", "Medio"),
+                     ("bajo", "Bajo"), ("sin_datos", "Sin datos"), ("todos", "Todos")] %}
+  {% for valor, etiqueta in opciones %}
+    <a href="/semaforo?nivel={{ valor }}{% if busqueda %}&q={{ busqueda }}{% endif %}"
+       class="filtro {% if nivel == valor %}filtro-activo{% endif %}"
+       {% if nivel == valor %}aria-current="true"{% endif %}>
+      {{ etiqueta }}
+      {% if valor in ["alto", "medio", "bajo", "sin_datos"] %}
+        ({{ riesgo.contar(valor) }})
+      {% endif %}
+    </a>
+  {% endfor %}
+</nav>
+
 <p class="meta">
-  Horizonte: proximas {{ riesgo.horizonte_semanas or "?" }} semanas.
-  Semana epidemiologica {{ riesgo.semana_epi or "?" }} de {{ riesgo.anio or "?" }}.
-  Modelo <code>{{ riesgo.version_modelo }}</code>.
-  {% if riesgo.edad_horas is not none %}
-    Actualizado hace {{ riesgo.edad_horas|round(0)|int }} h.
+  Mostrando {{ visibles|length }} de {{ total }} municipios.
+  {% if not nivel and not busqueda %}
+    Por defecto no se listan los de riesgo bajo.
+  {% endif %}
+  {% if riesgo.municipios_ausentes %}
+    {{ riesgo.municipios_ausentes }} municipios de DIVIPOLA no tienen cobertura
+    en el modelo y aparecen como "sin datos".
   {% endif %}
 </p>
 
+{% if not visibles %}
+<p class="pendiente">Ningun municipio coincide con la busqueda.</p>
+{% endif %}
+
 <ul class="lista-municipios">
-  {% for m in riesgo.municipios %}
+  {% for m in visibles %}
   <li class="municipio nivel-{{ m.nivel }}">
     <span class="etiqueta-nivel">
-      {# El nivel se dice con texto, no solo con color: daltonismo y lectores de
-         pantalla. Tampoco se recalcula en la app: lo define Persona 5. #}
+      {# Texto ademas de color: daltonismo y lectores de pantalla. El nivel lo
+         define Persona 5; la app no lo recalcula desde prob_brote. #}
       {% if m.nivel == "alto" %}Riesgo alto
       {% elif m.nivel == "medio" %}Riesgo medio
       {% elif m.nivel == "bajo" %}Riesgo bajo
       {% else %}Sin datos
       {% endif %}
     </span>
-    <h2>{{ m.nombre }}</h2>
+    <h2>{{ m.nombre_visible }}</h2>
     <p class="meta">DANE {{ m.cod_dane }}</p>
 
     {% if m.datos_suficientes %}
-      <p>
-        {% if m.casos_esperados is not none %}
+      <p>Probabilidad de brote: <strong>{{ m.prob_texto }}</strong></p>
+      {% if m.casos_esperados is not none %}
+        <p>
           Casos esperados: <strong>{{ m.casos_esperados }}</strong>
           {% if m.intervalo_casos %}
             (entre {{ m.intervalo_casos[0] }} y {{ m.intervalo_casos[1] }})
           {% endif %}
-        {% endif %}
-      </p>
+        </p>
+      {% endif %}
       {% if m.casos_ultima_semana is not none %}
         <p class="meta">Ultima semana observada: {{ m.casos_ultima_semana }} casos.</p>
       {% endif %}
       {% if m.confianza %}
         <p class="meta">Confianza del modelo: {{ m.confianza }}.</p>
       {% endif %}
+    {% elif m.ausente_del_modelo %}
+      <p>Este municipio no tiene cobertura en los datos del modelo.</p>
+      <p class="meta">Sin datos no es lo mismo que riesgo bajo.</p>
     {% else %}
       <p>No hay suficiente historia para estimar riesgo en este municipio.</p>
       <p class="meta">Sin datos no es lo mismo que riesgo bajo.</p>

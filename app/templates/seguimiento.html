@@ -10,7 +10,7 @@
 <form method="post" action="/seguimiento" class="formulario">
 
   <fieldset class="etapa-critica">
-    <legend>1. Senales de alarma</legend>
+    <legend>{{ titulos.alarma }}</legend>
     {% for campo in campos_alarma %}
       <div class="pregunta">
         <p class="enunciado" id="sg-{{ campo }}">{{ etiquetas_alarma[campo] }}</p>
@@ -25,20 +25,20 @@
   <fieldset>
     <legend>2. Fiebre</legend>
     <div class="pregunta">
-      <p class="enunciado" id="sg-fh">Tienes fiebre hoy</p>
+      <p class="enunciado" id="sg-fh">{{ preguntas.fiebre_hoy }}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="sg-fh">
         <label class="opcion"><input type="radio" name="fiebre_hoy" value="si" required> Si</label>
         <label class="opcion"><input type="radio" name="fiebre_hoy" value="no"> No</label>
       </div>
     </div>
     <div class="pregunta">
-      <p class="enunciado" id="sg-fa">Tuviste fiebre ayer</p>
+      <p class="enunciado" id="sg-fa">{{ preguntas.fiebre_ayer }}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="sg-fa">
         <label class="opcion"><input type="radio" name="fiebre_ayer" value="si" required> Si</label>
         <label class="opcion"><input type="radio" name="fiebre_ayer" value="no"> No</label>
       </div>
     </div>
-    <label for="dias_sin">Dias seguidos sin fiebre</label>
+    <label for="dias_sin">{{ preguntas.dias_sin_fiebre }}</label>
     <input id="dias_sin" name="dias_sin_fiebre" type="number" min="0" max="14"
            value="0" inputmode="numeric">
     <label for="dia">Dia de enfermedad (1 a 14)</label>
@@ -48,7 +48,7 @@
   <fieldset>
     <legend>3. Como te sientes</legend>
     <div class="pregunta">
-      <p class="enunciado" id="sg-ev">Comparado con ayer</p>
+      <p class="enunciado" id="sg-ev">{{ preguntas.evolucion }}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="sg-ev">
         {% for e in evoluciones %}
           <label class="opcion">
@@ -61,18 +61,18 @@
 
   <fieldset>
     <legend>4. Sobre ti</legend>
-    <label for="rango_edad">Edad</label>
+    <label for="rango_edad">{{ preguntas.rango_edad }}</label>
     <select id="rango_edad" name="rango_edad" required>
       <option value="">Seleccione</option>
       {% for r in rangos_edad %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
     </select>
-    <label for="cod_dane">Municipio</label>
+    <label for="cod_dane">{{ preguntas.cod_dane_municipio }}</label>
     <select id="cod_dane" name="cod_dane_municipio">
       <option value="">Prefiero no decirlo</option>
       {% for m in municipios %}<option value="{{ m.cod_dane }}">{{ m.nombre }}</option>{% endfor %}
     </select>
     <div class="pregunta">
-      <p class="enunciado" id="sg-emb">Estas embarazada</p>
+      <p class="enunciado" id="sg-emb">{{ preguntas.embarazo }}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="sg-emb">
         <label class="opcion"><input type="radio" name="embarazo" value="si"> Si</label>
         <label class="opcion"><input type="radio" name="embarazo" value="no"> No</label>

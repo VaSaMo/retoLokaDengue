@@ -19,6 +19,16 @@ Sin estas dos cosas, un formulario a medio llenar produce "manejo en casa".
 
 from __future__ import annotations
 
+from reglas.textos_formulario import (
+    ALARMA_INVERTIDA,
+    AYUDAS,
+    ETIQUETAS_ALARMA,
+    ETIQUETAS_CONTEXTO,
+    ETIQUETAS_RIESGO,
+    ETIQUETAS_SINTOMAS,
+    PREGUNTAS_SUELTAS,
+    TITULOS_ETAPAS,
+)
 from reglas.recomendacion_dengue import (
     AVISO,
     SIGNOS_DE_ALARMA_TEXTO,
@@ -57,39 +67,6 @@ CAMPOS_SINTOMAS = (
 
 CAMPOS_CONTEXTO = ("viajo_zona_dengue_14d", "conviviente_con_sintomas")
 
-ETIQUETAS_ALARMA = {
-    "sa_dolor_abdominal_intenso": "Dolor de barriga fuerte que no se quita",
-    "sa_vomito_persistente": "Vomito repetido, o no logras retener liquidos",
-    "sa_sangrado_mucosas": "Sangrado: encias, nariz, vomito con sangre, heces negras, orina con sangre, o sangrado vaginal fuera de lo normal",
-    "sa_letargo_irritabilidad": "Mucho sueno, dificultad para despertar, o irritabilidad",
-    "sg_dificultad_respirar": "Dificultad para respirar",
-    "sg_piel_fria_palida": "Piel fria, palida o sudorosa",
-    "sa_mareo_al_ponerse_de_pie": "Mareo fuerte o desmayo al ponerte de pie",
-    "orino_ultimas_6h": "Has orinado en las ultimas 6 horas",
-}
-
-# Preguntas donde la respuesta tranquilizadora es "si" (las demas: "no").
-ALARMA_INVERTIDA = frozenset({"orino_ultimas_6h"})
-
-ETIQUETAS_SINTOMAS = {
-    "sx_cefalea": "Dolor de cabeza",
-    "sx_dolor_retroocular": "Dolor detras de los ojos",
-    "sx_mialgia": "Dolor muscular",
-    "sx_artralgia": "Dolor de articulaciones",
-    "sx_exantema": "Manchas rojas en la piel",
-    "sx_petequias": "Puntitos rojos en la piel",
-    "sx_nauseas_vomito": "Nauseas o vomito",
-}
-
-ETIQUETAS_RIESGO = {
-    "condicion_riesgo": "Tienes una enfermedad cronica (diabetes, hipertension, renal, hepatica, cardiaca, autoinmune), cancer, o tomas anticoagulantes",
-    "riesgo_social": "Vives solo, lejos de un centro de salud, o sin transporte disponible",
-}
-
-ETIQUETAS_CONTEXTO = {
-    "viajo_zona_dengue_14d": "Viajaste a una zona con dengue en los ultimos 14 dias",
-    "conviviente_con_sintomas": "Alguien de tu casa tiene sintomas parecidos",
-}
 
 
 class DatosIncompletos(Exception):
@@ -226,6 +203,7 @@ def evaluar_formulario(formulario, tipo_reporte: str = "inicial") -> Resultado:
 __all__ = [
     "ALARMA_INVERTIDA",
     "AVISO",
+    "AYUDAS",
     "CAMPOS_ALARMA",
     "CAMPOS_CONTEXTO",
     "CAMPOS_SINTOMAS",
@@ -234,7 +212,9 @@ __all__ = [
     "ETIQUETAS_RIESGO",
     "ETIQUETAS_SINTOMAS",
     "EVOLUCIONES",
+    "PREGUNTAS_SUELTAS",
     "RANGOS_EDAD",
+    "TITULOS_ETAPAS",
     "VERSION_REGLAS",
     "DatosIncompletos",
     "Respuestas",

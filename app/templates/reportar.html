@@ -2,15 +2,12 @@
 {% block titulo %}Reportar sintomas - Alerta Dengue{% endblock %}
 {% block contenido %}
 <h1>Reportar sintomas</h1>
-<p class="meta">
-  Las primeras preguntas son las de seguridad. Hay que responderlas todas:
-  una pregunta sin responder no se interpreta como "no".
-</p>
+<p class="meta">{{ ayudas.alarma }}</p>
 
 <form method="post" action="/reportar" class="formulario">
 
   <fieldset class="etapa-critica">
-    <legend>1. Senales de alarma</legend>
+    <legend>{{ titulos.alarma }}</legend>
     {% for campo in campos_alarma %}
       <div class="pregunta">
         <p class="enunciado" id="lbl-{{ campo }}">{{ etiquetas_alarma[campo] }}</p>
@@ -27,47 +24,45 @@
   </fieldset>
 
   <fieldset>
-    <legend>2. Fiebre y tiempo</legend>
+    <legend>{{ titulos.fiebre }}</legend>
 
     <div class="pregunta">
-      <p class="enunciado" id="lbl-fiebre">Tienes fiebre hoy</p>
+      <p class="enunciado" id="lbl-fiebre">{{ preguntas.fiebre_hoy }}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="lbl-fiebre">
         <label class="opcion"><input type="radio" name="fiebre_hoy" value="si" required> Si</label>
         <label class="opcion"><input type="radio" name="fiebre_hoy" value="no"> No</label>
       </div>
     </div>
 
-    <label for="dia">Cuantos dias llevas con fiebre (1 a 14)</label>
+    <label for="dia">{{ preguntas.dia_enfermedad }}</label>
     <input id="dia" name="dia_enfermedad" type="number" min="1" max="14" inputmode="numeric">
 
     <label class="casilla">
       <input type="checkbox" name="sin_fiebre_nunca" value="si">
-      No he tenido fiebre en ningun momento
+      {{ preguntas.sin_fiebre_nunca }}
     </label>
-    <p class="meta">
-      Si no has tenido fiebre, marca la casilla y deja el numero vacio.
-    </p>
+    <p class="meta">{{ ayudas.sin_fiebre_nunca }}</p>
   </fieldset>
 
   <fieldset>
-    <legend>3. Sobre ti</legend>
+    <legend>{{ titulos.perfil }}</legend>
 
-    <label for="rango_edad">Edad</label>
+    <label for="rango_edad">{{ preguntas.rango_edad }}</label>
     <select id="rango_edad" name="rango_edad" required>
       <option value="">Seleccione</option>
       {% for r in rangos_edad %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
     </select>
-    <p class="meta">En rangos, no edad exacta.</p>
+    <p class="meta">{{ ayudas.rango_edad }}</p>
 
-    <label for="cod_dane">Municipio</label>
+    <label for="cod_dane">{{ preguntas.cod_dane_municipio }}</label>
     <select id="cod_dane" name="cod_dane_municipio">
       <option value="">Prefiero no decirlo</option>
       {% for m in municipios %}<option value="{{ m.cod_dane }}">{{ m.nombre }}</option>{% endfor %}
     </select>
-    <p class="meta">Solo municipio. No pedimos barrio ni direccion.</p>
+    <p class="meta">{{ ayudas.cod_dane_municipio }}</p>
 
     <div class="pregunta">
-      <p class="enunciado" id="lbl-emb">Estas embarazada</p>
+      <p class="enunciado" id="lbl-emb">{{ preguntas.embarazo }}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="lbl-emb">
         <label class="opcion"><input type="radio" name="embarazo" value="si"> Si</label>
         <label class="opcion"><input type="radio" name="embarazo" value="no"> No</label>
@@ -83,7 +78,7 @@
   </fieldset>
 
   <fieldset>
-    <legend>4. Otros sintomas <span class="meta">(opcional)</span></legend>
+    <legend>{{ titulos.sintomas }} <span class="meta">({{ ayudas.sintomas }})</span></legend>
     {% for campo in campos_sintomas %}
       <label class="casilla">
         <input type="checkbox" name="sintomas" value="{{ campo }}">

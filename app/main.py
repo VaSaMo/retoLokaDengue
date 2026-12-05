@@ -22,9 +22,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from datos.reportes import ReporteInvalido, guardar_reporte, senales_de_respuestas
-from datos.riesgo import cargar_riesgo
+from datos.riesgo import cargar_riesgo, filtrar
 from reglas.adaptador import (
     ALARMA_INVERTIDA,
+    AYUDAS,
     SIGNOS_DE_ALARMA_TEXTO,
     CAMPOS_ALARMA,
     CAMPOS_CONTEXTO,
@@ -34,7 +35,9 @@ from reglas.adaptador import (
     ETIQUETAS_RIESGO,
     ETIQUETAS_SINTOMAS,
     EVOLUCIONES,
+    PREGUNTAS_SUELTAS,
     RANGOS_EDAD,
+    TITULOS_ETAPAS,
     VERSION_REGLAS,
     DatosIncompletos,
     construir_respuestas,
@@ -72,6 +75,10 @@ def _contexto_formulario(request: Request) -> dict:
         etiquetas_contexto=ETIQUETAS_CONTEXTO,
         rangos_edad=RANGOS_EDAD,
         evoluciones=EVOLUCIONES,
+        # Textos del Equipo B: editan textos_formulario.py y la UI cambia sola.
+        titulos=TITULOS_ETAPAS,
+        preguntas=PREGUNTAS_SUELTAS,
+        ayudas=AYUDAS,
         municipios=cargar_riesgo().municipios,
     )
     return ctx
@@ -93,8 +100,19 @@ def info(request: Request):
 
 @app.get("/semaforo", response_class=HTMLResponse)
 def semaforo(request: Request):
+    riesgo = cargar_riesgo()
+    nivel = request.query_params.get("nivel", "")
+    busqueda = request.query_params.get("q", "")
     ctx = _contexto_base(request)
-    ctx["riesgo"] = cargar_riesgo()
+    ctx.update(
+        riesgo=riesgo,
+        # Con 1.100 municipios, mandar la lista completa al celular en cada
+        # carga es varios MB. Por defecto se muestra lo que exige accion.
+        visibles=filtrar(riesgo.municipios, nivel, busqueda),
+        nivel=nivel,
+        busqueda=busqueda,
+        total=len(riesgo.municipios),
+    )
     return plantillas.TemplateResponse(request, "semaforo.html", ctx)
 
 

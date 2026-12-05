@@ -301,3 +301,57 @@ select, input[type="number"] {
 
 .fases dt { font-weight: 700; margin-top: 0.7rem; }
 .fases dd { margin: 0.2rem 0 0 0; }
+
+/* --- Semaforo: ficha, buscador y filtros --- */
+
+.ficha {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--fondo-suave);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+}
+
+.ficha dt { color: var(--tinta-suave); }
+.ficha dd { margin: 0; font-weight: 600; }
+
+.buscador { margin-bottom: 0.8rem; }
+.buscador input[type="search"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.filtro {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.filtro-activo {
+  background: var(--tinta);
+  color: #ffffff;
+  border-color: var(--tinta);
+  font-weight: 700;
+}

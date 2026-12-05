@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from datos import reportes
+from datos import riesgo as mod_riesgo
 from main import app
 from reglas.adaptador import CAMPOS_ALARMA
 
@@ -92,13 +93,20 @@ def test_aviso_orienta_en_todas_las_pantallas(cliente_con_consentimiento):
         assert "orienta, no diagnostica" in cliente_con_consentimiento.get(ruta).text
 
 
-def test_semaforo_marca_datos_de_demostracion(cliente):
+def test_semaforo_cae_al_stub_y_lo_dice(cliente, tmp_path, monkeypatch):
+    """Sin predicciones del modelo, la app no se cae: avisa que son de demo.
+
+    Se fuerza la ausencia del archivo en vez de depender de si existe en el
+    disco: una prueba que pasa o falla segun que ramas hayas mezclado no sirve.
+    """
+    monkeypatch.setattr(mod_riesgo, "RUTA_REAL", tmp_path / "no_existe.json")
     texto = cliente.get("/semaforo").text
     assert "Datos de demostracion" in texto
 
 
-def test_municipio_sin_datos_no_se_pinta_como_bajo(cliente):
-    """Bello viene con prob_brote 0.91 y datos_suficientes false."""
-    texto = cliente.get("/semaforo").text
+def test_stub_con_datos_insuficientes_no_se_pinta_como_bajo(cliente, tmp_path, monkeypatch):
+    """Bello viene en el stub con prob_brote 0.91 y datos_suficientes false."""
+    monkeypatch.setattr(mod_riesgo, "RUTA_REAL", tmp_path / "no_existe.json")
+    texto = cliente.get("/semaforo?nivel=sin_datos").text
     assert "nivel-sin_datos" in texto
-    assert "0.91" not in texto
+    assert "91%" not in texto
