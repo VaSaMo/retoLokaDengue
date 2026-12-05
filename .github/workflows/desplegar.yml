@@ -1,9 +1,13 @@
 name: Desplegar en Vercel
 
-# Preview en cada PR, produccion al entrar a main.
+# Preview en cada PR, produccion al entrar a dev.
 #
-# SUPUESTO QUE HAY QUE CONFIRMAR: produccion sale de `main`, y `dev` genera
-# preview. Si el equipo decide que produccion salga de `dev`, es cambiar las
+# Produccion sale de `dev`, que es el tronco real del proyecto: `main` tiene dos
+# commits ("first commit") y solo README y .gitignore, mientras `dev` lleva los
+# 55 commits con la app, el modelo y el lakehouse. Apuntar produccion a `main`
+# significaba no desplegar nunca.
+#
+# Si el equipo decide mas adelante usar `main` como rama de produccion, son las
 # dos lineas marcadas RAMA-DE-PRODUCCION.
 #
 # El job no corre si faltan los secretos, en vez de fallar en rojo en cada PR
@@ -13,7 +17,7 @@ name: Desplegar en Vercel
 
 on:
   push:
-    branches: [main]          # RAMA-DE-PRODUCCION
+    branches: [dev]           # RAMA-DE-PRODUCCION
   pull_request:
   workflow_dispatch:
 
@@ -49,13 +53,13 @@ jobs:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       # RAMA-DE-PRODUCCION
-      ES_PRODUCCION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      ES_PRODUCCION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' }}
     steps:
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Instalar Vercel CLI
         run: npm install --global vercel@latest
