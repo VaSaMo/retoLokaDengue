@@ -77,9 +77,11 @@ Si alguien las cambia para devolver filas, se rompe la promesa de privacidad.
 
 ### 3. ~~Crear el proyecto de Vercel~~ — HECHO
 
-**La app esta en vivo:**
+**La app esta en vivo:** <https://anticipad.vercel.app>
 
-<https://anticipad-i892so6mn-mariana-agudelo-salazars-projects.vercel.app>
+Esa es la URL corta de produccion, la que se le pasa al jurado. Cada despliegue
+genera ademas una URL larga con hash (`anticipad-<hash>-...vercel.app`) que
+apunta a esa version concreta y sirve para revisar antes de promover.
 
 | | |
 |---|---|
@@ -129,6 +131,13 @@ vercel deploy --yes
 ```
 
 Sin `--prebuilt`: asi construye Vercel y no la maquina local.
+
+Eso publica un **preview**. Para que el cambio llegue a <https://anticipad.vercel.app>
+hay que promoverlo:
+
+```powershell
+vercel deploy --prod --yes
+```
 
 ### 4. Cargar los secretos en GitHub (lo tiene que hacer un owner de VaSaMo)
 
