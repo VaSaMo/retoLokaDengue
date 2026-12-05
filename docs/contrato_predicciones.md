@@ -21,11 +21,14 @@ tiempo real con un modelo pesado. No es el caso.
 ## Nivel individual: no consume modelo
 
 La pantalla de sintomas va por **reglas clinicas OMS/OPS** (ver `docs/contrato_app.md`
-y `app/reglas/reglas.yaml`), propiedad del Equipo B.
+y `app/reglas/recomendacion_dengue.py`), propiedad del Equipo B.
 
 No se publica una probabilidad individual entrenada con datos sinteticos.
-Si mas adelante hay datos reales etiquetados, entra como **contexto adicional**
-y nunca sobrescribe una regla de alarma.
+
+El modulo del Equipo B ya tiene el gancho listo: `Respuestas.prob_dengue_modelo`
+(0 a 1, opcional). Si Persona 5 llega a entrenarlo con datos reales, ese valor
+**solo cambia el texto informativo**, nunca la recomendacion. El umbral de
+0.5 que esta hoy en `_texto_modelo` es de ejemplo y hay que acordarlo.
 
 ## Artefacto 1: `data/predicciones/territoriales.json`
 

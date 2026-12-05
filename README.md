@@ -10,8 +10,8 @@ por municipio) e individual (orientacion segun sintomas).
 | Pieza | Responsable | Estado |
 |---|---|---|
 | App web | Persona 4 | esqueleto funcional, corre sin red |
-| Reglas clinicas (`app/reglas/reglas.yaml`) | Equipo B / Persona 3 | **vacio, sin fuentes citadas** |
-| Textos educativos y consentimiento | Equipo B / Persona 3 | pendiente |
+| Reglas clinicas (`app/reglas/recomendacion_dengue.py`) | Equipo B / Persona 3 | entregadas, con fuentes citadas. Pendiente revision por personal de salud |
+| Texto de consentimiento | Equipo B / Persona 3 | pendiente |
 | Lakehouse (`lakehouse/`) | Equipo A | pendiente |
 | Modelo territorial | Persona 5 | pendiente. La app consume un stub |
 
@@ -25,14 +25,9 @@ python -m venv .venv
 
 Abrir http://127.0.0.1:8000
 
-Mientras las reglas clinicas no tengan fuente citada, **toda** consulta devuelve
-"acuda a urgencias". Para ver las otras salidas durante el desarrollo:
-
-```powershell
-$env:PERMITIR_REGLAS_SIN_VALIDAR = "1"
-```
-
-En ese modo la app muestra un banner de advertencia que no se puede ocultar.
+Las reglas clinicas vienen del Equipo B con fuentes citadas, pero su propio
+archivo pide revision profesional antes de uso real: la app muestra un banner
+de prototipo que no se oculta.
 
 ## Pruebas
 
@@ -40,26 +35,30 @@ En ese modo la app muestra un banner de advertencia que no se puede ocultar.
 .venv\Scripts\python.exe -m pytest
 ```
 
-Gate clinico (falla a proposito hasta que el Equipo B cite fuentes):
+68 pruebas. Las que mas importan:
 
-```powershell
-.venv\Scripts\python.exe -m pytest app/reglas/test_gate_clinico.py -m gate_clinico
-```
+- `app/reglas/test_adaptador.py` - una respuesta de alarma sin contestar nunca
+  puede terminar en "manejo en casa", y los 7 ejemplos del Equipo B quedan
+  clavados como regresion.
+- `app/datos/test_reportes.py` - los campos personales rechazan el reporte.
+- `app/test_rutas.py` - el aviso "orienta, no diagnostica" esta en todas las
+  pantallas; un municipio sin datos no se pinta como riesgo bajo.
 
 ## Estructura
 
 ```
 app/
-  main.py                 rutas FastAPI
+  main.py                      rutas FastAPI
+  test_rutas.py                extremo a extremo
   reglas/
-    motor.py              evalua reglas. Sin eval(), operadores cerrados
-    reglas.yaml           PROPIEDAD DEL EQUIPO B
-    test_motor.py         comportamiento del motor
-    test_gate_clinico.py  gate de fuentes citadas
+    recomendacion_dengue.py    PROPIEDAD DEL EQUIPO B: reglas y textos
+    adaptador.py               formulario -> reglas, con fail-safe
+    test_adaptador.py
   datos/
-    riesgo.py             lee predicciones; cae al stub si no existen
-    reportes.py           escribe reportes anonimizados a SQLite
-  templates/              mobile first
+    riesgo.py                  lee predicciones; cae al stub si no existen
+    reportes.py                escribe reportes anonimizados a SQLite
+    test_reportes.py
+  templates/                   mobile first
   static/estilos.css
 data/
   stub/territoriales.json        datos sinteticos de demo (commiteado)
@@ -75,12 +74,13 @@ docs/
    Asi no se bloquea si el lakehouse o el modelo se atrasan.
 2. **Archivos, no API, entre equipos.** Un segundo servicio HTTP mete CORS, dos
    deploys y un 502 en vivo. Ver `docs/contrato_predicciones.md`.
-3. **El nivel individual no usa modelo.** Reglas OMS/OPS. No se publican
-   probabilidades entrenadas con datos sinteticos.
+3. **El nivel individual no usa modelo.** Reglas de Minsalud/OPS del Equipo B.
+   `prob_dengue_modelo` es opcional y solo cambia texto, nunca la recomendacion.
 4. **Fail-safe.** Dato faltante o regla sin validar -> urgencias. Desconocido
    no es seguro.
-5. **Las reglas son datos, no codigo.** El Equipo B cambia umbrales sin tocar
-   Python, y cada regla exige su fuente citada.
+5. **Las reglas viven en un solo archivo, del Equipo B.** La app no duplica ni
+   reinterpreta logica clinica: la llama a traves del adaptador. Un segundo
+   lugar donde decidir urgencias seria la peor clase de bug.
 6. **`datos_suficientes: false` se pinta gris, nunca verde.** Ausencia de datos
    no es riesgo bajo.
 7. **La app corre sin red**, desde `data/stub/`. La demo no depende de ningun portal.
@@ -89,8 +89,8 @@ docs/
 
 ## Pendientes que bloquean a otros
 
-- Equipo B: llenar `reglas.yaml` con fuentes citadas, y los textos de `/info`,
-  `/consentimiento` y `/seguimiento`.
+- Equipo B: `docs/campos_clinicos_app.md` (las reglas lo referencian y no esta
+  en el repo), texto de consentimiento, y revision por personal de salud.
 - Persona 5: confirmar `docs/contrato_predicciones.md` y escribir
   `docs/definicion_brote.md` (sin definicion de brote no hay target que entrenar).
 - Equipo A: tabla oro con la llave `(cod_dane_municipio, anio, semana_epi)`

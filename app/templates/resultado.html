@@ -1,34 +1,40 @@
 {% extends "base.html" %}
-{% block titulo %}Orientacion - Alerta Dengue{% endblock %}
+{% block titulo %}{{ resultado.titulo }} - Alerta Dengue{% endblock %}
 {% block contenido %}
 
-<div class="resultado salida-{{ resultado.salida|lower }}" role="status">
-  <h1>
-    {% if resultado.salida == "URGENCIAS" %}Acuda a urgencias
-    {% elif resultado.salida == "VIGILANCIA" %}Vigile sus sintomas
-    {% else %}Manejo en casa
-    {% endif %}
-  </h1>
+<div class="resultado salida-{{ resultado.recomendacion }}" role="status">
+  <h1>{{ resultado.titulo }}</h1>
 </div>
 
-{% if resultado.motivos %}
-<h2>Por que</h2>
-<ul>
-  {% for m in resultado.motivos %}<li>{{ m }}</li>{% endfor %}
-</ul>
-{% endif %}
+{# Los textos los redacta el Equipo B en recomendacion_dengue.py. La app no
+   escribe contenido clinico propio: solo lo presenta. #}
+<div class="mensaje">
+  {% for parrafo in resultado.mensaje %}
+    {% if parrafo.startswith("- ") %}
+      <ul class="motivos"><li>{{ parrafo[2:] }}</li></ul>
+    {% else %}
+      <p>{{ parrafo }}</p>
+    {% endif %}
+  {% endfor %}
+</div>
 
-{% if resultado.campos_faltantes %}
-<p class="meta">
-  Datos no suministrados: {{ resultado.campos_faltantes|join(", ") }}.
+{% if resultado.terminar_seguimiento %}
+<p class="banner-ok" role="note">Seguimiento diario terminado.</p>
+{% else %}
+<p>
+  <a href="/seguimiento" class="boton-principal">
+    {% if tipo_reporte == "seguimiento" %}Enviar otro seguimiento
+    {% else %}Activar seguimiento diario{% endif %}
+  </a>
 </p>
 {% endif %}
 
 {% if municipio and municipio.datos_suficientes %}
-<h2>Contexto de su municipio</h2>
+<h2>Contexto de tu municipio</h2>
 <p>
-  {{ municipio.nombre }} esta en riesgo
-  {% if municipio.nivel == "sin_datos" %}no estimado{% else %}{{ municipio.nivel }}{% endif %}
+  {{ municipio.nombre }}:
+  {% if municipio.nivel == "sin_datos" %}riesgo no estimado
+  {% else %}riesgo {{ municipio.nivel }}{% endif %}
   para las proximas semanas.
 </p>
 <p class="meta">
@@ -38,18 +44,16 @@
 {% endif %}
 
 {% if error_guardado %}
-<p class="banner-alerta" role="alert">
-  El reporte no se guardo: {{ error_guardado }}
-</p>
+<p class="banner-alerta" role="alert">El reporte no se guardo: {{ error_guardado }}</p>
 {% endif %}
 
-<h2>Trazabilidad</h2>
-<ul class="meta">
-  <li>Version de reglas: <code>{{ resultado.version_reglas }}</code></li>
-  <li>Reglas disparadas: {{ resultado.reglas_disparadas|join(", ") or "ninguna" }}</li>
-  <li>Reglas validadas: {{ "si" if resultado.reglas_validadas else "no" }}</li>
-</ul>
-
-<p><a href="/seguimiento" class="boton-principal">Activar seguimiento diario</a></p>
-<p><a href="/reportar">Hacer otro reporte</a></p>
+<details class="trazabilidad">
+  <summary>Trazabilidad</summary>
+  <ul class="meta">
+    <li>Recomendacion: <code>{{ resultado.recomendacion }}</code></li>
+    <li>Fase: <code>{{ resultado.fase or "no aplica" }}</code></li>
+    <li>Version de reglas: <code>{{ resultado.version_reglas }}</code></li>
+    <li>Motivos: {{ resultado.motivos|join(", ") or "ninguno" }}</li>
+  </ul>
+</details>
 {% endblock %}

@@ -2,62 +2,99 @@
 {% block titulo %}Reportar sintomas - Alerta Dengue{% endblock %}
 {% block contenido %}
 <h1>Reportar sintomas</h1>
+<p class="meta">
+  Las primeras preguntas son las de seguridad. Hay que responderlas todas:
+  una pregunta sin responder no se interpreta como "no".
+</p>
 
 <form method="post" action="/reportar" class="formulario">
 
+  <fieldset class="etapa-critica">
+    <legend>1. Senales de alarma</legend>
+    {% for campo in campos_alarma %}
+      <div class="pregunta">
+        <p class="enunciado" id="lbl-{{ campo }}">{{ etiquetas_alarma[campo] }}</p>
+        <div class="opciones" role="radiogroup" aria-labelledby="lbl-{{ campo }}">
+          <label class="opcion">
+            <input type="radio" name="{{ campo }}" value="si" required> Si
+          </label>
+          <label class="opcion">
+            <input type="radio" name="{{ campo }}" value="no"> No
+          </label>
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+
   <fieldset>
-    <legend>Su municipio</legend>
-    <label for="cod_dane">Municipio</label>
-    <select id="cod_dane" name="cod_dane_municipio" required>
-      <option value="">Seleccione</option>
-      {% for m in municipios %}
-        <option value="{{ m.cod_dane }}">{{ m.nombre }}</option>
-      {% endfor %}
-    </select>
+    <legend>2. Fiebre y tiempo</legend>
+
+    <div class="pregunta">
+      <p class="enunciado" id="lbl-fiebre">Tienes fiebre hoy</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="lbl-fiebre">
+        <label class="opcion"><input type="radio" name="fiebre_hoy" value="si" required> Si</label>
+        <label class="opcion"><input type="radio" name="fiebre_hoy" value="no"> No</label>
+      </div>
+    </div>
+
+    <label for="dia">Cuantos dias llevas con fiebre (1 a 14)</label>
+    <input id="dia" name="dia_enfermedad" type="number" min="1" max="14" inputmode="numeric">
+
+    <label class="casilla">
+      <input type="checkbox" name="sin_fiebre_nunca" value="si">
+      No he tenido fiebre en ningun momento
+    </label>
     <p class="meta">
-      Solo municipio. No pedimos barrio ni direccion.
-      Lista provisional: viene del archivo de predicciones.
+      Si no has tenido fiebre, marca la casilla y deja el numero vacio.
     </p>
   </fieldset>
 
   <fieldset>
-    <legend>Edad</legend>
-    <label for="rango_edad">Rango de edad</label>
+    <legend>3. Sobre ti</legend>
+
+    <label for="rango_edad">Edad</label>
     <select id="rango_edad" name="rango_edad" required>
       <option value="">Seleccione</option>
-      {% for r in rangos_edad %}
-        <option value="{{ r }}">{{ r }} anios</option>
-      {% endfor %}
+      {% for r in rangos_edad %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
     </select>
-    <p class="meta">En bandas, no edad exacta.</p>
+    <p class="meta">En rangos, no edad exacta.</p>
+
+    <label for="cod_dane">Municipio</label>
+    <select id="cod_dane" name="cod_dane_municipio">
+      <option value="">Prefiero no decirlo</option>
+      {% for m in municipios %}<option value="{{ m.cod_dane }}">{{ m.nombre }}</option>{% endfor %}
+    </select>
+    <p class="meta">Solo municipio. No pedimos barrio ni direccion.</p>
+
+    <div class="pregunta">
+      <p class="enunciado" id="lbl-emb">Estas embarazada</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="lbl-emb">
+        <label class="opcion"><input type="radio" name="embarazo" value="si"> Si</label>
+        <label class="opcion"><input type="radio" name="embarazo" value="no"> No</label>
+        <label class="opcion"><input type="radio" name="embarazo" value="" checked> No aplica</label>
+      </div>
+    </div>
+
+    {% for campo, etiqueta in etiquetas_riesgo.items() %}
+      <label class="casilla">
+        <input type="checkbox" name="{{ campo }}" value="si"> {{ etiqueta }}
+      </label>
+    {% endfor %}
   </fieldset>
 
   <fieldset>
-    <legend>Dia de enfermedad</legend>
-    <label for="dia">Cuantos dias lleva con sintomas</label>
-    <input id="dia" name="dia_enfermedad" type="number" min="1" max="14"
-           inputmode="numeric" required>
-  </fieldset>
-
-  <fieldset>
-    <legend>Sintomas</legend>
-    {% if sintomas %}
-      {# Esta lista se genera desde reglas.yaml, no es una lista propia de la UI.
-         Si el Equipo B agrega un sintoma al yaml, aparece aqui sin tocar codigo:
-         el formulario y las reglas no pueden desalinearse. #}
-      {% for s in sintomas %}
-        <label class="casilla">
-          <input type="checkbox" name="sintomas" value="{{ s }}">
-          {{ s.replace("_", " ") }}
-        </label>
-      {% endfor %}
-      <p class="meta">
-        Etiquetas provisionales: son los ids tecnicos del yaml. El Equipo B
-        escribe el texto que ve el usuario.
-      </p>
-    {% else %}
-      <p class="pendiente">No hay sintomas declarados en reglas.yaml todavia.</p>
-    {% endif %}
+    <legend>4. Otros sintomas <span class="meta">(opcional)</span></legend>
+    {% for campo in campos_sintomas %}
+      <label class="casilla">
+        <input type="checkbox" name="sintomas" value="{{ campo }}">
+        {{ etiquetas_sintomas[campo] }}
+      </label>
+    {% endfor %}
+    {% for campo in campos_contexto %}
+      <label class="casilla">
+        <input type="checkbox" name="{{ campo }}" value="si"> {{ etiquetas_contexto[campo] }}
+      </label>
+    {% endfor %}
   </fieldset>
 
   <button type="submit" class="boton-principal">Ver orientacion</button>

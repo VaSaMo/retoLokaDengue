@@ -3,6 +3,10 @@
 Se anonimiza AL ESCRIBIR, no despues. Lo que no entra aqui no existe en ninguna
 parte, y por lo tanto no se puede filtrar.
 
+Los rangos de edad son los del Equipo B (`adaptador.RANGOS_EDAD`): no son bandas
+de 10 anios arbitrarias, son los cortes con sentido clinico (menor de 1 anio,
+65 y mas). Una sola definicion en todo el proyecto.
+
 Ver docs/contrato_app.md para el porque de cada campo.
 """
 
@@ -13,6 +17,8 @@ import uuid
 from datetime import date
 from pathlib import Path
 
+from reglas.adaptador import RANGOS_EDAD
+
 RAIZ = Path(__file__).resolve().parents[2]
 RUTA_DB = RAIZ / "reportes.sqlite"  # ignorado por .gitignore
 
@@ -22,23 +28,22 @@ CAMPOS_PROHIBIDOS = frozenset({
     "nombre", "apellido", "documento", "cedula", "telefono", "celular",
     "correo", "email", "direccion", "barrio", "latitud", "longitud",
     "ip", "user_agent", "observaciones", "comentario", "comentarios",
-    "texto", "texto_libre", "notas", "edad",
+    "texto", "texto_libre", "notas", "edad", "fecha_nacimiento",
 })
 
-RANGOS_EDAD = (
-    "0-9", "10-19", "20-29", "30-39", "40-49",
-    "50-59", "60-69", "70-79", "80+",
-)
+RECOMENDACIONES = ("urgencias", "vigilancia", "casa", "sin_fiebre")
 
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS reportes (
     id_reporte          TEXT PRIMARY KEY,
-    cod_dane_municipio  TEXT NOT NULL,
+    cod_dane_municipio  TEXT,
     rango_edad          TEXT NOT NULL,
-    dia_enfermedad      INTEGER NOT NULL,
-    sintomas            TEXT NOT NULL,
+    dia_enfermedad      INTEGER,
+    senales             TEXT NOT NULL,
     fecha_reporte       TEXT NOT NULL,
-    salida_entregada    TEXT NOT NULL,
+    tipo_reporte        TEXT NOT NULL,
+    recomendacion       TEXT NOT NULL,
+    fase                TEXT,
     version_reglas      TEXT NOT NULL
 );
 """
@@ -55,60 +60,97 @@ def _conectar() -> sqlite3.Connection:
 
 
 def guardar_reporte(
-    cod_dane_municipio: str,
     rango_edad: str,
-    dia_enfermedad: int,
-    sintomas: list[str],
-    salida_entregada: str,
+    senales: list[str],
+    recomendacion: str,
     version_reglas: str,
+    cod_dane_municipio: str | None = None,
+    dia_enfermedad: int | None = None,
+    tipo_reporte: str = "inicial",
+    fase: str | None = None,
     extra: dict | None = None,
 ) -> str:
     """Guarda un reporte anonimizado. Devuelve el id aleatorio."""
 
     if extra:
-        intrusos = CAMPOS_PROHIBIDOS & set(k.lower() for k in extra)
+        intrusos = CAMPOS_PROHIBIDOS & {k.lower() for k in extra}
         if intrusos:
             raise ReporteInvalido(
                 "campos personales no permitidos: " + ", ".join(sorted(intrusos))
             )
 
-    cod = str(cod_dane_municipio).zfill(5)
-    if len(cod) != 5 or not cod.isdigit():
-        raise ReporteInvalido(f"cod_dane_municipio invalido: {cod_dane_municipio!r}")
+    cod = None
+    if cod_dane_municipio:
+        cod = str(cod_dane_municipio).zfill(5)
+        if len(cod) != 5 or not cod.isdigit():
+            raise ReporteInvalido(f"cod_dane_municipio invalido: {cod_dane_municipio!r}")
 
     if rango_edad not in RANGOS_EDAD:
         raise ReporteInvalido(
-            f"rango_edad invalido: {rango_edad!r}. Se usan bandas, no edad exacta."
+            f"rango_edad invalido: {rango_edad!r}. Se usan los rangos del Equipo B, "
+            "no la edad exacta."
         )
 
-    if not isinstance(dia_enfermedad, int) or not 1 <= dia_enfermedad <= 14:
-        raise ReporteInvalido(f"dia_enfermedad fuera de 1..14: {dia_enfermedad!r}")
+    if dia_enfermedad is not None:
+        if not isinstance(dia_enfermedad, int) or not 1 <= dia_enfermedad <= 14:
+            raise ReporteInvalido(f"dia_enfermedad fuera de 1..14: {dia_enfermedad!r}")
 
-    if not isinstance(sintomas, (list, tuple)):
-        raise ReporteInvalido("sintomas debe ser lista de ids cerrados")
-    for s in sintomas:
+    if recomendacion not in RECOMENDACIONES:
+        raise ReporteInvalido(f"recomendacion desconocida: {recomendacion!r}")
+
+    if not isinstance(senales, (list, tuple)):
+        raise ReporteInvalido("senales debe ser lista de ids cerrados")
+    for s in senales:
         if not isinstance(s, str) or " " in s:
             raise ReporteInvalido(
-                f"sintoma {s!r} no es un id cerrado. Texto libre esta prohibido."
+                f"senal {s!r} no es un id cerrado. Texto libre esta prohibido."
             )
 
     id_reporte = str(uuid.uuid4())
 
     with _conectar() as con:
         con.execute(
-            "INSERT INTO reportes VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO reportes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 id_reporte,
                 cod,
                 rango_edad,
                 dia_enfermedad,
-                ",".join(sintomas),
+                ",".join(senales),
                 date.today().isoformat(),   # dia, no timestamp
-                salida_entregada,
+                tipo_reporte,
+                recomendacion,
+                fase,
                 version_reglas,
             ),
         )
     return id_reporte
+
+
+def senales_de_respuestas(respuestas) -> list[str]:
+    """Ids de los signos y sintomas en True. Entra al lakehouse como senal."""
+    from reglas.adaptador import CAMPOS_ALARMA, CAMPOS_CONTEXTO, CAMPOS_SINTOMAS
+
+    senales = []
+    for campo in (*CAMPOS_ALARMA, *CAMPOS_SINTOMAS, *CAMPOS_CONTEXTO):
+        valor = getattr(respuestas, campo, False)
+        # orino_ultimas_6h es senal cuando es False
+        if campo == "orino_ultimas_6h":
+            if valor is False:
+                senales.append("no_orina_6h")
+            continue
+        if valor:
+            senales.append(campo)
+    if getattr(respuestas, "tolera_liquidos", True) is False:
+        senales.append("no_tolera_liquidos")
+    if getattr(respuestas, "fiebre_hoy", False):
+        senales.append("fiebre_hoy")
+    if getattr(respuestas, "embarazo", None):
+        senales.append("embarazo")
+    for campo in ("condicion_riesgo", "riesgo_social"):
+        if getattr(respuestas, campo, False):
+            senales.append(campo)
+    return senales
 
 
 def contar_reportes() -> int:
