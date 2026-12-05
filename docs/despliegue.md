@@ -1,6 +1,6 @@
 # Despliegue: Vercel + Supabase
 
-Estado: **todo el codigo listo. Falta lo que necesita las cuentas de Mariana.**
+Estado: **Supabase creado y verificado. Falta solo Vercel.**
 Ultima edicion: 2026-12-05
 
 ## Que ya esta en el repo
@@ -20,28 +20,60 @@ Supabase usa SQLite.
 
 ## Lo que falta, y solo lo puede hacer Mariana
 
-### 1. Autorizar los conectores
+### 1. Autorizar el conector de Vercel
 
-- **Vercel**: el conector pide autorizacion con `/mcp`. Hasta entonces no se
-  puede crear el proyecto ni leer sus IDs desde aqui.
-- **Supabase**: el conector **ya responde**. Se ven 4 proyectos en la cuenta
-  (`lilmagusa17's Project`, `compunet2`, `datos2`, `dos-lenguas`) y **ninguno
-  es de dengue**. No se creo uno nuevo ni se toco ninguno de los existentes:
-  crear un proyecto es crear un recurso en su cuenta, y eso se pregunta.
+El conector de Vercel pide autorizacion con `/mcp`. Hasta entonces no se puede
+crear el proyecto ni leer sus IDs desde aqui.
 
-### 2. Crear el proyecto de Supabase
+El de Supabase ya estaba autorizado y se uso (ver abajo).
 
-Region sugerida: `us-east-1`. Despues aplicar la migracion:
+### 2. ~~Crear el proyecto de Supabase~~ — HECHO
 
-```powershell
-supabase link --project-ref <ref>
-supabase db push
-```
+| | |
+|---|---|
+| Proyecto | `anticipad-dengue` |
+| Organizacion | `lilmagusa17` |
+| Ref | `xcwehnyeulsmzvbemdvx` |
+| Region | `us-east-1` (la mas cerca de Colombia entre las de Vercel) |
+| Costo | **$0/mes**, free tier |
+| `SUPABASE_URL` | `https://xcwehnyeulsmzvbemdvx.supabase.co` |
+| `SUPABASE_ANON_KEY` | copiarla del dashboard, no se guarda en el repo |
 
-O pegar `supabase/migrations/0001_reportes.sql` en el SQL Editor.
+La migracion `0001_reportes.sql` ya esta aplicada. Se verifico contra la base
+real, con el codigo de la app, no con el `success` de la migracion:
 
-Comprobar que RLS quedo bien con las dos llamadas de `supabase/README.md`:
-leer filas con la clave anonima tiene que fallar.
+| Que se probo | Resultado |
+|---|---|
+| `crear_almacen()` elige Supabase con las variables puestas | OK |
+| `guardar_reporte()` escribe de verdad | OK |
+| listar reportes con la clave anonima | **HTTP 401** |
+| borrar con la clave anonima | **HTTP 401** |
+| actualizar con la clave anonima | **HTTP 401** |
+| los dos contadores devuelven un entero | OK |
+| municipio sin reportes devuelve 0, no error | OK |
+| `rango_edad` inventado | rechazado, HTTP 400 |
+| `dia_enfermedad` 99 | rechazado, HTTP 400 |
+| codigo DANE de 3 digitos | rechazado, HTTP 400 |
+| **texto libre en `senales`** | rechazado, HTTP 400 |
+| `recomendacion` inventada | rechazado, HTTP 400 |
+| host caido se distingue de dato invalido (`ErrorAlmacen`) | OK |
+| formulario completo sin alarma, por HTTP | guarda |
+| formulario completo con alarma, por HTTP | guarda, dice urgencias |
+| formulario incompleto, por HTTP | **no guarda**, fail-safe urgencias |
+
+El `select` da 401 y no "200 con lista vacia". Es la diferencia entre *no hay
+filas para ti* y *no tienes permiso de leer*: la migracion hace
+`revoke all` y luego `grant insert`, asi que a la clave anonima le falta el
+privilegio antes de que RLS entre a opinar. Dos cerraduras, no una.
+
+Las 3 filas de esas pruebas se borraron: la tabla quedo en 0.
+
+**Dos avisos del linter de Supabase son esperados**, los dos sobre
+`contar_reportes_municipio` y `contar_reportes_total`: avisa que son
+`SECURITY DEFINER` y que `anon` las puede ejecutar. Es a proposito y es el
+unico modo de mostrar "N reportes en tu municipio" sin dar permiso de lectura:
+la funcion lee la tabla, pero lo unico que sale por la API es un `integer`.
+Si alguien las cambia para devolver filas, se rompe la promesa de privacidad.
 
 ### 3. Crear el proyecto de Vercel y conectarlo al repositorio
 
@@ -64,8 +96,13 @@ vez de fallar**: los PR no se ponen rojos por algo que nadie ha configurado.
 
 `Project -> Settings -> Environment Variables`, en Production y Preview:
 
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY` (la anonima, **no** la `service_role`)
+- `SUPABASE_URL` = `https://xcwehnyeulsmzvbemdvx.supabase.co`
+- `SUPABASE_ANON_KEY` = la clave `anon` del dashboard del proyecto
+  `anticipad-dengue` (**no** la `service_role`: esa salta RLS y podria listar
+  todos los reportes)
+
+En local **no** hay que poner estas variables: sin ellas la app usa SQLite, y
+asi probar el formulario no escribe en la base que vera el jurado.
 
 ## Decision pendiente del equipo
 
