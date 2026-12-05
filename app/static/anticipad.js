@@ -52,8 +52,20 @@
     embarazo: '<circle cx="12" cy="5" r="2.4"/><path d="M12 9c-2 0-3 1.4-3 3v9"/><path d="M12 11c3 0 4.5 2 4.5 4.2S15 19.5 12 19.5"/>',
     corazon: '<path d="M20.8 8.6a4.6 4.6 0 0 0-7.8-2.4L12 7.2l-1-1A4.6 4.6 0 0 0 3.2 8.6c0 4.4 6.3 8.3 8.4 9.6a.8.8 0 0 0 .8 0c2.1-1.3 8.4-5.2 8.4-9.6Z"/>',
     casa: '<path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-6h5v6"/>',
-    lista: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'
+    lista: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    /* Resultado. Antes eran los emoji 🚨 ⚠️ 🏠: se dibujan distinto en cada
+       telefono y no se pueden teñir con el color del nivel. */
+    urgencias: '<path d="M12 3.2 20.4 7v5.3c0 4.6-3.4 7.7-8.4 9.5-5-1.8-8.4-4.9-8.4-9.5V7Z"/><path d="M12 9.2v5.6M9.2 12h5.6"/>',
+    vigilancia: '<path d="M12 4.2 2.9 20.2h18.2Z"/><path d="M12 10.4v3.8M12 17.2v.01"/>'
   };
+
+  var ICONO_NIVEL = { rojo: "urgencias", amarillo: "vigilancia", verde: "casa" };
+
+  function iconoResultado(nivel) {
+    var d = ICONOS[ICONO_NIVEL[nivel] || "casa"];
+    return '<div class="emoji" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24">' + d + "</svg></div>";
+  }
 
   function icono(clave) {
     var d = ICONOS[clave] || ICONOS.lista;
@@ -312,9 +324,12 @@
   }
 
   // --- Pintar la tarjeta actual -------------------------------------------
-  function pintar() {
+  function pintar(historial) {
     var lista = tarjetasActivas();
     if (estado.indice >= lista.length) return enviar();
+
+    if (historial === "push") history.pushState(marcaHistorial(), "");
+    else if (historial === "reemplazar") history.replaceState(marcaHistorial(), "");
 
     var t = lista[estado.indice];
     var cuerpo =
@@ -371,21 +386,48 @@
       });
   }
 
+  /* ---- Historial del navegador -------------------------------------------
+     El flujo vive entero en "/" y antes no tocaba `history`: en Android, el
+     atras del sistema es un reflejo, y en la pregunta 11 de 14 sacaba de la
+     app con las once respuestas perdidas. Cada tarjeta es ahora una entrada
+     de historial, y el boton "← Atras" es el mismo gesto que el del sistema.
+     La URL no cambia: el cuestionario no es compartible ni recuperable al
+     recargar, y una respuesta clinica a medias no deberia serlo. */
+  function marcaHistorial(extra) {
+    var marca = { anticipad: true, tipo: estado.tipo, indice: estado.indice };
+    if (extra) for (var k in extra) marca[k] = extra[k];
+    return marca;
+  }
+
+  function mostrarBienvenida() {
+    elFlujo.classList.add("oculto");
+    elBienvenida.classList.remove("oculto");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function avanzar() {
     estado.indice += 1;
-    pintar();
+    pintar("push");
   }
 
   function retroceder() {
-    if (estado.indice === 0) {
-      elFlujo.classList.add("oculto");
-      elBienvenida.classList.remove("oculto");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    // Un solo camino de vuelta: el del navegador. Asi el boton de la tarjeta
+    // y el del sistema no pueden quedar en desacuerdo.
+    history.back();
+  }
+
+  window.addEventListener("popstate", function (e) {
+    var marca = e.state;
+    if (!marca || !marca.anticipad) { mostrarBienvenida(); return; }
+    estado.tipo = marca.tipo;
+    estado.indice = marca.indice;
+    if (marca.vista === "resultado") {
+      if (ultimoResultado) pintarResultado(ultimoResultado, "ninguno");
+      else mostrarBienvenida();
       return;
     }
-    estado.indice -= 1;
     pintar();
-  }
+  });
 
   // --- Eventos de cada tarjeta --------------------------------------------
   function conectar(t) {
@@ -399,7 +441,7 @@
           estado.respuestas[t.id] = v;
           if (t.tipo === "sino_detalle") {
             if (v === "no") { estado.choque = []; avanzar(); }
-            else { pintar(); }   // despliega "¿cuál de estos?"
+            else { pintar("reemplazar"); }   // despliega "¿cuál de estos?"
             return;
           }
           // Julian no quiere pulsar "Siguiente" cada vez: la tarjeta se
@@ -493,7 +535,7 @@
         estado.respuestas = {};
         estado.choque = [];
         pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
-        pintar();
+        pintar("reemplazar");
       });
     });
   }
@@ -613,7 +655,6 @@
   }
 
   // --- Resultado -----------------------------------------------------------
-  var EMOJI = { rojo: "🚨", amarillo: "⚠️", verde: "🏠" };
 
   /* Las reglas devuelven algunas lineas con "- " al frente: son vinetas de
      texto plano. Dentro de un <li> se veian como "• - dolor de barriga". */
@@ -668,10 +709,13 @@
       }).join("") + "</dl></details>";
   }
 
-  function pintarResultado(d) {
+  var ultimoResultado = null;
+
+  function pintarResultado(d, historial) {
+    ultimoResultado = d;
     var html = '<section class="resultado res-' + d.nivel + '">' +
       '<div class="encabezado">' +
-        '<div class="emoji" aria-hidden="true">' + EMOJI[d.nivel] + "</div>" +
+        iconoResultado(d.nivel) +
         "<h2>" + escapar(d.titulo) + "</h2>" +
       "</div>";
 
@@ -739,6 +783,9 @@
         'style="display:block;margin:10px auto 0">Hacer otra evaluación</button></div>';
 
     montar(html);
+    if (historial !== "ninguno") {
+      history.pushState(marcaHistorial({ vista: "resultado" }), "");
+    }
     conectarResultado(d);
   }
 
@@ -797,10 +844,10 @@
       estado.choque = [];
       estado.municipio = null;
       pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
-      elFlujo.classList.add("oculto");
+      ultimoResultado = null;
       elFlujo.innerHTML = "";
-      elBienvenida.classList.remove("oculto");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.pushState({ anticipad: false }, "");
+      mostrarBienvenida();
     });
 
     var activar = document.getElementById("sg-activar");
@@ -876,13 +923,13 @@
     estado.tipo = "inicial";
     estado.indice = 0;
     pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
-    pintar();
+    pintar("push");
   });
 
   document.getElementById("btn-seguimiento").addEventListener("click", function () {
     estado.tipo = "seguimiento";
     estado.indice = 0;
     pctMaximo = 0; totalPrevio = 0; ahorradas = 0;
-    pintar();
+    pintar("push");
   });
 })();

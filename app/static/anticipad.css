@@ -489,8 +489,17 @@ a  { color: var(--azul); }
 .resultado .encabezado { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .resultado .emoji {
   width: 52px; height: 52px; flex: none; border-radius: 16px;
-  display: grid; place-items: center; font-size: 26px; background: #fff;
+  display: grid; place-items: center; background: #fff;
 }
+/* Icono lineal, no emoji: el emoji se dibuja distinto en cada telefono y no
+   se puede tenir con el color del nivel. */
+.resultado .emoji svg {
+  width: 28px; height: 28px; fill: none;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.res-rojo     .emoji svg { stroke: #B4322A; }
+.res-amarillo .emoji svg { stroke: #8A6412; }
+.res-verde    .emoji svg { stroke: #3F7C2B; }
 .resultado ul { margin: 0 0 12px; padding-left: 20px; }
 .resultado li { margin-bottom: 7px; }
 
