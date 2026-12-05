@@ -1,7 +1,7 @@
 # Boletin Epidemiologico Semanal (BES) del INS - 2026
 
 - **Fuente:** Instituto Nacional de Salud, `https://www.ins.gov.co/buscador-eventos/BoletinEpidemiologico/2026_Boletin_epidemiologico_semana_<NN>.pdf`
-- **Descargado:** 2026-12-05, semanas 43 y 44 (los PDF pesan ~27 MB y quedan fuera de git, como el resto de bronce).
+- **Descargado:** 2026-12-04, semanas 43 y 44 (los PDF pesan ~27 MB y quedan fuera de git, como el resto de bronce).
 - **Uso:** solo **contexto** para 2026. No entra a `casos.parquet` ni al modelo.
 
 ## Que trae (dengue)

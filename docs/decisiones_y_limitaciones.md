@@ -78,5 +78,5 @@ Busqueda hecha el 2026-12-04; son resumenes, no una revision sistematica.
 
 - Cobertura final del clima 2020-2025 (depende de las descargas en curso).
 - Que `construir_clima.py` rinda igual sobre varios anios (solo probado con 2 meses).
-- Que la semana MMWR coincida fecha a fecha con la de SIVIGILA.
+- ~~Que la semana MMWR coincida fecha a fecha con la de SIVIGILA.~~ Verificado (2026-12-04): `scripts/semana_epi.py` aplicado a la fecha de inicio de sintomas (`INI_SIN`) coincide con `SEMANA`/`ANO` de los microdatos 2020-2025 (100 % en 2022, 2023 y 2025; 4 de 309.627 casos difieren en 2024 y 0,2-0,4 % en 2020-2021). La semana de SIVIGILA es la de inicio de sintomas, no la de notificacion: las ultimas semanas se corrigen hacia arriba por rezago.
 - Las cifras del boletin INS 2026 (97.894 a la semana 43 y 102.164 a la 44) se leyeron del PDF del BES; son preliminares y se ajustan por rezago.
