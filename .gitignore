@@ -49,3 +49,6 @@ lakehouse/bronce/*/*/
 lakehouse/plata/*.parquet
 lakehouse/oro/*.parquet
 lakehouse/plata/_aux/
+
+# Vercel: IDs del proyecto y salida de build. No va al repo.
+.vercel/
