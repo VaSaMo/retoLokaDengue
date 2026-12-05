@@ -164,11 +164,18 @@ Ya estan en el proyecto, en Production y Preview, y verificadas:
 En local **no** hay que poner estas variables: sin ellas la app usa SQLite, y
 asi probar el formulario no escribe en la base que vera el jurado.
 
-## Decision pendiente del equipo
+## Rama de produccion: `dev`
 
-El workflow asume **produccion desde `main`** y preview en cada PR. Si deciden
-que produccion salga de `dev`, son dos lineas en `.github/workflows/desplegar.yml`,
-marcadas con `RAMA-DE-PRODUCCION`.
+Resuelto, y no por gusto. `main` tiene **dos commits** (los dos se llaman
+"first commit") y contiene solo `README.md` y `.gitignore`. El tronco real es
+`dev`, con 55 commits por delante: ahi viven la app, el modelo y el lakehouse.
+
+El workflow asumia produccion desde `main`. Con `main` vacio y sin nadie
+pusheando ahi, produccion no se habria desplegado **nunca**: el job solo mira
+`push` a esa rama. Ahora produccion sale de `dev` y cada PR genera preview.
+
+Si el equipo decide luego promover `main` a rama de produccion, son las dos
+lineas marcadas `RAMA-DE-PRODUCCION` en `.github/workflows/desplegar.yml`.
 
 ## Por que esta armado asi
 
