@@ -58,24 +58,26 @@ Pantallas: inicio, `/territorio` (buscador, panel municipal y semáforo de brote
 
 ## Reproducir los datos y el modelo
 
-Las rutas de datos pesados no van en git: se regeneran con scripts. Detalle de cada paso en [docs/contrato_datos.md](docs/contrato_datos.md).
+Desde un clon limpio, con `requirements-dev.txt` instalado:
 
 ```powershell
-# Casos (SIVIGILA + población DANE): ver ingesta/casos/ y entrega_modelo/LEEME.md
-#   entrega_modelo/casos.parquet ya viene en el repo (2007-2025)
+make reproducir-datos   # ~10 s: plata -> contrato -> oro -> pruebas de la oro
+make reproducir         # lo anterior + modelo territorial (varios minutos, escribe en build/reproduccion/)
+```
 
-# Clima (IDEAM): lento, la API da timeouts en años viejos; es reanudable
+Equivale a `python scripts/reproducir.py [--sin-modelo]`. Parte de `entrega_modelo/casos.parquet` y `clima.parquet` (verifica su SHA-256 contra `entrega_modelo/SHA256SUMS`), así que no hace falta descargar nada. Detalle en [docs/contrato_datos.md](docs/contrato_datos.md).
+
+Los datos crudos (bronce) no se versionan por peso y por los datos personales de los microdatos del INS. Para regenerar el clima desde IDEAM (lento, la API da timeouts en años viejos; es reanudable):
+
+```powershell
 python ingesta/clima/descargar_catalogos.py
 python ingesta/clima/descargar_ideam.py lluvia          # y temperatura, humedad
 python ingesta/clima/estaciones_desde_bronce.py
 python ingesta/clima/cruzar_estaciones.py
 python ingesta/clima/construir_clima.py                 # escribe lakehouse/plata/clima.parquet
-#   entrega_modelo/clima.parquet ya viene en el repo; copiarlo a lakehouse/plata/ para saltarse la descarga
-
-python scripts/validar_contrato.py                      # casos y clima deben dar [OK]
-python scripts/construir_oro.py                         # lakehouse/oro/dengue_municipio_semana.parquet
-make predicciones                                       # reentrena y escribe data/predicciones/territoriales.json
 ```
+
+Para publicar las predicciones de la app con el modelo ya validado: `make predicciones` (escribe `data/predicciones/territoriales.json`).
 
 Sin datos reales: `python scripts/generar_datos_prueba.py` crea datos **falsos** en `lakehouse/plata/_prueba/` y `python scripts/construir_oro.py --prueba` arma una oro de ejemplo. No usar esas cifras como resultados.
 
