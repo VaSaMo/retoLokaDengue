@@ -42,10 +42,11 @@ Resumen consolidado del trabajo de datos (casos y clima). El detalle por fuente 
 **Clima**
 - Los datasets abiertos son de estaciones **automaticas** (~600 a 900 distintas), no las 19.870 del catalogo.
 - **Antes de 2019-2020 el clima abierto no es consultable** (la API se agota).
-- Cobertura de descarga **parcial** al momento de escribir esto: temperatura y humedad desde 2019-09, lluvia desde 2019-09 (las descargas siguen hacia atras).
+- Cobertura de descarga **parcial** al momento de escribir esto: temperatura y humedad desde 2019-09, lluvia desde 2018-02 y temperatura y humedad desde 2019-05/06 (las descargas siguen hacia atras).
 - **La red de estaciones cambia mucho:** en una semana de muestra, temperatura 313 estaciones (jun-2020), 84 (dic-2023), 79 (jun-2024), 363 (dic-2025). Hay semanas con poco o ningun dato; `n_estaciones` indica el respaldo de cada fila.
 - La lista de estaciones de `estaciones_con_datos.py` sale de ventanas muestreadas y puede perder alguna; la lista real sale de los datos descargados.
-- Un valor de lluvia semanal de ~988 mm aparece justo bajo el tope de 1.000 mm: revisar si el modelo da resultados raros.
+- **Lluvia ~988 mm revisada:** el valor 988,00 se repetía 13 veces en Becerril y Agustín Codazzi (Cesar, zona seca): sensor pegado. El tope semanal por estación bajó de 1.000 a 600 mm (maximo actual 597 mm; afecta a ~0,05 % de las filas).
+- **Hueco 2022-2024 (cobertura 25-44 %):** decision de dejarlo en nulo, sin imputar; el modelo debe usar `n_estaciones` o un indicador de dato faltante.
 - La prueba de integracion uso solo 2 meses (oct-nov 2025): sirve para comparar metodos, no para estimar la cobertura final.
 
 **Modelo**
