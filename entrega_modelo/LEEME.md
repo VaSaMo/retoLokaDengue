@@ -49,3 +49,34 @@ duckdb.sql("""
 ## Advertencia para entrenar
 
 Es una serie de tiempo: **no mezcles filas al azar** entre entrenamiento y prueba (hay fuga de información del futuro). Valida en el tiempo: entrena con el pasado (p. ej. 2007-2023) y prueba con los últimos años (2024 y 2025). Ojo: **2024 fue un brote récord** (~309 mil casos, el doble del año anterior) y 2025 bajó (~120 mil), así que un modelo que acierta en uno no necesariamente acierta en el otro; reporta las métricas por año. Compara siempre contra una **línea base ingenua** (p. ej. "casos de la semana pasada" o "casos de la misma semana del año anterior"); si el modelo no la supera, no aporta. Usa solo rezagos de información disponible al momento de predecir.
+
+---
+
+# Clima (IDEAM): entrega PARCIAL, solo semanas 40-48 de 2025
+
+Archivo: `clima_prueba_2025_sem40-48.parquet` (8.092 filas, 946 municipios). **No es el clima completo**: es el resultado de la prueba de ingesta (descarga de octubre-noviembre 2025). Las descargas 2020-2025 corren en la máquina de la persona de clima y aún no están subidas. Cuando lleguen se reemplazará por `clima.parquet` con el mismo esquema.
+
+## Cobertura medida sobre `casos.parquet` (municipio-semana)
+
+| Periodo de casos | Filas de casos | Con clima |
+|---|---|---|
+| 2007-2024 | todas | **0 %** (no hay clima) |
+| 2025 completo (53 semanas) | 57.346 | 13,6 % con alguna fila; temp 12,0 %, lluvia 11,4 %, humedad 11,9 % |
+| 2025 semanas 40-48 | 9.738 | 79,9 % con alguna fila; temp 70,6 %, lluvia 67,3 %, humedad 70,0 % |
+
+Con solo 9 semanas **no se puede entrenar ni comparar modelos con clima**; sirve para probar el esquema y el cruce con casos. La comparación sin clima vs. con clima necesita el clima 2020-2025.
+
+## Columnas
+
+Llave: (`cod_dane_municipio` texto 5 dígitos, `anio`, `semana_epi`; mismo calendario MMWR de casos). Variables: `temp_media`, `temp_min`, `temp_max` (°C), `precipitacion_acum` (mm, suma semanal), `humedad_media` (%), `n_estaciones`.
+
+- `n_estaciones` = estaciones IDEAM que respaldan esa fila (propias del municipio o hasta 3 cercanas a < 30 km; promedio simple). Casi todas tienen 1-3; unas pocas filas llegan a 66-68 (municipios con muchísimas estaciones): trátalo como indicador de respaldo, no como cantidad física comparable.
+- **Nulo = sin dato** (nunca 0). Una variable es nula si la estación tuvo pocos días válidos (temperatura/humedad < 4 de 7 días; lluvia < 6 de 7). Una fila puede tener lluvia y no temperatura.
+- En la tabla oro, los municipio-semana sin fila de clima quedan con `n_estaciones = 0` y variables nulas.
+
+## Limitaciones
+
+- La red de estaciones cambia mucho entre años (aparecen y desaparecen estaciones): la cobertura de un municipio puede variar de un año a otro.
+- Antes de 2019-2020 el clima abierto del IDEAM no es consultable: no habrá clima para 2007-2019.
+- Una estación cercana puede estar a otra altitud que el municipio (sesga temperatura en zona andina). Cruce estación→municipio por nombre+departamento o por distancia.
+- Datos agregados por estación y semana; no contienen datos personales.
