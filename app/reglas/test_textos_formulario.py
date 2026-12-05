@@ -68,3 +68,53 @@ def test_no_hay_textos_vacios():
 
 def test_cada_etapa_tiene_titulo():
     assert set(TITULOS_ETAPAS) == {"alarma", "fiebre", "perfil", "sintomas"}
+
+
+# --- Guion de tarjetas -----------------------------------------------------
+
+from reglas.textos_formulario import TARJETAS  # noqa: E402
+
+# Tarjetas que no llenan un campo de Respuestas por si solas.
+TARJETAS_SIN_CAMPO = {"choque", "sintomas"}
+
+
+def test_cada_tarjeta_apunta_a_un_campo_real():
+    for t in TARJETAS:
+        if t["campo"] is None:
+            assert t["id"] in TARJETAS_SIN_CAMPO, (
+                f"la tarjeta {t['id']} no llena ningun campo y no esta declarada "
+                "como excepcion"
+            )
+            continue
+        assert t["campo"] in CAMPOS_DE_RESPUESTAS, (
+            f"la tarjeta {t['id']} llena {t['campo']}, que no existe en Respuestas"
+        )
+
+
+def test_la_tarjeta_agrupada_cubre_los_tres_signos():
+    choque = next(t for t in TARJETAS if t["id"] == "choque")
+    assert set(choque["campos"]) <= CAMPOS_DE_RESPUESTAS
+    assert {o["campo"] for o in choque["opciones"]} == set(choque["campos"])
+
+
+def test_las_tarjetas_de_alarma_cubren_las_preguntas_de_b():
+    """Si B agrega un signo de alarma, tiene que aparecer en el flujo."""
+    campos_en_tarjetas = set()
+    for t in TARJETAS:
+        if t["campo"]:
+            campos_en_tarjetas.add(t["campo"])
+        campos_en_tarjetas.update(t.get("campos", ()))
+    faltan = set(CAMPOS_ALARMA) - campos_en_tarjetas
+    assert not faltan, f"signos de alarma sin tarjeta: {sorted(faltan)}"
+
+
+def test_toda_tarjeta_tiene_pregunta_en_las_dos_personas():
+    for t in TARJETAS:
+        assert t["pregunta"].strip()
+        assert t["pregunta_mi"].strip()
+
+
+def test_las_opciones_de_edad_son_los_rangos_del_equipo_b():
+    from reglas.adaptador import RANGOS_EDAD
+    edad = next(t for t in TARJETAS if t["id"] == "edad")
+    assert tuple(o["valor"] for o in edad["opciones"]) == RANGOS_EDAD

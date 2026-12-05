@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import sqlite3
 import uuid
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from reglas.adaptador import RANGOS_EDAD
@@ -156,3 +156,22 @@ def senales_de_respuestas(respuestas) -> list[str]:
 def contar_reportes() -> int:
     with _conectar() as con:
         return con.execute("SELECT COUNT(*) FROM reportes").fetchone()[0]
+
+
+def contar_reportes_municipio(cod_dane_municipio: str | None, dias: int = 7) -> int:
+    """Reportes ciudadanos anonimos de un municipio en los ultimos N dias.
+
+    Alimenta el contador del panel territorial. Cuenta filas, nunca devuelve
+    nada que identifique a una persona.
+    """
+    if not cod_dane_municipio:
+        return 0
+    cod = str(cod_dane_municipio).zfill(5)
+    desde = (date.today() - timedelta(days=dias)).isoformat()
+    with _conectar() as con:
+        fila = con.execute(
+            "SELECT COUNT(*) FROM reportes "
+            "WHERE cod_dane_municipio = ? AND fecha_reporte >= ?",
+            (cod, desde),
+        ).fetchone()
+    return fila[0] if fila else 0

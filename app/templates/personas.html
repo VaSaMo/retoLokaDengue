@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block titulo %}AnticipaD · Evalúa tus síntomas{% endblock %}
+
+{% block contenido %}
+<div class="envoltura-flujo">
+
+  <!-- Pantalla de bienvenida. El flujo la reemplaza sin recargar la pagina. -->
+  <section id="bienvenida">
+    <div class="hero">
+      <div class="hero-ilustracion" aria-hidden="true">
+        <svg viewBox="0 0 320 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 86h304" stroke="#C9EDE8" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+          <circle cx="62" cy="52" r="30" fill="#FFFFFF" stroke="#08B9A7" stroke-width="2.5"/>
+          <path d="M62 38v16M62 62v2" stroke="#082D4C" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="112" y="24" width="58" height="62" rx="14" fill="#FFFFFF" stroke="#082D4C" stroke-width="2.5"/>
+          <path d="M126 44h30M126 56h30M126 68h18" stroke="#08B9A7" stroke-width="3" stroke-linecap="round"/>
+          <path d="M206 86V58M232 86V40M258 86V66M284 86V30" stroke="#082D4C" stroke-width="5" stroke-linecap="round"/>
+          <path d="M206 58l26-18 26 26 26-36" stroke="#08B9A7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="284" cy="30" r="6" fill="#ED493F"/>
+        </svg>
+      </div>
+      <h1>{{ bienvenida.titulo }}</h1>
+      <p class="sec">{{ bienvenida.subtitulo }}</p>
+
+      <p class="chico" style="font-weight:700;margin:16px 0 8px">
+        {{ bienvenida.pregunta_para_quien }}
+      </p>
+      <div class="pildoras" role="group" aria-label="{{ bienvenida.pregunta_para_quien }}">
+        <button type="button" class="pildora activa" data-para="mi" aria-pressed="true">
+          {{ bienvenida.para_mi }}
+        </button>
+        <button type="button" class="pildora" data-para="familiar" aria-pressed="false">
+          {{ bienvenida.para_familiar }}
+        </button>
+      </div>
+
+      <div style="margin-top:18px">
+        <button type="button" class="btn btn-primario" id="btn-empezar">
+          {{ bienvenida.boton_principal }} <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="btn btn-secundario" id="btn-seguimiento">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="4"/>
+            <path d="M8 3v4M16 3v4M3 11h18M9 16h6"/>
+          </svg>
+          {{ bienvenida.boton_secundario }}
+        </button>
+        <p class="consentimiento-inline">{{ bienvenida.consentimiento }}</p>
+      </div>
+    </div>
+
+    <div class="tarjeta plana">
+      <h3>Cómo funciona</h3>
+      <p class="chico sec" style="margin:0">
+        Una pregunta por pantalla, menos de un minuto. Las respuestas se evalúan
+        con las reglas clínicas de Minsalud y OPS, y se guardan de forma anónima
+        para que tu municipio vea el brote antes. Nunca pedimos nombre, documento,
+        teléfono ni dirección.
+      </p>
+    </div>
+  </section>
+
+  <!-- Aqui se dibuja el flujo de tarjetas y el resultado. -->
+  <section id="flujo" class="oculto" aria-live="polite"></section>
+
+  <noscript>
+    <div class="tarjeta">
+      <h2>Sin JavaScript también funciona</h2>
+      <p class="sec chico">
+        El flujo de tarjetas necesita JavaScript. El mismo cuestionario, en una
+        sola página, está aquí:
+      </p>
+      <a class="btn btn-primario" href="/formulario">Abrir el formulario completo →</a>
+    </div>
+  </noscript>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script id="guion" type="application/json">{{ guion | safe }}</script>
+<script src="/static/anticipad.js" defer></script>
+{% endblock %}

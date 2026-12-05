@@ -88,3 +88,47 @@ El texto legal definitivo lo redacta el Equipo B.
   esta en el repo. Texto de consentimiento. Revision por personal de salud.
 - Persona 5: `prob_dengue_modelo` es opcional y hoy va en `None`. Cuando exista,
   acordar el umbral que hoy esta como ejemplo en `_texto_modelo`.
+
+## Flujo de tarjetas (AnticipaD)
+
+El formulario de una sola pagina paso a ser un flujo de una pregunta por
+pantalla. Lo que cambio y lo que no:
+
+| Cosa | Donde vive | Cambio |
+|---|---|---|
+| Guion de preguntas | `reglas/textos_formulario.py` (`TARJETAS`) | nuevo, lo edita el Equipo B |
+| Logica clinica | `reglas/recomendacion_dengue.py` | sin tocar |
+| Evaluacion | servidor, `/api/evaluar` | el navegador solo dibuja |
+| Formulario sin JavaScript | `/formulario` | mismo endpoint, mismos campos |
+
+El navegador NO clasifica. Manda las respuestas a `/api/evaluar` y recibe el
+veredicto de las reglas. Una segunda implementacion en JavaScript seria una
+segunda verdad clinica.
+
+### Consentimiento
+
+Ya no hay casilla bloqueante ni cookie. El consentimiento es una linea bajo el
+boton principal, porque no recogemos ningun dato personal: lo unico que se
+guarda es municipio, rango de edad, senales y dia de enfermedad.
+
+### Semaforo visual: solo sube
+
+`adaptador.nivel_visual()` traduce la salida del Equipo B a rojo/amarillo/verde
+y puede SUBIR un `casa` a amarillo en dos casos:
+
+- fase critica o el dia en que cede la fiebre;
+- municipio en riesgo territorial alto.
+
+Nunca baja. Un municipio tranquilo no puede volver verde lo que las reglas
+dejaron en vigilancia.
+
+### Rangos de edad
+
+Se mantienen los del Equipo B (`<1`, `1-4`, `5-14`, `15-44`, `45-64`, `65+`),
+con etiquetas en lenguaje comun. Bandas "comodas" de 10 anios borrarian los dos
+cortes que cambian la recomendacion: menor de 1 anio y 65 o mas.
+
+### Clima del panel territorial
+
+`datos/clima.py` genera valores deterministas por municipio y semana, marcados
+como simulados en la UI. El contrato de Persona 5 no entrega clima todavia.

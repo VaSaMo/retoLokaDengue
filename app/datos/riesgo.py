@@ -63,8 +63,14 @@ class Municipio:
 
     @property
     def prob_texto(self) -> str:
-        """Persona 5 pidio mostrar <1% cuando la probabilidad es 0.0."""
-        if self.prob_brote is None:
+        """Persona 5 pidio mostrar <1% cuando la probabilidad es 0.0.
+
+        Si el modelo dice que no hay datos suficientes, no se muestra la
+        probabilidad aunque venga en el JSON: se forza aqui, en el modelo de
+        datos, para que ninguna pantalla nueva pinte un 91% que el propio
+        modelo considera poco confiable.
+        """
+        if self.prob_brote is None or not self.datos_suficientes:
             return "sin estimar"
         if self.prob_brote < 0.01:
             return "<1%"

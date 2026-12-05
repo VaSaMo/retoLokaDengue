@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block titulo %}AnticipaD · Guía rápida{% endblock %}
+
+{% block contenido %}
+<h1>Guía rápida del dengue</h1>
+<p class="sec">Lo que hay que saber, en tres etapas. Guárdala: la fiebre no
+avisa en qué día va.</p>
+
+<div class="columnas">
+  <div>
+    <section class="tarjeta etapa febril">
+      <span class="dias">Días 1 a 3</span>
+      <h2>Etapa febril</h2>
+      <p>Fiebre alta de golpe, dolor de cabeza, dolor detrás de los ojos, dolor
+      muscular y de articulaciones. Puede haber manchas rojas en la piel.</p>
+      <p><strong>Qué hacer:</strong> descansar, tomar muchos líquidos (suero oral,
+      jugos, sopas, no solo agua) y bajar la fiebre con acetaminofén.
+      Dormir bajo toldillo para no contagiar a nadie más.</p>
+    </section>
+
+    <section class="tarjeta etapa critica">
+      <span class="dias">Días 4 a 6</span>
+      <h2>Etapa crítica</h2>
+      <p><strong>Cuando baja la fiebre es cuando sube el riesgo.</strong> Parece
+      mejoría, pero es el momento en que aparecen los signos de alarma. Estos
+      días exigen vigilancia, aunque la persona se vea mejor.</p>
+      <p><strong>Qué hacer:</strong> no bajar la guardia, revisar los signos de
+      alarma varias veces al día y no quedarse solo.</p>
+    </section>
+
+    <section class="tarjeta etapa recuperacion">
+      <span class="dias">Día 7 en adelante</span>
+      <h2>Etapa de recuperación</h2>
+      <p>Reaparece el apetito, vuelve la energía y puede haber picazón o
+      descamación en la piel. Dos días seguidos sin fiebre es buena señal.</p>
+      <p><strong>Qué hacer:</strong> seguir hidratándose y retomar la actividad
+      poco a poco. Si vuelve la fiebre, hacer un nuevo reporte.</p>
+    </section>
+  </div>
+
+  <div>
+    <section class="tarjeta" style="border-color:#F3B7B2;border-left:5px solid var(--rojo)">
+      <h2 style="color:#B4322A">Medicamentos que debes evitar</h2>
+      <p>En el dengue estos aumentan el riesgo de sangrado:</p>
+      <ul>
+        <li><strong>Ibuprofeno</strong></li>
+        <li><strong>Aspirina</strong> (ácido acetilsalicílico)</li>
+        <li><strong>Naproxeno</strong></li>
+        <li><strong>Diclofenaco</strong></li>
+        <li>Cualquier otro antiinflamatorio (AINE)</li>
+      </ul>
+      <p>Para la fiebre y el dolor: <strong>acetaminofén (paracetamol)</strong>,
+      sin pasar de 4 dosis al día y según la dosis del empaque o de tu médico.
+      Tampoco te pongas inyecciones intramusculares.</p>
+    </section>
+
+    <section class="tarjeta" style="border-color:#F0D79B">
+      <h2 style="color:#8A6412">Signos de alarma</h2>
+      <p class="chico sec">Si aparece cualquiera de estos, urgencias de inmediato.</p>
+      <ul>
+        <li>Dolor de barriga fuerte que no se quita</li>
+        <li>Vómito repetido o no poder retener líquidos</li>
+        <li>Sangrado: encías, nariz, vómito con sangre, heces negras, orina con
+            sangre o sangrado vaginal fuera de lo normal</li>
+        <li>Mucho sueño, dificultad para despertar o irritabilidad</li>
+        <li>Dificultad para respirar</li>
+        <li>Piel fría, pálida o sudorosa</li>
+        <li>Mareo fuerte o desmayo al ponerse de pie</li>
+        <li>No orinar en 6 horas</li>
+      </ul>
+      <p class="chico">En niños, vigila además si juega menos, come o toma muy
+      poco, o moja menos pañales.</p>
+      <a class="btn btn-primario" href="/">Evaluar mis síntomas <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Cómo cortar el criadero</h2>
+      <details class="acordeon">
+        <summary>Agua quieta en casa</summary>
+        <p class="chico">El mosquito se cría en agua limpia y quieta: materas,
+        baldes, llantas, canaletas, bebederos de mascotas. Vacía, tapa o lava con
+        cepillo una vez por semana.</p>
+      </details>
+      <details class="acordeon">
+        <summary>Protección personal</summary>
+        <p class="chico">Repelente, ropa de manga larga y toldillo mientras haya
+        fiebre: así un mosquito no lleva el virus a otra persona de la casa.</p>
+      </details>
+      <details class="acordeon">
+        <summary>Cuándo vuelve a ser riesgoso</summary>
+        <p class="chico">Haber tenido dengue una vez no protege: una segunda
+        infección con otro serotipo tiene más riesgo de ser grave.</p>
+      </details>
+    </section>
+  </div>
+</div>
+
+<p class="mini sec" style="margin-top:16px">
+  Fuentes: Minsalud (adopción de directrices OPS 2022), algoritmo de diagnóstico
+  y tratamiento de dengue de Minsalud, y guía de atención OPS 2016.
+</p>
+{% endblock %}

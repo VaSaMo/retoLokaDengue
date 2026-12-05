@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block titulo %}AnticipaD · Formulario completo{% endblock %}
+
+{#
+  Camino sin JavaScript: el mismo cuestionario del flujo de tarjetas, en una
+  sola pagina. Mismos nombres de campo, mismo endpoint, mismas reglas.
+  Existe para que un celular viejo o un navegador con scripts bloqueados no se
+  quede sin orientacion.
+#}
+
+{% block contenido %}
+<h1>{% if tipo_reporte == 'seguimiento' %}Seguimiento diario{% else %}Evaluación de síntomas{% endif %}</h1>
+<p class="sec chico">
+  Versión en una sola página, sin JavaScript. Si prefieres responder una
+  pregunta a la vez, <a href="/">vuelve al flujo guiado</a>.
+</p>
+
+<form method="post" action="{% if tipo_reporte == 'seguimiento' %}/seguimiento{% else %}/reportar{% endif %}">
+
+  <section class="tarjeta">
+    <h2>{{ titulos.alarma }}</h2>
+    <p class="chico sec">{{ ayudas.alarma }}</p>
+    {% for campo in campos_alarma %}
+      <fieldset style="border:none;padding:0;margin:0 0 16px">
+        <legend style="font-weight:600;margin-bottom:8px">{{ etiquetas_alarma[campo] }}</legend>
+        <div class="pildoras">
+          <label class="pildora"><input type="radio" name="{{ campo }}" value="si" required> Sí</label>
+          <label class="pildora"><input type="radio" name="{{ campo }}" value="no"> No</label>
+        </div>
+      </fieldset>
+    {% endfor %}
+  </section>
+
+  <section class="tarjeta">
+    <h2>{{ titulos.fiebre }}</h2>
+
+    <fieldset style="border:none;padding:0;margin:0 0 16px">
+      <legend style="font-weight:600;margin-bottom:8px">{{ preguntas.fiebre_hoy }}</legend>
+      <div class="pildoras">
+        <label class="pildora"><input type="radio" name="fiebre_hoy" value="si" required> Sí</label>
+        <label class="pildora"><input type="radio" name="fiebre_hoy" value="no"> No</label>
+      </div>
+    </fieldset>
+
+    <label style="display:block;font-weight:600;margin-bottom:6px" for="dia">
+      {{ preguntas.dia_enfermedad }}
+    </label>
+    <input class="pildora" style="width:100%" id="dia" name="dia_enfermedad" type="number" min="1" max="14">
+    <label style="display:flex;gap:10px;align-items:center;margin-top:10px">
+      <input type="checkbox" name="sin_fiebre_nunca" value="si">
+      {{ preguntas.sin_fiebre_nunca }}
+    </label>
+    <p class="mini sec">{{ ayudas.sin_fiebre_nunca }}</p>
+
+    <label style="display:block;font-weight:600;margin:16px 0 6px" for="edad">
+      {{ preguntas.rango_edad }}
+    </label>
+    <select class="pildora" style="width:100%" id="edad" name="rango_edad" required>
+      <option value="">Elige un rango</option>
+      {% for r in rangos_edad %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+    </select>
+    <p class="mini sec">{{ ayudas.rango_edad }}</p>
+
+    <label style="display:block;font-weight:600;margin:16px 0 6px" for="muni">
+      {{ preguntas.cod_dane_municipio }}
+    </label>
+    <input class="pildora" style="width:100%" id="muni" name="cod_dane_municipio"
+           list="municipios-rapidos" inputmode="numeric" placeholder="Código DANE, ej. 76001">
+    <datalist id="municipios-rapidos">
+      {% for m in municipios_rapidos %}
+        <option value="{{ m.cod_dane }}">{{ m.nombre_visible }}</option>
+      {% endfor %}
+    </datalist>
+    <p class="mini sec">{{ ayudas.cod_dane_municipio }}</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>{{ titulos.perfil }}</h2>
+
+    <fieldset style="border:none;padding:0;margin:0 0 16px">
+      <legend style="font-weight:600;margin-bottom:8px">{{ preguntas.embarazo }}</legend>
+      <div class="pildoras">
+        <label class="pildora"><input type="radio" name="embarazo" value="si"> Sí</label>
+        <label class="pildora"><input type="radio" name="embarazo" value="no"> No</label>
+        <label class="pildora"><input type="radio" name="embarazo" value="" checked> No aplica</label>
+      </div>
+    </fieldset>
+
+    {% for campo, etiqueta in etiquetas_riesgo.items() %}
+      <fieldset style="border:none;padding:0;margin:0 0 16px">
+        <legend style="font-weight:600;margin-bottom:8px">{{ etiqueta }}</legend>
+        <div class="pildoras">
+          <label class="pildora"><input type="radio" name="{{ campo }}" value="si"> Sí</label>
+          <label class="pildora"><input type="radio" name="{{ campo }}" value="no" checked> No</label>
+        </div>
+      </fieldset>
+    {% endfor %}
+  </section>
+
+  <section class="tarjeta">
+    <h2>{{ titulos.sintomas }}</h2>
+    <p class="chico sec">{{ ayudas.sintomas }}</p>
+    <div class="chequeos">
+      {% for campo, etiqueta in etiquetas_sintomas.items() %}
+        <label class="chequeo">
+          <input type="checkbox" name="sintomas" value="{{ campo }}"> {{ etiqueta }}
+        </label>
+      {% endfor %}
+      {% for campo, etiqueta in etiquetas_contexto.items() %}
+        <label class="chequeo">
+          <input type="checkbox" name="{{ campo }}" value="si"> {{ etiqueta }}
+        </label>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if tipo_reporte == 'seguimiento' %}
+  <section class="tarjeta">
+    <h2>Cómo vas hoy</h2>
+    <fieldset style="border:none;padding:0;margin:0 0 16px">
+      <legend style="font-weight:600;margin-bottom:8px">{{ preguntas.evolucion }}</legend>
+      <div class="pildoras">
+        {% for e in evoluciones %}
+          <label class="pildora"><input type="radio" name="evolucion" value="{{ e }}" required> {{ e }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <label style="display:block;font-weight:600;margin-bottom:6px" for="sinfiebre">
+      {{ preguntas.dias_sin_fiebre }}
+    </label>
+    <input class="pildora" style="width:100%" id="sinfiebre" name="dias_sin_fiebre"
+           type="number" min="0" max="14" value="0">
+  </section>
+  {% endif %}
+
+  <p class="consentimiento-inline">
+    Al enviar aceptas el uso anónimo de tus respuestas para orientarte y
+    fortalecer la vigilancia en tu municipio.
+  </p>
+  <button class="btn btn-primario" type="submit">
+    Ver mi resultado <span aria-hidden="true">→</span>
+  </button>
+</form>
+{% endblock %}
