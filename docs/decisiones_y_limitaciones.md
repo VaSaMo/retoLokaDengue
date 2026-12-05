@@ -34,7 +34,7 @@ Resumen consolidado del trabajo de datos (casos y clima). El detalle por fuente 
 ## 4. Limitaciones conocidas
 
 **Casos**
-- **No hay 2026**, el anio del brote actual (97.894 casos hasta la semana 43 segun el INS). El modelo no lo ve.
+- **No hay 2026 por municipio** (los microdatos no se publican abiertos y los organizadores no los tienen). El boletin INS da 97.894 casos acumulados a la semana 43 y 102.164 a la 44, solo por departamento (ver `lakehouse/bronce/ins_boletin/README.md`). Con la incidencia nacional del boletin, 2026 va **por debajo de 2025** al mismo corte (290,3 contra 329,3 por 100.000), asi que no lo llamamos brote record. El modelo no ve 2026.
 - 2025: sin dengue grave ni mortalidad.
 - Los casos son notificados: hay subregistro y retrasos; los datos recientes se ajustan.
 - Poblacion = proyeccion DANE, no censo; nula en 6 municipios (13490, 23682, 23815, 27086, 27493, 94663).
@@ -75,4 +75,4 @@ Busqueda hecha el 2026-12-04; son resumenes, no una revision sistematica.
 - Cobertura final del clima 2020-2025 (depende de las descargas en curso).
 - Que `construir_clima.py` rinda igual sobre varios anios (solo probado con 2 meses).
 - Que la semana MMWR coincida fecha a fecha con la de SIVIGILA.
-- Las cifras de prensa del INS para 2026 (97.894 casos hasta la semana 43 coincide con la diapositiva del reto; 102.164 hasta la semana 44 no se confirmo).
+- Las cifras del boletin INS 2026 (97.894 a la semana 43 y 102.164 a la 44) se leyeron del PDF del BES; son preliminares y se ajustan por rezago.
