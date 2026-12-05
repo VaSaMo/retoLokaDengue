@@ -22,7 +22,7 @@ Rama: `feat/casos` · Carpetas: `ingesta/casos/`, `lakehouse/bronce/sivigila|pob
 Rama: `feat/clima` · Carpetas: `ingesta/clima/`, `lakehouse/bronce/ideam_*`, `lakehouse/plata/clima.parquet`
 
 - [x] Catalogo nacional de estaciones IDEAM (municipio, latitud, longitud) a bronce
-- [ ] Descargar lluvia `s54a-sgyg`, temperatura `sbwg-7ju4` y humedad `uext-mhny` **agregados en el servidor** (`$select`/`$group` por estacion y dia, siempre con `$where` por fecha; sin filtro se cuelga) *(parcial, descargas en curso en la maquina de Persona B: lluvia desde ~mediados de 2023, temp y humedad desde 2019-09; faltan anios anteriores, la API da timeout)*
+- [ ] Descargar lluvia `s54a-sgyg`, temperatura `sbwg-7ju4` y humedad `uext-mhny` **agregados en el servidor** (`$select`/`$group` por estacion y dia, siempre con `$where` por fecha; sin filtro se cuelga) *(parcial: las tres variables desde 2019-09; faltan 2007-2019-08, la API da timeout; las descargas siguen en la maquina de Persona B)*
 - [x] Cruce estacion -> `cod_dane_municipio` (nombre normalizado o distancia)
 - [x] Plata: agregacion semanal con `scripts/semana_epi.py` (no reimplementar), nulos donde no hay dato
 - [ ] `python scripts/validar_contrato.py` en `[OK]` sobre el `clima.parquet` completo y README por fuente *(la prueba de oct-nov 2025 dio [OK]; falta con la descarga completa)*
@@ -30,8 +30,8 @@ Rama: `feat/clima` · Carpetas: `ingesta/clima/`, `lakehouse/bronce/ideam_*`, `l
 ## Juntos
 
 - [x] Hora 0: contrato acordado y ajustado (v1 + registro de cambios en `contrato_datos.md`)
-- [ ] Verificar que la semana epidemiologica de `semana_epi.py` coincide con la de SIVIGILA en una semana conocida
-- [ ] Cuando ambas plata pasen la validacion: `python scripts/construir_oro.py` (primera tabla oro, aunque sea de pocos departamentos)
+- [x] Semana epidemiologica verificada a nivel de anio: los anios con 53 semanas segun `semana_epi.py` (2008, 2014, 2020, 2025) coinciden con los de SIVIGILA y la ultima semana de cada anio coincide. *No se comparo fecha a fecha.*
+- [x] Primera tabla oro construida en la maquina de Persona B (`construir_oro.py`, 1,07 M filas, clima parcial 2019+); falta entregarla a quien hace el modelo
 - [x] Persona 5 ya recibio `entrega_modelo/casos.parquet` (casos 2007-2025); falta avisarle cuando exista oro con clima
 - [x] Limitaciones documentadas en `docs/decisiones_y_limitaciones.md` (actualizar cuando termine el clima)
 
