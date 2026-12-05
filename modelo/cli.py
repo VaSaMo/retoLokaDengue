@@ -37,7 +37,7 @@ def _imprimir_resumen(metricas: dict, destino_json: Path, destino_metricas: Path
     for nombre, m in metricas["regresion_casos"]["modelos_test"].items():
         marca = " *ELEGIDO EN VAL*" if nombre == reg_sel else ""
         print(
-            f"  {nombre:28s} MAE={m['mae']:7.3f}  RMSE={m['rmse']:7.3f}  "
+            f"  {nombre:40s} MAE={m['mae']:7.3f}  RMSE={m['rmse']:7.3f}  "
             f"MAE_rel={str(m['mae_rel_vs_naive']):>6s}{marca}"
         )
         if "por_anio" in m:
@@ -64,7 +64,7 @@ def _imprimir_resumen(metricas: dict, destino_json: Path, destino_metricas: Path
     for nombre, m in metricas["clasificacion_brote"]["modelos_test"].items():
         marca = " *ELEGIDO EN VAL*" if nombre == clf_sel else ""
         print(
-            f"  {nombre:28s} P={m['precision']:.3f}  R={m['recall']:.3f}  "
+            f"  {nombre:40s} P={m['precision']:.3f}  R={m['recall']:.3f}  "
             f"F1={m['f1']:.3f}  PR-AUC={str(m['pr_auc']):>6s}  Brier={m['brier_score']:.3f}{marca}"
         )
         if "por_anio" in m:
@@ -78,7 +78,7 @@ def _imprimir_resumen(metricas: dict, destino_json: Path, destino_metricas: Path
     print(f"\n  --- Alerta temprana en INICIOS NUEVOS de brote (n={at['n_inicios_nuevos_test']:,} en TEST) ---")
     for k, v in at["comparacion_inicios_nuevos"].items():
         print(
-            f"  {k:28s} recall_inicios={v['recall_inicios_nuevos']:6.1%}  "
+            f"  {k:40s} recall_inicios={v['recall_inicios_nuevos']:6.1%}  "
             f"precision={v['precision_en_no_brote']:6.1%}  alertas={v['alertas_emitidas_no_brote']:,}"
         )
     niv_txt = " | ".join(
