@@ -69,6 +69,39 @@ CAMPOS_CONTEXTO = ("viajo_zona_dengue_14d", "conviviente_con_sintomas")
 
 
 
+class FormularioDict:
+    """Imita starlette FormData sobre un dict de JSON.
+
+    El flujo de tarjetas manda JSON, no `multipart`. Envolverlo aqui evita
+    duplicar `construir_respuestas` para cada transporte.
+    """
+
+    def __init__(self, datos: dict):
+        self._datos = datos or {}
+
+    def get(self, clave, por_defecto=None):
+        valor = self._datos.get(clave, por_defecto)
+        if isinstance(valor, bool):
+            return "si" if valor else "no"
+        if valor is None:
+            return por_defecto
+        if isinstance(valor, (list, tuple)):
+            return por_defecto
+        return str(valor)
+
+    def getlist(self, clave):
+        valor = self._datos.get(clave)
+        if isinstance(valor, (list, tuple)):
+            return [str(v) for v in valor]
+        return [str(valor)] if valor not in (None, "") else []
+
+
+# Condiciones de la tarjeta de checklist. Todas pesan igual para las reglas:
+# `condicion_riesgo` es un solo booleano en `Respuestas`. Se guarda la lista
+# para mostrarla en el resultado, no para decidir.
+CONDICIONES_SIN_RIESGO = frozenset({"ninguna", ""})
+
+
 class DatosIncompletos(Exception):
     def __init__(self, faltantes: list[str]):
         self.faltantes = faltantes
@@ -160,8 +193,17 @@ def construir_respuestas(formulario, tipo_reporte: str = "inicial") -> Respuesta
 
     # --- Etapa 3: perfil de riesgo. Opcional: la ausencia no es riesgo. ---
     valores["embarazo"] = booleano_estricto(formulario.get("embarazo"))
-    for campo in ("condicion_riesgo", "riesgo_social"):
-        valores[campo] = booleano_estricto(formulario.get(campo)) or False
+    valores["riesgo_social"] = booleano_estricto(formulario.get("riesgo_social")) or False
+
+    # La tarjeta de condiciones manda una lista; el formulario clasico, un si/no.
+    condiciones = [
+        c for c in (formulario.getlist("condiciones")
+                    if hasattr(formulario, "getlist") else [])
+        if c not in CONDICIONES_SIN_RIESGO
+    ]
+    valores["condicion_riesgo"] = bool(condiciones) or bool(
+        booleano_estricto(formulario.get("condicion_riesgo"))
+    )
 
     # --- Etapa 4: sintomas, opcionales ---
     marcados = set(formulario.getlist("sintomas")) if hasattr(formulario, "getlist") else set()
@@ -200,6 +242,46 @@ def evaluar_formulario(formulario, tipo_reporte: str = "inicial") -> Resultado:
     return evaluar_respuestas(respuestas)
 
 
+# Semaforo visual. urgencias/vigilancia/casa son del Equipo B; rojo/amarillo/
+# verde es como se pinta. El mapeo SOLO puede subir de nivel, nunca bajar
+# (contrato, seccion 5): un municipio tranquilo jamas vuelve verde un resultado
+# que las reglas dejaron en vigilancia.
+NIVEL_BASE = {
+    "urgencias": "rojo",
+    "vigilancia": "amarillo",
+    "casa": "verde",
+    "sin_fiebre": "verde",
+}
+
+FASES_DE_CUIDADO = ("critica", "cede_fiebre")
+
+MOTIVO_ESCALADO = {
+    "fase_critica": "Estás en la fase crítica del dengue (días 3 a 7, o el día "
+                    "en que cede la fiebre): es cuando aparecen los signos de alarma.",
+    "municipio_alto": "Tu municipio está en riesgo alto de brote en las próximas "
+                      "2 semanas, así que conviene consultar antes.",
+}
+
+
+def nivel_visual(resultado, nivel_municipio: str | None = None) -> tuple[str, list[str]]:
+    """Color del semaforo y por que subio, si subio.
+
+    Devuelve (nivel, motivos_de_escalado). El nivel nunca baja respecto a
+    NIVEL_BASE: solo sube de verde a amarillo.
+    """
+    nivel = NIVEL_BASE.get(resultado.recomendacion, "amarillo")
+    motivos: list[str] = []
+    if nivel != "verde":
+        return nivel, motivos
+
+    if resultado.recomendacion == "casa" and resultado.fase in FASES_DE_CUIDADO:
+        motivos.append(MOTIVO_ESCALADO["fase_critica"])
+    if resultado.recomendacion != "sin_fiebre" and nivel_municipio == "alto":
+        motivos.append(MOTIVO_ESCALADO["municipio_alto"])
+
+    return ("amarillo" if motivos else "verde"), motivos
+
+
 __all__ = [
     "ALARMA_INVERTIDA",
     "AVISO",
@@ -217,7 +299,10 @@ __all__ = [
     "TITULOS_ETAPAS",
     "VERSION_REGLAS",
     "DatosIncompletos",
+    "FormularioDict",
+    "NIVEL_BASE",
     "Respuestas",
+    "nivel_visual",
     "Resultado",
     "construir_respuestas",
     "evaluar_formulario",

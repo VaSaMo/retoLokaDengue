@@ -1,59 +1,113 @@
 {% extends "base.html" %}
-{% block titulo %}{{ resultado.titulo }} - Alerta Dengue{% endblock %}
+{% block titulo %}AnticipaD · Resultado{% endblock %}
+
 {% block contenido %}
+<section class="resultado res-{{ r.nivel }}">
+  <div class="encabezado">
+    <div class="emoji" aria-hidden="true">
+      {% if r.nivel == 'rojo' %}🚨{% elif r.nivel == 'amarillo' %}⚠️{% else %}🏠{% endif %}
+    </div>
+    <h2>{{ r.titulo }}</h2>
+  </div>
 
-<div class="resultado salida-{{ resultado.recomendacion }}" role="status">
-  <h1>{{ resultado.titulo }}</h1>
-</div>
+  {% if r.signos %}
+    <ul class="lista-signos">
+      {% for s in r.signos %}<li><span aria-hidden="true">•</span><span>{{ s }}</span></li>{% endfor %}
+    </ul>
+  {% endif %}
 
-{# Los textos los redacta el Equipo B en recomendacion_dengue.py. La app no
-   escribe contenido clinico propio: solo lo presenta. #}
-<div class="mensaje">
-  {% for parrafo in resultado.mensaje %}
-    {% if parrafo.startswith("- ") %}
-      <ul class="motivos"><li>{{ parrafo[2:] }}</li></ul>
-    {% else %}
-      <p>{{ parrafo }}</p>
-    {% endif %}
-  {% endfor %}
-</div>
-
-{% if resultado.terminar_seguimiento %}
-<p class="banner-ok" role="note">Seguimiento diario terminado.</p>
-{% else %}
-<p>
-  <a href="/seguimiento" class="boton-principal">
-    {% if tipo_reporte == "seguimiento" %}Enviar otro seguimiento
-    {% else %}Activar seguimiento diario{% endif %}
-  </a>
-</p>
-{% endif %}
-
-{% if municipio and municipio.datos_suficientes %}
-<h2>Contexto de tu municipio</h2>
-<p>
-  {{ municipio.nombre }}:
-  {% if municipio.nivel == "sin_datos" %}riesgo no estimado
-  {% else %}riesgo {{ municipio.nivel }}{% endif %}
-  para las proximas semanas.
-</p>
-<p class="meta">
-  El riesgo del municipio es contexto. No cambia la orientacion de arriba:
-  las reglas clinicas mandan.
-</p>
-{% endif %}
-
-{% if error_guardado %}
-<p class="banner-alerta" role="alert">El reporte no se guardo: {{ error_guardado }}</p>
-{% endif %}
-
-<details class="trazabilidad">
-  <summary>Trazabilidad</summary>
-  <ul class="meta">
-    <li>Recomendacion: <code>{{ resultado.recomendacion }}</code></li>
-    <li>Fase: <code>{{ resultado.fase or "no aplica" }}</code></li>
-    <li>Version de reglas: <code>{{ resultado.version_reglas }}</code></li>
-    <li>Motivos: {{ resultado.motivos|join(", ") or "ninguno" }}</li>
+  <ul>
+    {% for linea in r.mensaje %}<li>{{ linea }}</li>{% endfor %}
   </ul>
+
+  {% for linea in r.escalado %}
+    <p class="pildora-info">{{ linea }}</p>
+  {% endfor %}
+</section>
+
+{% if r.nivel == 'rojo' %}
+<div class="bloque-medicamentos">
+  <h3>No tomes estos medicamentos</h3>
+  <p style="margin:0">Nada de <strong>ibuprofeno, aspirina, naproxeno ni
+  diclofenaco</strong>. En el dengue aumentan el riesgo de sangrado. Para la
+  fiebre y el dolor, acetaminofén (paracetamol).</p>
+</div>
+<a class="btn btn-rojo" target="_blank" rel="noopener"
+   href="https://www.google.com/maps/search/urgencias+mas+cercanas">
+  Ubicar urgencias cercanas <span aria-hidden="true">→</span></a>
+{% endif %}
+
+{% if r.municipio %}
+<div class="tarjeta plana" style="margin-top:16px">
+  <div class="chico sec">Tu municipio</div>
+  <div style="font-weight:800;font-size:17px;margin-bottom:8px">{{ r.municipio.nombre }}</div>
+  <span class="insignia nivel-{{ r.municipio.nivel }}">
+    <span class="punto" aria-hidden="true"></span>
+    Probabilidad de brote {{ r.municipio.prob }}
+  </span>
+  <p class="mini sec" style="margin:10px 0 0">
+    <a href="/territorio?municipio={{ r.municipio.cod }}">Ver el panel de mi municipio →</a>
+  </p>
+</div>
+{% endif %}
+
+{% if r.guardado %}
+<details class="tarjeta acordeon" style="margin-top:16px">
+  <summary>Ver lo que enviamos (JSON anonimizado)</summary>
+  <p class="chico sec">
+    Sin nombre, documento, teléfono ni dirección. Solo el código del municipio y
+    el rango de edad. Así viaja al Data Lakehouse.
+  </p>
+  <pre style="background:#0E2235;color:#BFE9E3;padding:14px;border-radius:14px;
+              font-size:12.5px;overflow-x:auto">{{ r.json_anonimo | tojson(indent=2) }}</pre>
 </details>
+{% elif r.error_guardado %}
+<p class="pildora-info" style="margin-top:16px">
+  El reporte anónimo no se guardó: {{ r.error_guardado }}. Tu orientación no
+  cambia por eso.
+</p>
+{% endif %}
+
+{#
+  Seguimiento diario. El enlace de antes se volvio una accion: activar el
+  seguimiento guarda en ESTE telefono los tres datos del reporte que se acaba de
+  hacer (dia de enfermedad, fiebre de hoy, dias sin fiebre), para no volver a
+  preguntarlos de memoria manana. Nada de eso entra a la base: los reportes
+  siguen sueltos. Se crea solo si la persona elige seguir.
+#}
+{% if seguimiento_terminado %}
+  <div class="tarjeta plana" style="margin-top:16px">
+    <p class="chico sec" style="margin:0">{{ textos_seguimiento.terminado }}</p>
+  </div>
+{% elif seguimiento_activo %}
+  <section class="tarjeta" style="margin-top:16px">
+    <h3 style="margin-top:0">{{ seguimiento_textos.titulo }}</h3>
+    {% for linea in lineas_seguimiento %}
+      <p class="pildora-info">{{ linea }}</p>
+    {% endfor %}
+    <p class="chico sec" style="margin:0 0 10px">{{ textos_seguimiento.activar_ayuda }}</p>
+    <a class="btn btn-turquesa" href="/seguimiento">Reportar cómo sigo</a>
+  </section>
+  <form method="post" action="/seguimiento/otra-persona" class="tarjeta plana"
+        style="margin-top:14px">
+    <input type="hidden" name="redirigir" value="1">
+    <p class="chico sec" style="margin:0 0 10px">{{ textos_seguimiento.otra_persona_ayuda }}</p>
+    <button class="btn btn-secundario" type="submit">{{ textos_seguimiento.otra_persona }}</button>
+  </form>
+{% elif r.nivel != 'rojo' and activacion %}
+  <form method="post" action="/seguimiento/activar" class="tarjeta"
+        style="margin-top:16px">
+    <input type="hidden" name="redirigir" value="1">
+    <input type="hidden" name="dia_enfermedad" value="{{ activacion.dia_enfermedad }}">
+    <input type="hidden" name="fiebre_hoy" value="{{ activacion.fiebre_hoy }}">
+    <input type="hidden" name="dias_sin_fiebre" value="{{ activacion.dias_sin_fiebre }}">
+    <h3 style="margin-top:0">{{ seguimiento_textos.titulo }}</h3>
+    <p class="chico sec" style="margin:0 0 12px">{{ textos_seguimiento.activar_ayuda }}</p>
+    <button class="btn btn-turquesa" type="submit">{{ textos_seguimiento.activar }}</button>
+  </form>
+{% endif %}
+
+<div style="margin-top:18px">
+  <a class="btn btn-secundario" href="/">Volver al inicio</a>
+</div>
 {% endblock %}

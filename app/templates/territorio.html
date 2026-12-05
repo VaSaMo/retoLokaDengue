@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block titulo %}AnticipaD · Territorio{% endblock %}
+
+{% block contenido %}
+
+{% if seleccionado %}
+<section class="alerta-territorio">
+  <svg class="silueta" viewBox="0 0 220 90" fill="#FFFFFF" aria-hidden="true">
+    <path d="M0 90V58h18V40h20v18h14V30h22v28h16V46h24v12h18V34h22v24h16V50h22v40z"/>
+  </svg>
+  <p class="chico" style="margin-bottom:6px;color:#9FC6E0">
+    Pronóstico a {{ riesgo.horizonte_semanas or 2 }} semanas · {{ riesgo.texto_pronostico }}
+  </p>
+  <h2>
+    {% if seleccionado.nivel == 'alto' %}¡Atención!{% endif %}
+    {{ seleccionado.nombre_visible }} ({{ seleccionado.cod_dane }})
+    {% if seleccionado.nivel == 'alto' %}
+      presenta alto riesgo de brote de dengue en las próximas 2 semanas.
+    {% elif seleccionado.nivel == 'medio' %}
+      presenta riesgo moderado de brote en las próximas 2 semanas.
+    {% elif seleccionado.nivel == 'bajo' %}
+      no presenta señales de brote para las próximas 2 semanas.
+    {% else %}
+      no tiene datos suficientes para estimar el riesgo.
+    {% endif %}
+  </h2>
+  <span class="insignia">Probabilidad de brote {{ seleccionado.prob_texto }}</span>
+</section>
+{% endif %}
+
+<!-- Contexto nacional: cifras del INS, no salida del modelo. -->
+<div class="metricas">
+  <div class="metrica">
+    <div class="numero">{{ nacionales.casos_acumulados }}</div>
+    <div class="etiqueta">{{ nacionales.casos_detalle }}</div>
+  </div>
+  <div class="metrica">
+    <div class="numero">{{ nacionales.pct_signos_alarma }}</div>
+    <div class="etiqueta">{{ nacionales.pct_detalle }}</div>
+  </div>
+  <div class="metrica">
+    <div class="numero">{{ nacionales.territorios }}</div>
+    <div class="etiqueta">{{ nacionales.territorios_detalle }}</div>
+  </div>
+</div>
+<p class="mini sec" style="margin:-6px 0 18px">Fuente: {{ nacionales.fuente }}</p>
+
+<div class="columnas">
+
+  <!-- Panel municipal -->
+  <section class="tarjeta">
+    <h2>Panel municipal</h2>
+    <p class="chico sec">
+      Semana epidemiológica observada: {{ riesgo.texto_observado }}.
+      Pronóstico para {{ riesgo.texto_pronostico }}.
+    </p>
+
+    <form class="campo-busqueda" method="get" action="/territorio">
+      <label class="solo-lectores" for="q">Buscar municipio o código DANE</label>
+      <input id="q" name="q" type="search" value="{{ busqueda }}"
+             placeholder="Municipio o código DANE" autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="pildoras" style="margin-bottom:14px">
+      {% for m in rapidos %}
+        <a class="pildora {% if seleccionado and seleccionado.cod_dane == m.cod_dane %}activa{% endif %}"
+           href="/territorio?municipio={{ m.cod_dane }}" style="text-decoration:none">
+          {{ m.nombre_visible }}
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if seleccionado %}
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:800;font-size:19px">{{ seleccionado.nombre_visible }}</div>
+          <div class="chico sec">Código DANE {{ seleccionado.cod_dane }}</div>
+        </div>
+        <span class="insignia nivel-{{ seleccionado.nivel }}">
+          <span class="punto" aria-hidden="true"></span>
+          {% if seleccionado.nivel == 'alto' %}Riesgo alto
+          {% elif seleccionado.nivel == 'medio' %}Riesgo moderado
+          {% elif seleccionado.nivel == 'bajo' %}Riesgo bajo
+          {% else %}Sin datos suficientes{% endif %}
+        </span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+        <div class="metrica">
+          <div class="numero">{{ seleccionado.prob_texto }}</div>
+          <div class="etiqueta">probabilidad de brote a 2 semanas</div>
+        </div>
+        <div class="metrica">
+          <div class="numero">
+            {% if seleccionado.casos_esperados is not none %}{{ seleccionado.casos_esperados }}{% else %}—{% endif %}
+          </div>
+          <div class="etiqueta">
+            casos esperados
+            {% if seleccionado.intervalo_casos %}
+              ({{ seleccionado.intervalo_casos[0] }} a {{ seleccionado.intervalo_casos[1] }})
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% if clima %}
+      <h3 style="margin-top:16px">Variables climáticas (IDEAM)</h3>
+      <div class="clima">
+        <div class="dato">
+          <div class="valor">{{ clima.temp_media }}°C</div>
+          <div class="nombre">Temp. media</div>
+        </div>
+        <div class="dato">
+          <div class="valor">{{ clima.precipitacion }}</div>
+          <div class="nombre">Precipitación mm</div>
+        </div>
+        <div class="dato">
+          <div class="valor">{{ clima.humedad }}%</div>
+          <div class="nombre">Humedad</div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="contador-reportes">
+        <div class="numero">{{ reportes_semana }}</div>
+        <div class="chico">
+          <strong>Reportes ciudadanos anónimos</strong><br>
+          en {{ seleccionado.nombre_visible }} esta semana
+        </div>
+      </div>
+
+      <p class="mini sec" style="margin-top:14px">
+        Datos municipales simulados para demostración del prototipo
+        (capa oro: INS + IDEAM + reportes ciudadanos).
+        {% if seleccionado.confianza %}Confianza del modelo: {{ seleccionado.confianza }}.{% endif %}
+      </p>
+    {% endif %}
+  </section>
+
+  <!-- Semaforo de municipios -->
+  <section class="tarjeta">
+    <h2>Semáforo de brotes</h2>
+    <p class="chico sec">
+      {{ total }} municipios en el modelo. Por defecto se muestran los que
+      exigen acción.
+    </p>
+
+    <div class="filtros">
+      {% set filtros = [('', 'Exigen acción'), ('alto', 'Alto'), ('medio', 'Moderado'),
+                        ('bajo', 'Bajo'), ('sin_datos', 'Sin datos'), ('todos', 'Todos')] %}
+      {% for valor, etiqueta in filtros %}
+        <a class="{% if nivel == valor %}activo{% endif %}"
+           href="/territorio?nivel={{ valor }}{% if busqueda %}&q={{ busqueda }}{% endif %}">{{ etiqueta }}</a>
+      {% endfor %}
+    </div>
+
+    {% if riesgo.es_demo %}
+      <p class="pildora-info">
+        <strong>Datos de demostracion.</strong>
+        {{ riesgo.aviso_carga }} Se muestra el archivo de ejemplo.
+      </p>
+    {% elif riesgo.esta_viejo %}
+      <p class="pildora-info">
+        Las predicciones llevan más de 7 días sin regenerarse.
+      </p>
+    {% endif %}
+
+    <ul class="lista-municipios">
+      {% for m in visibles %}
+        <li>
+          <div>
+            <a class="nombre" href="/territorio?municipio={{ m.cod_dane }}"
+               style="text-decoration:none">{{ m.nombre_visible }}</a>
+            <div class="detalle">
+              {{ m.cod_dane }}
+              {% if m.casos_ultima_semana is not none %}
+                · {{ m.casos_ultima_semana }} casos la última semana
+              {% endif %}
+            </div>
+          </div>
+          <span class="insignia nivel-{{ m.nivel }}">
+            <span class="punto" aria-hidden="true"></span>{{ m.prob_texto }}
+          </span>
+        </li>
+      {% else %}
+        <li><span class="sec chico">Ningún municipio coincide con el filtro.</span></li>
+      {% endfor %}
+    </ul>
+
+    {% if total_visibles > visibles | length %}
+      <p class="mini sec" style="margin-top:12px">
+        Mostrando {{ visibles | length }} de {{ total_visibles }}. Usa el buscador
+        para encontrar el tuyo.
+      </p>
+    {% endif %}
+
+    <p class="mini sec" style="margin-top:12px">
+      Modelo {{ riesgo.version_modelo }} · generado {{ riesgo.generado_en }}
+      {% if riesgo.municipios_ausentes %}
+        · {{ riesgo.municipios_ausentes }} municipios de DIVIPOLA sin cobertura del modelo
+        (aparecen en gris, nunca como riesgo bajo).
+      {% endif %}
+    </p>
+  </section>
+</div>
+{% endblock %}

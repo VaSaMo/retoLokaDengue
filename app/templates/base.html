@@ -2,35 +2,76 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titulo %}Alerta Dengue{% endblock %}</title>
-  <link rel="stylesheet" href="/static/estilos.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7FAFC">
+  <title>{% block titulo %}AnticipaD{% endblock %}</title>
+  <meta name="description" content="AnticipaD: anticipamos el riesgo de dengue, protegemos la vida.">
+  <link rel="icon" href="/static/marca/isotipo.webp" type="image/webp">
+  <!-- Plus Jakarta Sans. Si no hay red, cae a la pila del sistema sin romper
+       la maqueta: el proyecto tiene que correr sin internet. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/anticipad.css">
 </head>
 <body>
 
 <header class="cabecera">
-  <a class="marca" href="/">Alerta Dengue</a>
+  <div class="cabecera-interna">
+    {#
+      Logo oficial entregado por diseno (app/static/marca/). Los PNG/WEBP vienen
+      con fondo blanco: `mix-blend-mode: multiply` en .marca-logo lo funde con el
+      fondo claro del layout. Si manana llegan con transparencia, se puede quitar
+      esa linea del CSS y nada mas.
+    #}
+    <a class="marca" href="/" aria-label="AnticipaD, inicio">
+      <img class="marca-logo" src="/static/marca/logo-horizontal.png"
+           alt="AnticipaD — Anticipamos el riesgo, protegemos la vida.">
+    </a>
+  </div>
 </header>
 
-<!-- Aviso en el layout base, no por pantalla: asi una pantalla nueva no puede
-     olvidarlo. Principio no negociable del proyecto. -->
+<!--
+  Aviso clinico: vive en el layout base, nunca por pantalla. Una pantalla nueva
+  no puede olvidarlo. Principio no negociable del proyecto.
+-->
 <p class="aviso-orienta" role="note">
-  Esta herramienta <strong>orienta, no diagnostica</strong>. No reemplaza una
-  consulta medica. Ante cualquier duda, acude a un servicio de salud.
+  <strong>AnticipaD orienta, no diagnostica.</strong> Si tienes dudas o tus
+  sintomas empeoran, acude a un profesional de la salud.
 </p>
 
-<!-- Las reglas del Equipo B citan Minsalud y OPS, pero su propio archivo pide
-     revision profesional antes de uso real. El aviso se queda hasta que eso pase. -->
-<p class="banner-alerta" role="note">
-  <strong>Prototipo.</strong> Reglas clinicas version {{ version_reglas }},
-  pendientes de revision por personal de salud. No usar para decisiones reales.
+<p class="aviso-prototipo" role="note">
+  Prototipo. Reglas clinicas v{{ version_reglas }}, pendientes de revision por
+  personal de salud. No usar para decisiones reales.
 </p>
 
-<nav class="nav" aria-label="Secciones">
-  <a href="/info">Informacion</a>
-  <a href="/semaforo">Mi municipio</a>
-  <a href="/reportar">Reportar sintomas</a>
-  <a href="/seguimiento">Seguimiento</a>
+<nav class="nav-inferior" aria-label="Secciones de AnticipaD">
+  <div class="nav-interna">
+    <a class="nav-item {% if pestana == 'personas' %}activo{% endif %}" href="/"
+       {% if pestana == 'personas' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.8 8.6a4.6 4.6 0 0 0-7.8-2.4L12 7.2l-1-1A4.6 4.6 0 0 0 3.2 8.6c0 4.4 6.3 8.3 8.4 9.6a.8.8 0 0 0 .8 0c2.1-1.3 8.4-5.2 8.4-9.6Z"/>
+      </svg>
+      Personas
+    </a>
+    <a class="nav-item {% if pestana == 'territorio' %}activo{% endif %}" href="/territorio"
+       {% if pestana == 'territorio' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+      </svg>
+      Territorio
+    </a>
+    <a class="nav-item {% if pestana == 'guia' %}activo{% endif %}" href="/guia"
+       {% if pestana == 'guia' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/>
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/>
+      </svg>
+      Guia rapida
+    </a>
+  </div>
 </nav>
 
 <main class="contenido">
@@ -38,11 +79,25 @@
 </main>
 
 <footer class="pie">
+  {#
+    La procedencia de los datos territoriales se dice segun lo que la app leyo,
+    no segun lo que escribimos una vez. Con predicciones reales, "datos de
+    demostracion" seria una frase falsa; sin ellas, callarlo seria peor.
+  #}
   <p>
-    Prototipo de hackathon. Riesgo territorial con datos de demostracion.
+    Prototipo de hackathon.
+    {% if datos_son_demo %}
+      Riesgo territorial con <strong>datos de demostracion</strong>: el modelo
+      todavia no entrego predicciones.
+    {% else %}
+      Riesgo territorial del modelo {{ version_modelo }} sobre la capa oro
+      (INS + IDEAM + reportes ciudadanos anonimos).
+    {% endif %}
     Reglas clinicas basadas en Minsalud (adopcion OPS 2022) y OPS 2016.
+    Nunca pedimos nombre, documento, telefono ni direccion.
   </p>
 </footer>
 
+{% block scripts %}{% endblock %}
 </body>
 </html>
