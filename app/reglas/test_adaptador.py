@@ -18,13 +18,13 @@ from __future__ import annotations
 
 import pytest
 
-from adaptador import (
+from reglas.adaptador import (
     CAMPOS_ALARMA,
     DatosIncompletos,
     construir_respuestas,
     evaluar_formulario,
 )
-from recomendacion_dengue import EJEMPLOS, evaluar
+from reglas.recomendacion_dengue import EJEMPLOS, evaluar
 
 
 class FormularioFalso:

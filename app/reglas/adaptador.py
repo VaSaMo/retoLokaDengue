@@ -19,7 +19,7 @@ Sin estas dos cosas, un formulario a medio llenar produce "manejo en casa".
 
 from __future__ import annotations
 
-from recomendacion_dengue import (
+from reglas.recomendacion_dengue import (
     AVISO,
     SIGNOS_DE_ALARMA_TEXTO,
     VERSION_REGLAS,
