@@ -39,6 +39,7 @@ from sklearn.preprocessing import StandardScaler
 from modelo.config import (
     DONDE_FALLA_CLASIFICACION,
     DONDE_FALLA_REGRESION,
+    DONDE_FALLA_SERIE_COMO_ALERTA,
     HORIZONTE_SEMANAS,
     LIMITACIONES_CLAVE,
     NIVEL_INTERVALO,
@@ -48,6 +49,7 @@ from modelo.config import (
     UMBRAL_PROB_ALTO,
     UMBRAL_PROB_MEDIO,
 )
+from modelo.series_tiempo import evaluar_series_tiempo, prob_desde_conteo
 
 
 @dataclass
@@ -406,8 +408,13 @@ def _evaluar_alerta_temprana_inicios(
     df_test: pd.DataFrame,
     prob_brote: np.ndarray,
     casos_esp: np.ndarray,
+    alertas_extra: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
-    """Evalua la alerta temprana real: brotes NUEVOS en t+2 cuando en t NO habia brote (C1)."""
+    """Evalua la alerta temprana real: brotes NUEVOS en t+2 cuando en t NO habia brote (C1).
+
+    alertas_extra: alertas binarias adicionales (p. ej. metodos de series de tiempo) que se
+    comparan en las mismas filas.
+    """
     y_true = df_test["target_brote"].to_numpy(dtype=int)
     en_brote_actual = (df_test["casos_dengue"] > df_test["umbral_brote"]).to_numpy(dtype=bool)
     no_brote_mask = ~en_brote_actual
@@ -466,6 +473,7 @@ def _evaluar_alerta_temprana_inicios(
             "modelo_prob_ge_0_60": _stats_alerta(prob_brote >= UMBRAL_PROB_ALTO),
             "semaforo_medio_o_alto": _stats_alerta(es_alto | es_medio),
             "semaforo_alto": _stats_alerta(es_alto),
+            **{k: _stats_alerta(np.asarray(v, dtype=bool)) for k, v in (alertas_extra or {}).items()},
         },
         "tasa_brote_real_por_nivel": tasa_por_nivel,
         "calibracion_probabilidad": calibracion_bins,
@@ -635,6 +643,10 @@ def evaluar_modelos_territoriales(
         .to_numpy(dtype=float),
     }
 
+    # Metodos clasicos de series de tiempo por municipio (hiperparametros elegidos en VAL)
+    series = evaluar_series_tiempo(df_valid, df_val, df_test, horizonte=horizonte)
+    preds_reg_test.update(series.pred_test)
+
     for nombre in ("ridge_lineal", "random_forest", "hist_gradient_boosting"):
         m_reg = construir_regresor(nombre, n_train=len(df_tv))
         m_reg.fit(X_tv, y_reg_tv)
@@ -677,6 +689,10 @@ def evaluar_modelos_territoriales(
         .to_numpy(),
     }
 
+    umbral_obj_test = df_test["target_umbral_brote"].to_numpy(dtype=float)
+    for nombre, pred in series.pred_test.items():
+        preds_clf_test[f"{nombre}_supera_umbral"] = prob_desde_conteo(pred, umbral_obj_test)
+
     clases_tv = np.unique(y_clf_tv)
     for nombre in ("regresion_logistica", "random_forest_clf", "hist_gradient_boosting_clf"):
         if len(clases_tv) < 2:
@@ -697,13 +713,20 @@ def evaluar_modelos_territoriales(
                 )
                 for a in anios_unicos_test
             }
-        m["donde_falla"] = DONDE_FALLA_CLASIFICACION.get(nombre, "")
+        m["donde_falla"] = DONDE_FALLA_CLASIFICACION.get(
+            nombre,
+            DONDE_FALLA_SERIE_COMO_ALERTA if nombre.endswith("_supera_umbral") else "",
+        )
         resultados_clf[nombre] = m
 
     alerta_temprana = _evaluar_alerta_temprana_inicios(
         df_test=df_test,
         prob_brote=preds_clf_test[mejor_clf],
         casos_esp=preds_reg_test[mejor_reg],
+        alertas_extra={
+            nombre: series.pred_test[nombre] > umbral_obj_test
+            for nombre in ("media_ponderada_4sem", "suavizamiento_exponencial", "holt_amortiguado", "holt_winters_log")
+        },
     )
     ablacion = _ablacion_clima(
         df_tv=df_tv,
@@ -730,6 +753,7 @@ def evaluar_modelos_territoriales(
                 **cobertura_test,
             },
             "modelos_test": resultados_reg,
+            "series_tiempo_seleccion_validacion": series.seleccion,
         },
         "clasificacion_brote": {
             "modelo_seleccionado_en_validacion": mejor_clf,

@@ -68,6 +68,35 @@ DONDE_FALLA_REGRESION: dict[str, str] = {
         "Falla drasticamente ante cambios de regimen interanuales (como el brote record de 2024 "
         "de ~309 mil casos frente al descenso de 2025 de ~120 mil casos)."
     ),
+    "media_movil_8sem": (
+        "Promedio simple de 8 semanas: muy estable, pero llega tarde al inicio y al pico del brote y "
+        "sigue alto cuando ya va bajando."
+    ),
+    "media_movil_12sem": (
+        "Promedio simple de 12 semanas: todavia mas lento que el de 8 semanas; casi solo refleja el "
+        "nivel de fondo del municipio."
+    ),
+    "media_ponderada_4sem": (
+        "Da mas peso a la semana reciente que la media movil, pero sigue sin proyectar crecimiento: "
+        "no anticipa la subida exponencial."
+    ),
+    "media_ponderada_8sem": (
+        "Compromiso entre suavizar y reaccionar; igual que toda media, nunca pronostica por encima "
+        "de lo ya observado."
+    ),
+    "suavizamiento_exponencial": (
+        "Nivel suavizado sin tendencia ni estacion: con alpha alto se parece al naive y con alpha bajo "
+        "a una media larga; no anticipa giros."
+    ),
+    "holt_amortiguado": (
+        "Proyecta la tendencia reciente (amortiguada), lo que ayuda en la subida pero sobreestima justo "
+        "despues del pico; con conteos pequenos la tendencia es puro ruido."
+    ),
+    "holt_winters_log": (
+        "Necesita estacionalidad anual estable por municipio; el dengue tiene ciclos interanuales de "
+        "3-5 anios y municipios con muy pocos casos, donde la estacion estimada es ruido. Parametros "
+        "globales para todos los municipios."
+    ),
     "ridge_lineal": (
         "Asume relaciones lineales y aporta solo mejora moderada sobre el naive en conteo puntual; "
         "ademas no capturara curvas no lineales de temperatura/lluvia cuando se integre el clima IDEAM."
@@ -81,6 +110,12 @@ DONDE_FALLA_REGRESION: dict[str, str] = {
         "como modelo de arboles no extrapola picos sin precedente historico como 2024."
     ),
 }
+
+DONDE_FALLA_SERIE_COMO_ALERTA = (
+    "Alerta = pronostico de casos del metodo de series de tiempo > umbral del canal endemico de la "
+    "semana objetivo. El puntaje c/(c+umbral) sirve para PR-AUC y F1, pero no es una probabilidad "
+    "calibrada: su Brier no es comparable con el de los clasificadores."
+)
 
 DONDE_FALLA_CLASIFICACION: dict[str, str] = {
     "naive_persistencia": (

@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import socket
+import subprocess
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -187,6 +190,13 @@ def test_failsafe_insuficientes_sin_ultima_semana_y_reporte(tmp_path: Path) -> N
         "naive_ultima_semana",
         "media_movil_4sem",
         "misma_semana_anio_anterior",
+        "media_movil_8sem",
+        "media_movil_12sem",
+        "media_ponderada_4sem",
+        "media_ponderada_8sem",
+        "suavizamiento_exponencial",
+        "holt_amortiguado",
+        "holt_winters_log",
         "ridge_lineal",
         "random_forest",
         "hist_gradient_boosting",
@@ -200,12 +210,14 @@ def test_failsafe_insuficientes_sin_ultima_semana_y_reporte(tmp_path: Path) -> N
     assert "por_tramo_casos_reales" in ic
 
     modelos_clf = metricas["clasificacion_brote"]["modelos_test"]
-    assert set(modelos_clf.keys()) == {
+    series = {f"{n}_supera_umbral" for n in modelos_reg} & set(modelos_clf)
+    assert set(modelos_clf.keys()) - series == {
         "naive_persistencia",
         "regresion_logistica",
         "random_forest_clf",
         "hist_gradient_boosting_clf",
     }
+    assert len(series) == 7
     assert "comparacion_inicios_nuevos" in metricas["clasificacion_brote"]["alerta_temprana_test"]
     assert "tasa_brote_real_por_nivel" in metricas["clasificacion_brote"]["alerta_temprana_test"]
 
@@ -288,3 +300,46 @@ def test_territoriales_json_real_si_existe() -> None:
         assert data["semana_epi_objetivo"] == 2
         confianzas = {m["confianza"] for m in data["municipios"]}
         assert len(confianzas) >= 2, f"confianza debe diferenciar municipios, solo salio {confianzas}"
+
+
+def _huella_corrida(resultado: dict, metricas: dict) -> str:
+    """Serializa una corrida sin la marca de tiempo, en forma canonica (sort_keys).
+
+    Se compara como texto y no como dict porque las metricas pueden traer NaN,
+    y NaN != NaN haria fallar la igualdad de dicts aunque las corridas coincidan.
+    Las metricas llevan floats sin redondear (AUC, MAE...), asi que detectan
+    diferencias que el JSON P4 esconderia al redondear prob_brote a 2 decimales.
+    """
+    res = {k: v for k, v in resultado.items() if k != "generado_en"}
+    met = {k: v for k, v in metricas.items() if k != "generado_en"}
+    return json.dumps({"resultado": res, "metricas": met}, sort_keys=True, ensure_ascii=False)
+
+
+def test_reproducible_misma_entrada_mismo_resultado() -> None:
+    """Mismo oro -> mismo JSON y mismas metricas, en el mismo proceso y en otro proceso.
+
+    El segundo proceso usa otro PYTHONHASHSEED: si algo dependiera del orden de un
+    set o de un dict construido desde un set, saldria distinto aqui.
+    """
+    _CACHE_MEMORIA.clear()
+    corrida_1 = _huella_corrida(*entrenar_y_predecir(ORO_PRUEBA))
+    _CACHE_MEMORIA.clear()
+    corrida_2 = _huella_corrida(*entrenar_y_predecir(ORO_PRUEBA))
+    assert corrida_1 == corrida_2, "Dos entrenamientos en el mismo proceso dieron resultados distintos"
+
+    codigo = (
+        "import sys\n"
+        "from modelo.territorial import entrenar_y_predecir\n"
+        "from tests.test_modelo import _huella_corrida\n"
+        "sys.stdout.write(_huella_corrida(*entrenar_y_predecir(sys.argv[1])))\n"
+    )
+    entorno = {**os.environ, "PYTHONHASHSEED": "12345", "PYTHONWARNINGS": "ignore"}
+    proc = subprocess.run(
+        [sys.executable, "-c", codigo, str(ORO_PRUEBA)],
+        cwd=RAIZ,
+        env=entorno,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert proc.stdout == corrida_1, "Otro proceso (otro PYTHONHASHSEED) dio un resultado distinto"
